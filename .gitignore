@@ -1,0 +1,40 @@
+# Create .gitignore file
+cat > .gitignore << EOF
+# CSV data files
+*.csv
+Indian_major_ports_detailed.csv
+ports_decimal_coordinates.csv
+
+
+
+#.odt files
+Ports_and_port_bound_documenatation.odt
+# Python virtual environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter notebooks
+*.ipynb_checkpoints
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+EOF
+
