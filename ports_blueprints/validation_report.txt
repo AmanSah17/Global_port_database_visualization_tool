@@ -1,0 +1,40 @@
+DEEP-DARSHAK Port Data Validation Report
+============================================================
+
+Total Ports: 220
+Ports with Boundaries: 28
+Ports without Boundaries: 192
+Ports with UN/LOCODE: 202
+
+Boundary Validation Log:
+------------------------------------------------------------
+✓ Mumbai                         → INBOM (matched with CSV)
+✓ Jawaharlal Nehru Port Trust    → INNSA (matched with CSV)
+⚠ Mormugao Port Authority        → NO LOCODE (boundary only)
+✓ New Mangalore                  → INNML (matched with CSV)
+✓ Cochin                         → INCOK (matched with CSV)
+✓ Visakhapatnam                  → INVIZ (matched with CSV)
+✓ Paradip                        → INPRP (matched with CSV)
+⚠ Syama Prasad Mookerjee         → NO LOCODE (boundary only)
+✓ Kandla                         → INKKA (matched with CSV)
+⚠ Bhavnagar Offshore Point       → NO LOCODE (boundary only)
+⚠ Chennai_Port                   → NO LOCODE (boundary only)
+⚠ Bhavnagar Offshore Point       → NO LOCODE (boundary only)
+⚠ Ennore Creek                   → NO LOCODE (boundary only)
+✓ Ennore                         → INENR1 (matched with CSV)
+✓ Kattupalli                     → INKAT1 (matched with CSV)
+⚠ Tuticorin Port Boundary        → NO LOCODE (boundary only)
+⚠ Tuticorin Fishing Harbor       → NO LOCODE (boundary only)
+⚠ Tutucorin Fishing Harbor Extension → NO LOCODE (boundary only)
+⚠ Tharuvai Kulam Beach Boundary  → NO LOCODE (boundary only)
+⚠ Sippikulam Beach Boundary      → NO LOCODE (boundary only)
+⚠ Vembar Beach                   → NO LOCODE (boundary only)
+⚠ Gundaaru Harbour Data          → NO LOCODE (boundary only)
+⚠ Gulf Of Mannar                 → NO LOCODE (boundary only)
+⚠ Seruthur Jetty Anchorages      → NO LOCODE (boundary only)
+⚠ Nagappattinam                  → NO LOCODE (boundary only)
+⚠ Porbander                      → NO LOCODE (boundary only)
+✓ Veraval                        → INVER (matched with CSV)
+⚠ Mandvi Minor                   → NO LOCODE (boundary only)
+
+📊 Added 192 ports from CSV without boundaries

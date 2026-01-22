@@ -1,0 +1,3846 @@
+{
+  "total_ports": 202,
+  "ports_with_boundaries": 0,
+  "ports_without_boundaries": 202,
+  "generated_at": "2026-01-20",
+  "ports": [
+    {
+      "id": 85,
+      "port_name": "Achara",
+      "un_locode": "INACH1",
+      "lat": 16.1908,
+      "lon": 73.449,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "4",
+        "max_vessel_length": "75",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 123,
+      "port_name": "Agatti",
+      "un_locode": "INAGT1",
+      "lat": 10.85,
+      "lon": 72.19,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "3",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": "3"
+      }
+    },
+    {
+      "id": 108,
+      "port_name": "Alappuzha",
+      "un_locode": "INALP1",
+      "lat": 9.5,
+      "lon": 76.1667,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "6",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 63,
+      "port_name": "Alibag",
+      "un_locode": "INALB1",
+      "lat": 18.6,
+      "lon": 72.8,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 124,
+      "port_name": "Amini",
+      "un_locode": "INAMI1",
+      "lat": 11.11,
+      "lon": 72.69,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "2.5",
+        "max_vessel_length": "50",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 125,
+      "port_name": "Andrott",
+      "un_locode": "INAND1",
+      "lat": 10.81,
+      "lon": 73.68,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "3",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 45,
+      "port_name": "Arnala",
+      "un_locode": "INARN1",
+      "lat": 19.46583333,
+      "lon": 72.7325,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "4",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 119,
+      "port_name": "Azhikkal",
+      "un_locode": "INAZK1",
+      "lat": 12.1833,
+      "lon": 75.1833,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "5",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 54,
+      "port_name": "Bandra",
+      "un_locode": "INBND1",
+      "lat": 19.03,
+      "lon": 72.81,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "3.45",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 73,
+      "port_name": "Bankot",
+      "un_locode": "INBNK1",
+      "lat": 18.95,
+      "lon": 72.933,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "3.47",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 48,
+      "port_name": "Bassein",
+      "un_locode": "INBSN1",
+      "lat": 19.47,
+      "lon": 72.8,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4",
+        "channel_depth": "3.254",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "Fishing crafts only",
+        "type_of_harbor": "Historical roadstead"
+      }
+    },
+    {
+      "id": 3,
+      "port_name": "Bedi",
+      "un_locode": "INBDI",
+      "lat": 22.51439,
+      "lon": 70.027608,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "NA",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "10",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 151,
+      "port_name": "Behrabalpur",
+      "un_locode": "INBHP",
+      "lat": 21.4942,
+      "lon": 86.9336,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.2",
+        "channel_depth": "7",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": "Riverine harbor"
+      }
+    },
+    {
+      "id": 105,
+      "port_name": "Belekeri",
+      "un_locode": "INBLK1",
+      "lat": 14.6333,
+      "lon": 74.5,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.1",
+        "channel_depth": "11.75",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "11.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 95,
+      "port_name": "Betul",
+      "un_locode": "INBTL1",
+      "lat": 15.303,
+      "lon": 73.989,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 18,
+      "port_name": "Beyt",
+      "un_locode": "INBEY1",
+      "lat": 22.44944444,
+      "lon": 69.11722222,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7.5",
+        "channel_depth": "5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": "Significant island port"
+      }
+    },
+    {
+      "id": 30,
+      "port_name": "Bhagwa",
+      "un_locode": "INBHG1",
+      "lat": 21.36,
+      "lon": 72.65,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7.5",
+        "channel_depth": "4",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 10,
+      "port_name": "Bharuch",
+      "un_locode": "INBHJ",
+      "lat": 21.7,
+      "lon": 73.0,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "10+",
+        "channel_depth": "14",
+        "max_vessel_length": "300",
+        "max_vessel_draft": "16.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 102,
+      "port_name": "Bhatkal",
+      "un_locode": "INBHK1",
+      "lat": 13.97479731,
+      "lon": 74.54555929,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "3.5",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 152,
+      "port_name": "Bhavanapadu",
+      "un_locode": "INBVD",
+      "lat": 21.496,
+      "lon": 86.929,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "6.5",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": "river/sea trading port"
+      }
+    },
+    {
+      "id": 9,
+      "port_name": "Bhavnagar",
+      "un_locode": "INBHU",
+      "lat": 21.76,
+      "lon": 72.23,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7.5",
+        "channel_depth": "6",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 154,
+      "port_name": "Bheemunipatnam",
+      "un_locode": "INBNP",
+      "lat": 17.9,
+      "lon": 83.45,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "7.5",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": "wharf"
+      }
+    },
+    {
+      "id": 49,
+      "port_name": "Bhiwandi",
+      "un_locode": "INBWN1",
+      "lat": 19.29,
+      "lon": 73.05,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "NA",
+        "channel_depth": "3",
+        "max_vessel_length": "40",
+        "max_vessel_draft": "2",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 33,
+      "port_name": "Billimora",
+      "un_locode": "INBLM1",
+      "lat": 20.75,
+      "lon": 72.95,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "5.5",
+        "channel_depth": "3",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 126,
+      "port_name": "Bitra",
+      "un_locode": "INBTR1",
+      "lat": 11.58,
+      "lon": 72.64,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "2",
+        "max_vessel_length": "40",
+        "max_vessel_draft": "2",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 66,
+      "port_name": "Borli/Mandla",
+      "un_locode": "INBRM1",
+      "lat": 18.0,
+      "lon": 73.0,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "3.725",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 78,
+      "port_name": "Borya",
+      "un_locode": "INBRY1",
+      "lat": 19.4982,
+      "lon": 76.7279,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "3.5",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 153,
+      "port_name": "Calingapatnam",
+      "un_locode": "INCLP",
+      "lat": 18.3333,
+      "lon": 84.1333,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.2",
+        "channel_depth": "6",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": "Pier"
+      }
+    },
+    {
+      "id": 189,
+      "port_name": "Campbell Bay",
+      "un_locode": "INCBY1",
+      "lat": 7.0,
+      "lon": 93.93,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.6",
+        "channel_depth": "8",
+        "max_vessel_length": "170",
+        "max_vessel_draft": "7",
+        "berths": "",
+        "type_of_harbor": "Natural deep harbor"
+      }
+    },
+    {
+      "id": 182,
+      "port_name": "Car Nicobar",
+      "un_locode": "INCNB1",
+      "lat": 9.1667,
+      "lon": 92.75,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.2",
+        "channel_depth": "7.5",
+        "max_vessel_length": "160",
+        "max_vessel_draft": "6.5",
+        "berths": "",
+        "type_of_harbor": "Coastal sheltered anchorage"
+      }
+    },
+    {
+      "id": 201,
+      "port_name": "Castle Bay",
+      "un_locode": "INCSB1",
+      "lat": 12.95,
+      "lon": 92.95,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.1",
+        "channel_depth": "6.5",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": "Natural bay harbor"
+      }
+    },
+    {
+      "id": 94,
+      "port_name": "Chapora",
+      "un_locode": "INCHP1",
+      "lat": 15.615,
+      "lon": 73.826,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.8",
+        "channel_depth": "6",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 133,
+      "port_name": "Chennai",
+      "un_locode": "INMAA",
+      "lat": 13.082032,
+      "lon": 80.292016,
+      "state": "Tamil Nadu",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.0 ?",
+        "channel_depth": "18.6-19.2 ?",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "13-17",
+        "berths": "26",
+        "type_of_harbor": "Coastal Breakwater, Artificial, Large seaport"
+      }
+    },
+    {
+      "id": 127,
+      "port_name": "Chetlat",
+      "un_locode": "INCTL1",
+      "lat": 11.65,
+      "lon": 72.68,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.512",
+        "channel_depth": "2.5",
+        "max_vessel_length": "50",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 193,
+      "port_name": "Chowra",
+      "un_locode": "INCHR1",
+      "lat": 8.46,
+      "lon": 93.03,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.2",
+        "channel_depth": "5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": "Small island harbor"
+      }
+    },
+    {
+      "id": 198,
+      "port_name": "Cinque Island",
+      "un_locode": "INCIN1",
+      "lat": 11.48,
+      "lon": 92.65,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.9",
+        "channel_depth": "6",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 138,
+      "port_name": "Cochin Port",
+      "un_locode": "INCOK",
+      "lat": 9.966681,
+      "lon": 76.27196,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~2.0",
+        "channel_depth": "14-18",
+        "max_vessel_length": "330",
+        "max_vessel_draft": "14-16",
+        "berths": "13",
+        "type_of_harbor": "Backwaters, Seaport"
+      }
+    },
+    {
+      "id": 168,
+      "port_name": "Colachel",
+      "un_locode": "INCOL1",
+      "lat": 8.1786,
+      "lon": 77.2561,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "20",
+        "max_vessel_length": "400",
+        "max_vessel_draft": "18",
+        "berths": "",
+        "type_of_harbor": "minor port"
+      }
+    },
+    {
+      "id": 164,
+      "port_name": "Cuddalore",
+      "un_locode": "INCDL1",
+      "lat": 11.7166667,
+      "lon": 79.7833333,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.9",
+        "channel_depth": "7.5",
+        "max_vessel_length": "160",
+        "max_vessel_draft": "6.5",
+        "berths": "",
+        "type_of_harbor": "Open roadstead anchorage port"
+      }
+    },
+    {
+      "id": 76,
+      "port_name": "Dabhol",
+      "un_locode": "INDAB1",
+      "lat": 17.5512,
+      "lon": 73.1571,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4",
+        "channel_depth": "20",
+        "max_vessel_length": "300+",
+        "max_vessel_draft": "12",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 40,
+      "port_name": "Dahanu",
+      "un_locode": "INDHN1",
+      "lat": 19.9666,
+      "lon": 72.8,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.7",
+        "channel_depth": "4",
+        "max_vessel_length": "85",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 29,
+      "port_name": "Dahej",
+      "un_locode": "INDAJ1",
+      "lat": 21.7132,
+      "lon": 72.5843,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "11.5",
+        "channel_depth": "17",
+        "max_vessel_length": "345",
+        "max_vessel_draft": "18",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 121,
+      "port_name": "Daman",
+      "un_locode": "INDAM1",
+      "lat": 20.3974,
+      "lon": 72.8328,
+      "state": "Daman and Diu",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "3.56",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 46,
+      "port_name": "Datiware",
+      "un_locode": "INDAT1",
+      "lat": 19.0,
+      "lon": 72.92,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "3.5",
+        "max_vessel_length": "50",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 84,
+      "port_name": "Deogad",
+      "un_locode": "INDEO1",
+      "lat": 16.3735,
+      "lon": 73.3778,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "5",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 64,
+      "port_name": "Dharamtar",
+      "un_locode": "INDMT1",
+      "lat": 18.7,
+      "lon": 73.02,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "5.5",
+        "channel_depth": "12",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "11.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 92,
+      "port_name": "Dighi",
+      "un_locode": "INDIG1",
+      "lat": 18.367,
+      "lon": 72.967,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "16",
+        "max_vessel_length": "280",
+        "max_vessel_draft": "15",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 185,
+      "port_name": "Diglipur",
+      "un_locode": "INDGL1",
+      "lat": 13.27,
+      "lon": 93.02,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.4",
+        "channel_depth": "9.5",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "8",
+        "berths": "",
+        "type_of_harbor": "Coastal harbor"
+      }
+    },
+    {
+      "id": 122,
+      "port_name": "Diu",
+      "un_locode": "INDIU1",
+      "lat": 20.7208,
+      "lon": 70.9399,
+      "state": "Daman and Diu",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "5",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 191,
+      "port_name": "Dugong Creek",
+      "un_locode": "INDGC1",
+      "lat": 13.33,
+      "lon": 93.03,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.1",
+        "channel_depth": "5.5",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": "Creek harbor"
+      }
+    },
+    {
+      "id": 197,
+      "port_name": "East Island",
+      "un_locode": "INEIS1",
+      "lat": 13.3,
+      "lon": 93.0,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "4.5",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": "Island harbor"
+      }
+    },
+    {
+      "id": 171,
+      "port_name": "Ennore",
+      "un_locode": "INENR1",
+      "lat": 13.2516,
+      "lon": 80.3268,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.2",
+        "channel_depth": "16",
+        "max_vessel_length": "240",
+        "max_vessel_draft": "14.5",
+        "berths": "",
+        "type_of_harbor": "deep-water seaport"
+      }
+    },
+    {
+      "id": 148,
+      "port_name": "Faraka",
+      "un_locode": "INFKA",
+      "lat": 24.8167,
+      "lon": 87.9167,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "13.1",
+        "max_vessel_length": "180",
+        "max_vessel_draft": "10",
+        "berths": "",
+        "type_of_harbor": "Riverine (Inland) harbor"
+      }
+    },
+    {
+      "id": 161,
+      "port_name": "Gangavaram",
+      "un_locode": "INGAN1",
+      "lat": 17.62,
+      "lon": 83.24,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "18",
+        "max_vessel_length": "350",
+        "max_vessel_draft": "17",
+        "berths": "",
+        "type_of_harbor": "deep-water commercial seaport"
+      }
+    },
+    {
+      "id": 28,
+      "port_name": "Ghogha",
+      "un_locode": "INGHA1",
+      "lat": 21.68805556,
+      "lon": 72.27611111,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "9",
+        "channel_depth": "7",
+        "max_vessel_length": "160",
+        "max_vessel_draft": "7",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 150,
+      "port_name": "Gopalpur",
+      "un_locode": "INGLP",
+      "lat": 19.2967,
+      "lon": 84.9601,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "12.5",
+        "max_vessel_length": "230",
+        "max_vessel_draft": "11",
+        "berths": "",
+        "type_of_harbor": "Natural deep-sea harbor"
+      }
+    },
+    {
+      "id": 134,
+      "port_name": "Haldia",
+      "un_locode": "INHAL",
+      "lat": 22.547341,
+      "lon": 88.302385,
+      "state": "West- Bengal",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~4.5 ?",
+        "channel_depth": "Varies ?",
+        "max_vessel_length": "236 ?",
+        "max_vessel_draft": "8.5+ (day)",
+        "berths": "15",
+        "type_of_harbor": "Coastal Breakwater, River natural, Medium Support"
+      }
+    },
+    {
+      "id": 100,
+      "port_name": "Hangarkatta",
+      "un_locode": "INHNK1",
+      "lat": 13.45,
+      "lon": 74.72,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.2",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 75,
+      "port_name": "Harnai",
+      "un_locode": "INHRN1",
+      "lat": 17.8134,
+      "lon": 73.0967,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "7",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 183,
+      "port_name": "Havelock (Swaraj Dweep)",
+      "un_locode": "INHVL1",
+      "lat": 11.98,
+      "lon": 92.98,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "8.5",
+        "max_vessel_length": "180",
+        "max_vessel_draft": "7.5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 103,
+      "port_name": "Honavar",
+      "un_locode": "INHON1",
+      "lat": 14.2798,
+      "lon": 74.4439,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.2",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 187,
+      "port_name": "Hut Bay",
+      "un_locode": "INHBY1",
+      "lat": 10.6,
+      "lon": 92.57,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.1",
+        "channel_depth": "7.5",
+        "max_vessel_length": "170",
+        "max_vessel_draft": "6.5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 5,
+      "port_name": "Jafarabad",
+      "un_locode": "INJFD",
+      "lat": 20.86555556,
+      "lon": 71.36388889,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.4",
+        "channel_depth": "NA",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 79,
+      "port_name": "Jaigad",
+      "un_locode": "INJGD1",
+      "lat": 17.2926,
+      "lon": 73.2238,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "13.5",
+        "max_vessel_length": "250",
+        "max_vessel_draft": "13.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 82,
+      "port_name": "Jaitapur",
+      "un_locode": "INVJG1",
+      "lat": 16.656,
+      "lon": 73.5178,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "20",
+        "max_vessel_length": "400+",
+        "max_vessel_draft": "20",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 14,
+      "port_name": "Jakhau",
+      "un_locode": "INJAK1",
+      "lat": 23.24,
+      "lon": 68.61,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7.5",
+        "channel_depth": "5",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 135,
+      "port_name": "Jawaharlal Nehru Port Trust",
+      "un_locode": "INNSA",
+      "lat": 18.949915,
+      "lon": 72.949723,
+      "state": "Maharastra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~4.0 ?",
+        "channel_depth": "14.3-16 ?",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "15-16",
+        "berths": "3",
+        "type_of_harbor": "Coastal Tide gate, Larger Seaport"
+      }
+    },
+    {
+      "id": 15,
+      "port_name": "Jodia",
+      "un_locode": "INJOD1",
+      "lat": 22.7239,
+      "lon": 70.279,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7",
+        "channel_depth": "4-Jan",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 199,
+      "port_name": "Jolly Buoy Island",
+      "un_locode": "INJOL1",
+      "lat": 11.55,
+      "lon": 92.62,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "5.5",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 129,
+      "port_name": "Kadmat",
+      "un_locode": "INKDM1",
+      "lat": 11.25,
+      "lon": 72.78,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "3",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 155,
+      "port_name": "Kakinada",
+      "un_locode": "INKKD",
+      "lat": 16.9333,
+      "lon": 82.05,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.1",
+        "channel_depth": "12",
+        "max_vessel_length": "225",
+        "max_vessel_draft": "10",
+        "berths": "",
+        "type_of_harbor": "deep-water seaport"
+      }
+    },
+    {
+      "id": 51,
+      "port_name": "Kalyan",
+      "un_locode": "INKLY1",
+      "lat": 19.24,
+      "lon": 73.13,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "NA",
+        "channel_depth": "1.625",
+        "max_vessel_length": "30",
+        "max_vessel_draft": "1.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 136,
+      "port_name": "Kamarajar Port",
+      "un_locode": "INENR",
+      "lat": 13.252851,
+      "lon": 80.326744,
+      "state": "Tamilnadu",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~1.0 ?",
+        "channel_depth": "16 ?",
+        "max_vessel_length": "",
+        "max_vessel_draft": "14.5-15",
+        "berths": "4",
+        "type_of_harbor": "Seaport Artificial"
+      }
+    },
+    {
+      "id": 137,
+      "port_name": "Kandla Port",
+      "un_locode": "INKKA",
+      "lat": 23.002721,
+      "lon": 70.218651,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~7.5 ?",
+        "channel_depth": "13-13.5 ?",
+        "max_vessel_length": "240-255 ?",
+        "max_vessel_draft": "13",
+        "berths": "12",
+        "type_of_harbor": "Open Roadstead, Large Seaport"
+      }
+    },
+    {
+      "id": 110,
+      "port_name": "Kannur",
+      "un_locode": "INKNR1",
+      "lat": 11.8667,
+      "lon": 75.3833,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.78",
+        "channel_depth": "NA",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 170,
+      "port_name": "Kanyakumari",
+      "un_locode": "INKAN1",
+      "lat": 8.0783661,
+      "lon": 77.5404466,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.9",
+        "channel_depth": "5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": "open roadstead minor harbour"
+      }
+    },
+    {
+      "id": 131,
+      "port_name": "Kapleni",
+      "un_locode": "INKLP1",
+      "lat": 10.05,
+      "lon": 73.38,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "3",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "Single passenger jetty",
+        "type_of_harbor": "Lagoon jetty"
+      }
+    },
+    {
+      "id": 60,
+      "port_name": "Karanja",
+      "un_locode": "INKAR1",
+      "lat": 18.85,
+      "lon": 72.97,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4.5",
+        "channel_depth": "10",
+        "max_vessel_length": "180",
+        "max_vessel_draft": "9.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 106,
+      "port_name": "Karwar",
+      "un_locode": "INKRW1",
+      "lat": 14.83780739,
+      "lon": 74.12465819,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "14",
+        "max_vessel_length": "250",
+        "max_vessel_draft": "13.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 111,
+      "port_name": "Kasargode",
+      "un_locode": "INKSG1",
+      "lat": 12.5,
+      "lon": 75.0,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "5",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 188,
+      "port_name": "Katchal",
+      "un_locode": "INKCH1",
+      "lat": 7.99,
+      "lon": 93.33,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.3",
+        "channel_depth": "6.5",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": "Island harbor"
+      }
+    },
+    {
+      "id": 175,
+      "port_name": "Kattupalli",
+      "un_locode": "INKAT1",
+      "lat": 13.312114,
+      "lon": 80.345598,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "16.5",
+        "max_vessel_length": "340",
+        "max_vessel_draft": "14.5",
+        "berths": "",
+        "type_of_harbor": "Deep-water, all-weather direct-berthing port"
+      }
+    },
+    {
+      "id": 128,
+      "port_name": "Kavaratti",
+      "un_locode": "INKVT1",
+      "lat": 10.57,
+      "lon": 72.48,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.54",
+        "channel_depth": "2.6",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3.6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 44,
+      "port_name": "Kellwa-Mahim",
+      "un_locode": "INKLM1",
+      "lat": 19.65,
+      "lon": 72.65,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "3",
+        "max_vessel_length": "50",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": "Coastal forts/beach"
+      }
+    },
+    {
+      "id": 74,
+      "port_name": "Kelshi",
+      "un_locode": "INKLS1",
+      "lat": 17.9224,
+      "lon": 73.0612,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.2",
+        "channel_depth": "4",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 130,
+      "port_name": "Kiltan",
+      "un_locode": "INKLT1",
+      "lat": 10.07,
+      "lon": 73.64,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "2.5",
+        "max_vessel_length": "50",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 90,
+      "port_name": "Kiranpani",
+      "un_locode": "INKRP1",
+      "lat": 16.1,
+      "lon": 73.45,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "3.5",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 112,
+      "port_name": "Kodungallore",
+      "un_locode": "INKDL1",
+      "lat": 10.2167,
+      "lon": 76.2167,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "5.6",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "5.6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 36,
+      "port_name": "Kolak",
+      "un_locode": "INKLK1",
+      "lat": 20.5,
+      "lon": 72.91667,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.8",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "anchorage/lighterage only)",
+        "type_of_harbor": "Open roadstead/fishing anchorage"
+      }
+    },
+    {
+      "id": 147,
+      "port_name": "Kolkata",
+      "un_locode": "INCCU",
+      "lat": 22.5461,
+      "lon": 88.3147,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4.5",
+        "channel_depth": "Varies",
+        "max_vessel_length": "230",
+        "max_vessel_draft": "9-Aug",
+        "berths": "",
+        "type_of_harbor": "Riverine harbor"
+      }
+    },
+    {
+      "id": 195,
+      "port_name": "Kondul",
+      "un_locode": "INKON1",
+      "lat": 7.2,
+      "lon": 93.7,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.1",
+        "channel_depth": "5.5",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": "Island harbor"
+      }
+    },
+    {
+      "id": 21,
+      "port_name": "Kotda",
+      "un_locode": "INKOT1",
+      "lat": 23.3167,
+      "lon": 69.36289,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "3",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 12,
+      "port_name": "Koteshwar",
+      "un_locode": "INKTS1",
+      "lat": 23.7,
+      "lon": 68.53,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "< 2.0",
+        "channel_depth": "5-Jan",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 120,
+      "port_name": "Kovalam/Vizhinjam",
+      "un_locode": "INVZJ1",
+      "lat": 8.3725,
+      "lon": 76.9986,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "24",
+        "max_vessel_length": "400+",
+        "max_vessel_draft": "24",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 117,
+      "port_name": "Kozhikode/Beypore",
+      "un_locode": "INBYP1",
+      "lat": 11.1667,
+      "lon": 75.7,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "9",
+        "max_vessel_length": "180",
+        "max_vessel_draft": "9",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 160,
+      "port_name": "Krishnapatnam",
+      "un_locode": "INKRI1",
+      "lat": 14.25,
+      "lon": 80.13,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "15",
+        "max_vessel_length": "300",
+        "max_vessel_draft": "14",
+        "berths": "",
+        "type_of_harbor": "seaport"
+      }
+    },
+    {
+      "id": 178,
+      "port_name": "Kudankulam",
+      "un_locode": "INKDK1",
+      "lat": 8.1928,
+      "lon": 77.6333,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "12.5",
+        "max_vessel_length": "250",
+        "max_vessel_draft": "12",
+        "berths": "",
+        "type_of_harbor": "industrial port"
+      }
+    },
+    {
+      "id": 146,
+      "port_name": "Kulpi",
+      "un_locode": "INKLP",
+      "lat": 22.08,
+      "lon": 88.24,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4.5",
+        "channel_depth": "12-Oct",
+        "max_vessel_length": "225",
+        "max_vessel_draft": "9.5",
+        "berths": "",
+        "type_of_harbor": "riverine port"
+      }
+    },
+    {
+      "id": 71,
+      "port_name": "Kumbharu",
+      "un_locode": "INKMB1",
+      "lat": 18.25,
+      "lon": 73.05,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "Fishing jetties/auction halls",
+        "type_of_harbor": "Creek fishing anchorages"
+      }
+    },
+    {
+      "id": 101,
+      "port_name": "Kundapur",
+      "un_locode": "INKDP1",
+      "lat": 13.633,
+      "lon": 74.683,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "5",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 157,
+      "port_name": "Machilipatnam",
+      "un_locode": "INMCI",
+      "lat": 16.143548,
+      "lon": 81.186736,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.3",
+        "channel_depth": "9.5",
+        "max_vessel_length": "180",
+        "max_vessel_draft": "8",
+        "berths": "",
+        "type_of_harbor": "deep?sea port"
+      }
+    },
+    {
+      "id": 22,
+      "port_name": "Madhwad",
+      "un_locode": "INMDW1",
+      "lat": 20.68983889,
+      "lon": 70.82705,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7.5",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 11,
+      "port_name": "Magdalla",
+      "un_locode": "INMDA",
+      "lat": 21.13888889,
+      "lon": 72.73555556,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7",
+        "channel_depth": "6.4 - 7.6",
+        "max_vessel_length": "294",
+        "max_vessel_draft": "4.2",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 26,
+      "port_name": "Mahuva",
+      "un_locode": "INMHV1",
+      "lat": 21.07,
+      "lon": 72.15,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7.5",
+        "channel_depth": "14 - planned",
+        "max_vessel_length": "250+ planned",
+        "max_vessel_draft": "12",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 99,
+      "port_name": "Malpe",
+      "un_locode": "INMLP1",
+      "lat": 13.361,
+      "lon": 74.701,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "8",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "7",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 86,
+      "port_name": "Malvan",
+      "un_locode": "INMLW1",
+      "lat": 16.057,
+      "lon": 73.42,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "5",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "4.54",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 177,
+      "port_name": "Manappad",
+      "un_locode": "INMAN1",
+      "lat": 8.3775,
+      "lon": 78.0522,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.7",
+        "channel_depth": "5.5",
+        "max_vessel_length": "125",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": "minor port"
+      }
+    },
+    {
+      "id": 70,
+      "port_name": "Mandad",
+      "un_locode": "INMND1",
+      "lat": 18.29991667,
+      "lon": 72.96441111,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.48",
+        "channel_depth": "4",
+        "max_vessel_length": "75",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 1,
+      "port_name": "Mandvi",
+      "un_locode": "INMDV",
+      "lat": 22.8227,
+      "lon": 69.3496,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.15",
+        "channel_depth": "6.7",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "4.6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 59,
+      "port_name": "Mandwa",
+      "un_locode": "INMDW1",
+      "lat": 18.80305556,
+      "lon": 72.88194444,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 98,
+      "port_name": "Mangalore",
+      "un_locode": "INNML1",
+      "lat": 12.9273,
+      "lon": 74.8123,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "17",
+        "max_vessel_length": "350",
+        "max_vessel_draft": "17",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 20,
+      "port_name": "Mangrol",
+      "un_locode": "INMGL1",
+      "lat": 21.10888889,
+      "lon": 70.10694444,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.2",
+        "channel_depth": "8",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 50,
+      "port_name": "Manori",
+      "un_locode": "INMAN1",
+      "lat": 19.2,
+      "lon": 72.8,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "3.5",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "2.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 37,
+      "port_name": "Maroli",
+      "un_locode": "INMAR1",
+      "lat": 21.0243434,
+      "lon": 72.8899466,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "6",
+        "channel_depth": "5",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 184,
+      "port_name": "Mayabunder",
+      "un_locode": "INMAY1",
+      "lat": 12.92,
+      "lon": 92.9,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.2",
+        "channel_depth": "7",
+        "max_vessel_length": "160",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": "Riverine harbor"
+      }
+    },
+    {
+      "id": 132,
+      "port_name": "Minicoy",
+      "un_locode": "INMIN1",
+      "lat": 8.28,
+      "lon": 73.02,
+      "state": "Lakshadeep Island",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.5",
+        "channel_depth": "4.5",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 58,
+      "port_name": "More",
+      "un_locode": "INMOR1",
+      "lat": 18.9,
+      "lon": 72.9,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "4",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 140,
+      "port_name": "Mormuagao Port",
+      "un_locode": "INMRM",
+      "lat": 15.411207,
+      "lon": 73.799978,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~2.0",
+        "channel_depth": "14.1-19.5",
+        "max_vessel_length": "200-300",
+        "max_vessel_draft": "12.5-14",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 39,
+      "port_name": "Mul-Dwarka",
+      "un_locode": "INMDW1",
+      "lat": 20.7547,
+      "lon": 70.6647,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "9.5",
+        "max_vessel_length": "190",
+        "max_vessel_draft": "9.5",
+        "berths": "6",
+        "type_of_harbor": "Tidal captive Bulk terminal - 9.5m draft"
+      }
+    },
+    {
+      "id": 141,
+      "port_name": "Mumbai Port",
+      "un_locode": "INBOM",
+      "lat": 18.948014,
+      "lon": 72.844454,
+      "state": "Maharastra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~3.3",
+        "channel_depth": "11+3.3",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "17-Sep",
+        "berths": "63",
+        "type_of_harbor": "Natural deep-water, Large support"
+      }
+    },
+    {
+      "id": 13,
+      "port_name": "Mundra",
+      "un_locode": "INMUN1",
+      "lat": 22.75,
+      "lon": 69.45,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "8.5",
+        "channel_depth": "16.5-18",
+        "max_vessel_length": "400+",
+        "max_vessel_draft": "18",
+        "berths": "26+ (planed), 4 container terminal",
+        "type_of_harbor": "All-Weather deep-water port"
+      }
+    },
+    {
+      "id": 68,
+      "port_name": "Murud-Janjira",
+      "un_locode": "INMRJ1",
+      "lat": 18.299,
+      "lon": 72.964,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 181,
+      "port_name": "Mus",
+      "un_locode": "INMUS1",
+      "lat": 9.1667,
+      "lon": 92.8333,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.9",
+        "channel_depth": "6",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": "anchorage point"
+      }
+    },
+    {
+      "id": 162,
+      "port_name": "Mutyalammapalem",
+      "un_locode": "INMTOP1",
+      "lat": 17.53821,
+      "lon": 83.08546,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "5.5",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": "minor coastal"
+      }
+    },
+    {
+      "id": 165,
+      "port_name": "Nagapattinam",
+      "un_locode": "INNGP1",
+      "lat": 10.75,
+      "lon": 79.85,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.7",
+        "channel_depth": "6",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": "Open roadstead anchorage port"
+      }
+    },
+    {
+      "id": 192,
+      "port_name": "Nancowry",
+      "un_locode": "INNAN1",
+      "lat": 8.03,
+      "lon": 93.52,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.4",
+        "channel_depth": "7.5",
+        "max_vessel_length": "165",
+        "max_vessel_draft": "6.5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 67,
+      "port_name": "Nandgaon",
+      "un_locode": "INNDG1",
+      "lat": 19.77305556,
+      "lon": 72.68722222,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.45",
+        "channel_depth": "3.8",
+        "max_vessel_length": "85",
+        "max_vessel_draft": "3.45",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 156,
+      "port_name": "Narsapur",
+      "un_locode": "INNSP",
+      "lat": 16.43298,
+      "lon": 81.69662,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "4.5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": "Proposed riverine"
+      }
+    },
+    {
+      "id": 23,
+      "port_name": "Navabandar",
+      "un_locode": "INNAV1",
+      "lat": 20.74222222,
+      "lon": 71.08138889,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "8",
+        "channel_depth": "5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 2,
+      "port_name": "Navlakhi",
+      "un_locode": "INNLK",
+      "lat": 22.9574,
+      "lon": 70.4529,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "NA",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 42,
+      "port_name": "Nawapur",
+      "un_locode": "INNAW1",
+      "lat": 21.1616527,
+      "lon": 73.7946403,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "3.5",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "2.8",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 118,
+      "port_name": "Neendakara",
+      "un_locode": "INNDA1",
+      "lat": 8.95,
+      "lon": 76.55,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "7",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "7",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 190,
+      "port_name": "Neil Island",
+      "un_locode": "INNIL1",
+      "lat": 11.83,
+      "lon": 93.05,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.9",
+        "channel_depth": "7",
+        "max_vessel_length": "160",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 139,
+      "port_name": "New Mangalore Port",
+      "un_locode": "INNML",
+      "lat": 12.927278,
+      "lon": 74.812275,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~1.5",
+        "channel_depth": "15.4",
+        "max_vessel_length": "292-350",
+        "max_vessel_draft": "14",
+        "berths": "",
+        "type_of_harbor": "Natural River"
+      }
+    },
+    {
+      "id": 87,
+      "port_name": "Niwti",
+      "un_locode": "INNWT1",
+      "lat": 15.95,
+      "lon": 73.55,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "4",
+        "max_vessel_length": "75",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 159,
+      "port_name": "Nizampatnam",
+      "un_locode": "INNIZ1",
+      "lat": 15.9055,
+      "lon": 80.6682,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "7",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": "Proposed greenfield port"
+      }
+    },
+    {
+      "id": 6,
+      "port_name": "Okha",
+      "un_locode": "INOKH",
+      "lat": 22.4667,
+      "lon": 69.0833,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.9",
+        "channel_depth": "7.5",
+        "max_vessel_length": "180",
+        "max_vessel_draft": "8",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 31,
+      "port_name": "Onjal",
+      "un_locode": "INONL1",
+      "lat": 20.8234,
+      "lon": 72.8427,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "4",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 174,
+      "port_name": "PY-3 (Oil Field)",
+      "un_locode": "INPY31",
+      "lat": 11.3333,
+      "lon": 80.3333,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.1",
+        "channel_depth": "18",
+        "max_vessel_length": "300",
+        "max_vessel_draft": "16",
+        "berths": "",
+        "type_of_harbor": "Offshore crude oil loading terminal"
+      }
+    },
+    {
+      "id": 107,
+      "port_name": "Padubidri",
+      "un_locode": "INPDD1",
+      "lat": 13.1333,
+      "lon": 74.6333,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "3.8",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 77,
+      "port_name": "Palshet",
+      "un_locode": "INPSL1",
+      "lat": 17.4411,
+      "lon": 73.2085,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "4",
+        "max_vessel_length": "75",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 167,
+      "port_name": "Pamban",
+      "un_locode": "INPBN1",
+      "lat": 9.283333,
+      "lon": 79.216667,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "5",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "4.2",
+        "berths": "",
+        "type_of_harbor": "Open roadstead"
+      }
+    },
+    {
+      "id": 93,
+      "port_name": "Panaji",
+      "un_locode": "INPNJ1",
+      "lat": 15.4826,
+      "lon": 73.7996,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "10",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "8",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 142,
+      "port_name": "Panaji Port",
+      "un_locode": "INPNJ",
+      "lat": 15.4826,
+      "lon": 73.7996,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "~2.0",
+        "channel_depth": "Shallow",
+        "max_vessel_length": "<200",
+        "max_vessel_draft": "<10",
+        "berths": "",
+        "type_of_harbor": "Costal Natural"
+      }
+    },
+    {
+      "id": 57,
+      "port_name": "Panvel",
+      "un_locode": "INPVL1",
+      "lat": 18.99,
+      "lon": 72.96,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4.2",
+        "channel_depth": "3.5",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 143,
+      "port_name": "Paradip Port",
+      "un_locode": "INPRP",
+      "lat": 20.265762,
+      "lon": 86.676326,
+      "state": "Odisha",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.6",
+        "channel_depth": "18.7",
+        "max_vessel_length": "300",
+        "max_vessel_draft": "16.5",
+        "berths": "14",
+        "type_of_harbor": "Artificial Deep-Water Port"
+      }
+    },
+    {
+      "id": 196,
+      "port_name": "Pillow Millow",
+      "un_locode": "INPIL1",
+      "lat": 13.45,
+      "lon": 93.05,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.4",
+        "channel_depth": "6.5",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 17,
+      "port_name": "Pindhara",
+      "un_locode": "INPIN1",
+      "lat": 22.3166,
+      "lon": 69.2333,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "<2",
+        "channel_depth": "4",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 25,
+      "port_name": "Pipavav",
+      "un_locode": "INPAV1",
+      "lat": 20.95,
+      "lon": 71.12,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "6.5",
+        "channel_depth": "14",
+        "max_vessel_length": "300",
+        "max_vessel_draft": "14",
+        "berths": "5",
+        "type_of_harbor": "All-Weather deep-water port"
+      }
+    },
+    {
+      "id": 179,
+      "port_name": "Pondicherry",
+      "un_locode": "INPDY1",
+      "lat": 11.9333333,
+      "lon": 79.8333333,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "8",
+        "max_vessel_length": "170",
+        "max_vessel_draft": "7",
+        "berths": "",
+        "type_of_harbor": "Open roadstead anchorage port"
+      }
+    },
+    {
+      "id": 113,
+      "port_name": "Ponnani",
+      "un_locode": "INPON1",
+      "lat": 10.7833,
+      "lon": 75.9167,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.78",
+        "channel_depth": "6",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 7,
+      "port_name": "Porbandar",
+      "un_locode": "INPBR",
+      "lat": 21.6214,
+      "lon": 69.5887,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "10.5",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "10.5.",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 180,
+      "port_name": "Port Blair",
+      "un_locode": "INBBI",
+      "lat": 11.6741,
+      "lon": 92.7313,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "10.5",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "9.5",
+        "berths": "",
+        "type_of_harbor": "open roadstead anchorage"
+      }
+    },
+    {
+      "id": 172,
+      "port_name": "Punnakayal",
+      "un_locode": "INTKD1",
+      "lat": 8.62043,
+      "lon": 77.9774,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.7",
+        "channel_depth": "4",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": "Minor coastal harbour"
+      }
+    },
+    {
+      "id": 81,
+      "port_name": "Purnagad",
+      "un_locode": "INPRG1",
+      "lat": 16.808,
+      "lon": 73.3149,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "3",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 116,
+      "port_name": "Quilon",
+      "un_locode": "INQLN1",
+      "lat": 8.8833,
+      "lon": 76.5667,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.5",
+        "channel_depth": "7.2",
+        "max_vessel_length": "170+",
+        "max_vessel_draft": "7.2",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 24,
+      "port_name": "Rajpara",
+      "un_locode": "INRJP1",
+      "lat": 22.85,
+      "lon": 70.79,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "7",
+        "channel_depth": "3",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 69,
+      "port_name": "Rajpuri",
+      "un_locode": "INRJP1",
+      "lat": 18.65,
+      "lon": 72.85,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "5",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "4.425",
+        "berths": "Fishing/passenger jetties only ",
+        "type_of_harbor": "Creek fishing/passenger port"
+      }
+    },
+    {
+      "id": 166,
+      "port_name": "Rameswaram",
+      "un_locode": "INRAM1",
+      "lat": 9.2811,
+      "lon": 79.3151,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.6",
+        "channel_depth": "4.5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "3.8",
+        "berths": "",
+        "type_of_harbor": "Minor government port"
+      }
+    },
+    {
+      "id": 186,
+      "port_name": "Rangat",
+      "un_locode": "INRNG1",
+      "lat": 12.5,
+      "lon": 92.93,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "6.5",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": "Coastal harbor"
+      }
+    },
+    {
+      "id": 91,
+      "port_name": "Ratnagiri",
+      "un_locode": "INRAT1",
+      "lat": 16.9833,
+      "lon": 73.3167,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "8",
+        "max_vessel_length": "150",
+        "max_vessel_draft": "6.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 163,
+      "port_name": "Ravva",
+      "un_locode": "INRVV1",
+      "lat": 16.44444,
+      "lon": 82.12847,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.4",
+        "channel_depth": "12",
+        "max_vessel_length": "250",
+        "max_vessel_draft": "12.5",
+        "berths": "",
+        "type_of_harbor": "Offshore oil/"
+      }
+    },
+    {
+      "id": 89,
+      "port_name": "Redi",
+      "un_locode": "INRED1",
+      "lat": 15.95,
+      "lon": 73.7,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 65,
+      "port_name": "Revdanda",
+      "un_locode": "INRVD1",
+      "lat": 18.5375,
+      "lon": 72.92472222,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 62,
+      "port_name": "Rewas",
+      "un_locode": "INREW1",
+      "lat": 18.875,
+      "lon": 72.968,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4",
+        "channel_depth": "14",
+        "max_vessel_length": "250",
+        "max_vessel_draft": "13",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 19,
+      "port_name": "Rupen",
+      "un_locode": "INRUP1",
+      "lat": 23.46083333,
+      "lon": 71.46666667,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "3",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 149,
+      "port_name": "Sagar Port",
+      "un_locode": "INSGR",
+      "lat": 21.691,
+      "lon": 88.033,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4.8",
+        "channel_depth": "8.5",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "7.5",
+        "berths": "",
+        "type_of_harbor": "seaport (proposed)"
+      }
+    },
+    {
+      "id": 16,
+      "port_name": "Salaya",
+      "un_locode": "INSLY1",
+      "lat": 22.31,
+      "lon": 69.6,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "8",
+        "channel_depth": "14.5",
+        "max_vessel_length": "240",
+        "max_vessel_draft": "15",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 43,
+      "port_name": "Satpati",
+      "un_locode": "INSAT1",
+      "lat": 19.725,
+      "lon": 72.7023,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.2",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.2",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 72,
+      "port_name": "Shriwardhan",
+      "un_locode": "INSHW1",
+      "lat": 18.05874,
+      "lon": 73.01043,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "6",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 4,
+      "port_name": "Sikka",
+      "un_locode": "INSKK",
+      "lat": 22.43218056,
+      "lon": 69.826659,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.425",
+        "channel_depth": "NA",
+        "max_vessel_length": "250+",
+        "max_vessel_draft": "14+",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 202,
+      "port_name": "South Bay",
+      "un_locode": "INSBY1",
+      "lat": 7.0,
+      "lon": 93.9,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "6",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": "Natural harbor"
+      }
+    },
+    {
+      "id": 104,
+      "port_name": "Tadri",
+      "un_locode": "INTDR1",
+      "lat": 14.5833,
+      "lon": 74.3167,
+      "state": "Karnataka",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2",
+        "channel_depth": "14",
+        "max_vessel_length": "220",
+        "max_vessel_draft": "13",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 27,
+      "port_name": "Talaja",
+      "un_locode": "INTLJ1",
+      "lat": 21.7,
+      "lon": 72.1,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "8",
+        "channel_depth": "6",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 96,
+      "port_name": "Talpona",
+      "un_locode": "INTLP1",
+      "lat": 14.992,
+      "lon": 74.005,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "3",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 41,
+      "port_name": "Tarapur",
+      "un_locode": "INTAR1",
+      "lat": 19.9167,
+      "lon": 72.6667,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "4",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 194,
+      "port_name": "Teressa",
+      "un_locode": "INTER1",
+      "lat": 8.3,
+      "lon": 93.0,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.3",
+        "channel_depth": "6",
+        "max_vessel_length": "140",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": "Island harbor"
+      }
+    },
+    {
+      "id": 61,
+      "port_name": "Thal",
+      "un_locode": "INTHL1",
+      "lat": 18.45,
+      "lon": 72.8,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.5",
+        "channel_depth": "5",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "4",
+        "berths": "Fishing jetties/auction halls",
+        "type_of_harbor": "Fishing Harbor"
+      }
+    },
+    {
+      "id": 114,
+      "port_name": "Thalassery",
+      "un_locode": "INTLY1",
+      "lat": 11.75,
+      "lon": 75.4833,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.812",
+        "channel_depth": "5.6",
+        "max_vessel_length": "95",
+        "max_vessel_draft": "5.6",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 52,
+      "port_name": "Thane",
+      "un_locode": "INTHN1",
+      "lat": 19.5,
+      "lon": 72.8,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 176,
+      "port_name": "Thiruchopuram",
+      "un_locode": "INTCP1",
+      "lat": 11.5667,
+      "lon": 79.7667,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "12",
+        "max_vessel_length": "220",
+        "max_vessel_draft": "10",
+        "berths": "",
+        "type_of_harbor": "Industrial port facility"
+      }
+    },
+    {
+      "id": 173,
+      "port_name": "Thirukkadaiyur",
+      "un_locode": "INTKD1",
+      "lat": 11.07408,
+      "lon": 79.85768,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.9",
+        "channel_depth": "15.5",
+        "max_vessel_length": "260",
+        "max_vessel_draft": "13",
+        "berths": "",
+        "type_of_harbor": "industrial port facility"
+      }
+    },
+    {
+      "id": 115,
+      "port_name": "Thiruvananthapuram",
+      "un_locode": "INTRV1",
+      "lat": 8.4667,
+      "lon": 76.95,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1",
+        "channel_depth": "24",
+        "max_vessel_length": "400+",
+        "max_vessel_draft": "24",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 200,
+      "port_name": "Tillanchong",
+      "un_locode": "INTIL1",
+      "lat": 8.55,
+      "lon": 93.55,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.2",
+        "channel_depth": "5",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": "Island harbor"
+      }
+    },
+    {
+      "id": 97,
+      "port_name": "Tiracol",
+      "un_locode": "INTIR1",
+      "lat": 15.713,
+      "lon": 73.821,
+      "state": "Goa",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.8",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 80,
+      "port_name": "Tiwri-Varoda",
+      "un_locode": "INTVR1",
+      "lat": 21.4068,
+      "lon": 79.9309,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.2",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 55,
+      "port_name": "Trombay",
+      "un_locode": "INTMB1",
+      "lat": 19.05,
+      "lon": 72.92,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4.2",
+        "channel_depth": "6",
+        "max_vessel_length": "120",
+        "max_vessel_draft": "4.5",
+        "berths": "1",
+        "type_of_harbor": "Tidal shallow-water barge jetty"
+      }
+    },
+    {
+      "id": 144,
+      "port_name": "Tuticorin Port",
+      "un_locode": "INTUT",
+      "lat": 8.756108,
+      "lon": 78.178867,
+      "state": "Tamilnadu",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "13.5-15",
+        "max_vessel_length": "250",
+        "max_vessel_draft": "13-Dec",
+        "berths": "13",
+        "type_of_harbor": "Artificial Medium Deep-Water Port"
+      }
+    },
+    {
+      "id": 56,
+      "port_name": "Ulwa-Belapur",
+      "un_locode": "INULW1",
+      "lat": 18.93,
+      "lon": 72.93,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "4",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 35,
+      "port_name": "Umarsadi",
+      "un_locode": "INUMA1",
+      "lat": 20.51222222,
+      "lon": 72.8975,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "3.5",
+        "max_vessel_length": "60",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 38,
+      "port_name": "Umergaon",
+      "un_locode": "INUMG1",
+      "lat": 20.17444444,
+      "lon": 72.76722222,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.5",
+        "channel_depth": "3",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 47,
+      "port_name": "Uttan",
+      "un_locode": "INUTT1",
+      "lat": 19.71,
+      "lon": 72.75,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "4",
+        "max_vessel_length": "70",
+        "max_vessel_draft": "3",
+        "berths": "",
+        "type_of_harbor": "Creek Anchorages Fishing Only"
+      }
+    },
+    {
+      "id": 109,
+      "port_name": "Vadakara",
+      "un_locode": "INVRK1",
+      "lat": 11.8333,
+      "lon": 75.5833,
+      "state": "Kerala",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.8",
+        "channel_depth": "6",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "5.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 158,
+      "port_name": "Vadarevu",
+      "un_locode": "INVDU",
+      "lat": 15.82893,
+      "lon": 80.35748,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.4",
+        "channel_depth": "10.5",
+        "max_vessel_length": "200",
+        "max_vessel_draft": "9",
+        "berths": "",
+        "type_of_harbor": "proposed"
+      }
+    },
+    {
+      "id": 169,
+      "port_name": "Valinokkam",
+      "un_locode": "INVKM1",
+      "lat": 9.1581345,
+      "lon": 78.643324,
+      "state": "",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "0.8",
+        "channel_depth": "6.5",
+        "max_vessel_length": "130",
+        "max_vessel_draft": "5",
+        "berths": "",
+        "type_of_harbor": "minor port"
+      }
+    },
+    {
+      "id": 34,
+      "port_name": "Valsad",
+      "un_locode": "INVAL1",
+      "lat": 20.5,
+      "lon": 73.0833,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.8",
+        "channel_depth": "4",
+        "max_vessel_length": "80",
+        "max_vessel_draft": "3.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 32,
+      "port_name": "Vansi-Borsi",
+      "un_locode": "INVBS1",
+      "lat": 20.93,
+      "lon": 72.77,
+      "state": "Gujarat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "6",
+        "channel_depth": "5",
+        "max_vessel_length": "110",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 88,
+      "port_name": "Vengurla",
+      "un_locode": "INVNG1",
+      "lat": 15.863,
+      "lon": 73.642,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.2",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 8,
+      "port_name": "Veraval",
+      "un_locode": "INVER",
+      "lat": 20.9019,
+      "lon": 70.3755,
+      "state": "Gujrat",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "2.1",
+        "channel_depth": "10-Jan",
+        "max_vessel_length": "NA",
+        "max_vessel_draft": "4",
+        "berths": "Muliple berths",
+        "type_of_harbor": "Fair weather Lighterage port"
+      }
+    },
+    {
+      "id": 53,
+      "port_name": "Versova",
+      "un_locode": "INVSO1",
+      "lat": 19.135094,
+      "lon": 72.813423,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.8",
+        "channel_depth": "4.5",
+        "max_vessel_length": "90",
+        "max_vessel_draft": "4",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 83,
+      "port_name": "Vijaydurg",
+      "un_locode": "INVJG1",
+      "lat": 16.5557,
+      "lon": 73.3374,
+      "state": "Maharashtra",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "3.2",
+        "channel_depth": "5",
+        "max_vessel_length": "100",
+        "max_vessel_draft": "4.5",
+        "berths": "",
+        "type_of_harbor": ""
+      }
+    },
+    {
+      "id": 145,
+      "port_name": "Visakhapatnam Port",
+      "un_locode": "INVIZ",
+      "lat": 17.684053,
+      "lon": 83.238926,
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "boundary": null,
+      "source": "CSV_ONLY",
+      "metadata": {
+        "tidal_range": "1.7",
+        "channel_depth": "18.5",
+        "max_vessel_length": "340",
+        "max_vessel_draft": "17",
+        "berths": "24",
+        "type_of_harbor": "Breakwater, Large seaport"
+      }
+    }
+  ]
+}
