@@ -1,0 +1,301 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 0,
+      "properties": {
+        "Port_Name": "Mumbai Port",
+        "World Port Index (WPI)": NaN,
+        "Boundaries Completed": "Yes - 101_onwards_sheet",
+        "Port - Boundary polygon Ref.ID": NaN,
+        "Publication": NaN,
+        "Standard Nautical Chart": NaN,
+        "Digital Nautical Chart": NaN,
+        "IHO S-57 Electronic Navigational Chart": NaN,
+        "NAV-AREA": "VIII",
+        "Region Name": "India East Coast -- 49310",
+        "World Water Body": "Bay of Bengal; Indian Ocean",
+        "also_known_as": "Bombay Port",
+        "opened_in": "1873",
+        "constructed_by": "Mumbai Port Trust",
+        "operated_by": "Mumbai",
+        "owned_by": "Ministry of Shipping, India",
+        "location": "Maharastra",
+        "country": "India",
+        "lat": "18.948014",
+        "lon": 72.844454,
+        "Tidal Range (m)": "~3.3",
+        "Entrance Width (m)": null,
+        "Channel Depth (m)": "11+3.3",
+        "Anchorage Depth (m)": null,
+        "Cargo Pier Depth (m)": "9-9.75",
+        "Oil Terminal Depth (m)": "17 (JD5)",
+        "LNG Terminal Depth(m)": "0 (none)",
+        "Max Vessel Length (m)": null,
+        "Max Vessel Beam (m)": "39.6",
+        "Max Vessel Draft (m)": "17-Sep",
+        "type_of_harbor": "Natural deep-water, Large support",
+        "size_of_harbor": "400 square Km.",
+        "land_area": "319900 square metre.",
+        "available_berths": "63",
+        "wharfs": "5",
+        "chairman": null,
+        "main_trades": null,
+        "major_exports": null,
+        "major_imports": "Petroleum, Petroleum Products, Fertilizers, Chemicals, Paper, Raw cotton",
+        "source_name": null,
+        "source_url": "http://shipping.gov.in/index.asp?langid=19",
+        "source_date": "1/1/2026",
+        "state": "Maharastra",
+        "Updates / Source URLs": null,
+        "UN/LOCODE": "INBOM"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.844454,
+          "18.948014"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "Port_Name": "Mumbai Port",
+        "World Port Index (WPI)": NaN,
+        "Boundaries Completed": "Yes - 101_onwards_sheet",
+        "Port - Boundary polygon Ref.ID": NaN,
+        "Publication": NaN,
+        "Standard Nautical Chart": NaN,
+        "Digital Nautical Chart": NaN,
+        "IHO S-57 Electronic Navigational Chart": NaN,
+        "NAV-AREA": "VIII",
+        "Region Name": "India East Coast -- 49310",
+        "World Water Body": "Bay of Bengal; Indian Ocean",
+        "also_known_as": "Bombay Port",
+        "opened_in": "1873",
+        "constructed_by": "Mumbai Port Trust",
+        "operated_by": "Mumbai",
+        "owned_by": "Ministry of Shipping, India",
+        "location": "Maharastra",
+        "country": "India",
+        "lat": "18.948014",
+        "lon": 72.844454,
+        "Tidal Range (m)": "~3.3",
+        "Entrance Width (m)": null,
+        "Channel Depth (m)": "11+3.3",
+        "Anchorage Depth (m)": null,
+        "Cargo Pier Depth (m)": "9-9.75",
+        "Oil Terminal Depth (m)": "17 (JD5)",
+        "LNG Terminal Depth(m)": "0 (none)",
+        "Max Vessel Length (m)": null,
+        "Max Vessel Beam (m)": "39.6",
+        "Max Vessel Draft (m)": "17-Sep",
+        "type_of_harbor": "Natural deep-water, Large support",
+        "size_of_harbor": "400 square Km.",
+        "land_area": "319900 square metre.",
+        "available_berths": "63",
+        "wharfs": "5",
+        "chairman": null,
+        "main_trades": null,
+        "major_exports": null,
+        "major_imports": "Petroleum, Petroleum Products, Fertilizers, Chemicals, Paper, Raw cotton",
+        "source_name": null,
+        "source_url": "http://shipping.gov.in/index.asp?langid=19",
+        "source_date": "1/1/2026",
+        "state": "Maharastra",
+        "Updates / Source URLs": null,
+        "UN/LOCODE": "INBOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.84417,
+              18.94472
+            ],
+            [
+              72.8127534787045,
+              18.893681389314175
+            ],
+            [
+              72.80267890393452,
+              18.903231721414553
+            ],
+            [
+              72.81963279910356,
+              18.926047371793224
+            ],
+            [
+              72.82447398216439,
+              18.939284279841026
+            ],
+            [
+              72.81868361773397,
+              18.950237251439283
+            ],
+            [
+              72.808322815612,
+              18.956496610737133
+            ],
+            [
+              72.80020435693496,
+              18.958271712754815
+            ],
+            [
+              72.78937238671404,
+              18.950004664241376
+            ],
+            [
+              72.80228945495351,
+              18.977469432922216
+            ],
+            [
+              72.73333,
+              18.979196126400918
+            ],
+            [
+              72.61474341656861,
+              18.969321438727615
+            ],
+            [
+              72.61797046919756,
+              18.86778340143832
+            ],
+            [
+              72.72278933477658,
+              18.87448748099587
+            ],
+            [
+              72.722718802186,
+              18.82132945625478
+            ],
+            [
+              72.73877536394714,
+              18.734480670146894
+            ],
+            [
+              72.78819305151553,
+              18.73025414418776
+            ],
+            [
+              72.84919312398237,
+              18.725401231002888
+            ],
+            [
+              72.8664111407086,
+              18.72812134975188
+            ],
+            [
+              72.8655227641432,
+              18.74455834189024
+            ],
+            [
+              72.86754014337407,
+              18.758525176032613
+            ],
+            [
+              72.86377742564821,
+              18.772494687492028
+            ],
+            [
+              72.8709175458294,
+              18.799115100736582
+            ],
+            [
+              72.89886848442981,
+              18.800512530282433
+            ],
+            [
+              72.91301297844376,
+              18.790615784316415
+            ],
+            [
+              72.9317824783578,
+              18.80370267192926
+            ],
+            [
+              72.94080919872766,
+              18.826012315488455
+            ],
+            [
+              72.9584207798316,
+              18.796525149034608
+            ],
+            [
+              72.98496333526995,
+              18.782409783410728
+            ],
+            [
+              72.99095447420741,
+              18.85176780672772
+            ],
+            [
+              72.91442151144383,
+              18.878689894555
+            ],
+            [
+              72.90944454454485,
+              18.898698834165817
+            ],
+            [
+              72.92819180465474,
+              18.907282117537484
+            ],
+            [
+              72.94281439703784,
+              18.90399077980644
+            ],
+            [
+              72.9620544852368,
+              18.916781165729326
+            ],
+            [
+              72.97384554136019,
+              18.937494774534823
+            ],
+            [
+              72.98967498171531,
+              18.947186487826627
+            ],
+            [
+              73.0071741677732,
+              18.96811754087683
+            ],
+            [
+              73.02743376085645,
+              19.001987962358513
+            ],
+            [
+              73.00059532611292,
+              19.060852044318782
+            ],
+            [
+              72.9592147559768,
+              19.054999184534395
+            ],
+            [
+              72.8937597489548,
+              18.998930118683283
+            ],
+            [
+              72.87523992177626,
+              19.006064983346167
+            ],
+            [
+              72.85672397079216,
+              18.995406428648934
+            ],
+            [
+              72.84417,
+              18.94472
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

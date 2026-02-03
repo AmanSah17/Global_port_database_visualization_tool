@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_846b1acdb6d3fefe0a6f4f4b65fbf55a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+    <style>
+        .leaflet-popup-content-wrapper { background: #f8fafc !important; }
+        .leaflet-popup-content { background: #f8fafc !important; }
+    </style>
+    
+    
+            <div class="folium-map" id="map_846b1acdb6d3fefe0a6f4f4b65fbf55a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_846b1acdb6d3fefe0a6f4f4b65fbf55a = L.map(
+                "map_846b1acdb6d3fefe0a6f4f4b65fbf55a",
+                {
+                    center: [22.83, 69.37],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d2d20f5856e20aa11ad0ff7ccfc74703 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d2d20f5856e20aa11ad0ff7ccfc74703.addTo(map_846b1acdb6d3fefe0a6f4f4b65fbf55a);
+        
+    
+            var marker_cluster_83f98367ef608681bbd106ee06c90518 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_264941b3ebf8f915056be1386bbbecfc = L.marker(
+                [22.8227, 69.3496],
+                {
+}
+            ).addTo(marker_cluster_83f98367ef608681bbd106ee06c90518);
+        
+    
+            var icon_ac3341ace4db8e7af6f227e54efb4483 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ship",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dcde1ef743f3681354edd48ff7584d7d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4f6a5fc2b1c99f5e3ea84a3054a62e79 = $(`<div id="html_4f6a5fc2b1c99f5e3ea84a3054a62e79" style="width: 100.0%; height: 100.0%;">             <b>🚢 Mandvi</b><br>             🆔 INMDV<br>             📍 22.822700, 69.349600<br>             ⚓ Draft: 4.6m<br>             <i>Click boundary for ALL database fields</i>             </div>`)[0];
+                popup_dcde1ef743f3681354edd48ff7584d7d.setContent(html_4f6a5fc2b1c99f5e3ea84a3054a62e79);
+            
+        
+
+        marker_264941b3ebf8f915056be1386bbbecfc.bindPopup(popup_dcde1ef743f3681354edd48ff7584d7d)
+        ;
+
+        
+    
+    
+            marker_264941b3ebf8f915056be1386bbbecfc.bindTooltip(
+                `<div>
+                     Mandvi (4.6m)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_264941b3ebf8f915056be1386bbbecfc.setIcon(icon_ac3341ace4db8e7af6f227e54efb4483);
+            
+    
+            marker_cluster_83f98367ef608681bbd106ee06c90518.addTo(map_846b1acdb6d3fefe0a6f4f4b65fbf55a);
+        
+    
+        function geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1e40af", "fillColor": "green", "fillOpacity": 0.2, "weight": 4};
+            }
+        }
+
+        function geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4 = L.geoJson(null, {
+                onEachFeature: geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4_onEachFeature,
+            
+                style: geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4_styler,
+            ...{
+}
+        });
+
+        function geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4_add (data) {
+            geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4
+                .addData(data);
+        }
+            geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4_add({"features": [{"geometry": {"coordinates": [[[69.346495044, 22.815530487], [69.356300664, 22.815387996], [69.356467719, 22.817916226], [69.353508782, 22.817726173], [69.353547987, 22.818451497], [69.353881979, 22.820699509], [69.354680504, 22.822650188], [69.355202854, 22.824668238], [69.351151273, 22.825282048], [69.349793198, 22.823748329], [69.348170629, 22.822458686], [69.346495044, 22.815530487]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_0bd8df8ba55fbeca043592e694d76aac = L.popup({
+  "maxWidth": 1000,
+});
+
+        
+            
+                var html_5127646475166ff9d28a449c3f7534d1 = $(`<div id="html_5127646475166ff9d28a449c3f7534d1" style="width: 100.0%; height: 100.0%;">     <div style="width:1000px; max-height:850px; overflow-y:auto;                  font-family:Arial,sans-serif; background:#f8fafc;                  border-radius:20px; padding:25px;">          <div style="background:linear-gradient(135deg,#1e40af,#3b82f6); color:white;                      padding:30px; border-radius:20px; text-align:center; margin:-25px -25px 25px -25px;">             <h1 style="margin:0; font-size:30px;">🌊 LIVE POSTGRESQL PORT DATA</h1>             <h2 style="margin:10px 0 0 0; font-size:24px;">                 Mandvi (INMDV)             </h2>         </div>          <!-- NAVIGATION GRID -->         <div style="background:#f0fdf4; padding:25px; border-radius:15px; margin-bottom:25px;">             <h3 style="color:#166534; font-size:18px; margin:0 0 20px 0;">⚓ NAVIGATION SPECIFICATIONS</h3>             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:15px;">                  <div style="text-align:center; padding:15px; background:white; border-radius:10px;">                 <div style="font-size:12px; color:#6b7280;">Max Draft</div>                 <div style="font-size:20px; font-weight:700; color:#059669;">4.6m</div>             </div>                          <div style="text-align:center; padding:15px; background:white; border-radius:10px;">                 <div style="font-size:12px; color:#6b7280;">Channel Depth</div>                 <div style="font-size:20px; font-weight:700; color:#059669;">6.7m</div>             </div>                          <div style="text-align:center; padding:15px; background:white; border-radius:10px;">                 <div style="font-size:12px; color:#6b7280;">Tidal Range</div>                 <div style="font-size:20px; font-weight:700; color:#059669;">1.15m</div>             </div>                          </div>         </div>          <!-- ALL DATABASE FIELDS -->         <div style="max-height:500px; overflow-y:auto; border:2px solid #e5e7eb;                      border-radius:15px; background:white; padding:25px;">             <h3 style="color:#1e40af; font-size:18px; margin:0 0 20px 0;">📊 COMPLETE DATABASE RECORD</h3>             <table style="width:100%; font-size:13px;">                      <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Port Name</td>                     <td style="padding:12px; font-family:monospace;">Mandvi</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Un Locode</td>                     <td style="padding:12px; font-family:monospace;">INMDV</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Wpi</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Boundaries Completed</td>                     <td style="padding:12px; font-family:monospace;">False</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Country</td>                     <td style="padding:12px; font-family:monospace;">INDIA</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">State</td>                     <td style="padding:12px; font-family:monospace;">Gujarat</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Lat</td>                     <td style="padding:12px; font-family:monospace;">22.82270000</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Lon</td>                     <td style="padding:12px; font-family:monospace;">69.34960000</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Tidal Range M</td>                     <td style="padding:12px; font-family:monospace;">1.15</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Entrance Width M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Channel Depth M</td>                     <td style="padding:12px; font-family:monospace;">6.7</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Anchorage Depth M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Cargo Pier Depth M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Oil Terminal Depth M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Lng Terminal Depth M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Max Vessel Length M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Max Vessel Beam M</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Max Vessel Draft M</td>                     <td style="padding:12px; font-family:monospace;">4.6</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Type Of Harbor</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Size Of Harbor</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Land Area</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Available Berths</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Wharfs</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Main Trades</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Major Exports</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Major Imports</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Source Name</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Source Url</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                          <tr style="border-bottom:1px solid #f3f4f6;">                     <td style="width:45%; padding:12px; font-weight:500;">Source Date</td>                     <td style="padding:12px; font-family:monospace;">N/A</td>                 </tr>                      </table>         </div>     </div>     </div>`)[0];
+                popup_0bd8df8ba55fbeca043592e694d76aac.setContent(html_5127646475166ff9d28a449c3f7534d1);
+            
+        
+
+        geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4.bindPopup(popup_0bd8df8ba55fbeca043592e694d76aac)
+        ;
+
+        
+    
+    
+            geo_json_ad50b64b3c22381dbd3b5fa6f48d3fd4.addTo(map_846b1acdb6d3fefe0a6f4f4b65fbf55a);
+        
+    
+            var measure_control_ea2e665732c63744de81d000b61c126c = new L.Control.Measure(
+                {
+  "position": "topright",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_846b1acdb6d3fefe0a6f4f4b65fbf55a.addControl(measure_control_ea2e665732c63744de81d000b61c126c);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_846b1acdb6d3fefe0a6f4f4b65fbf55a);
+        
+    
+            map_846b1acdb6d3fefe0a6f4f4b65fbf55a.fitBounds(
+                [[22.8227, 69.3496], [22.8227, 69.3496]],
+                {"padding": 100}
+            );
+        
+</script>
+</html>

@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 0,
+      "properties": {
+        "Port_Name": "Navlakhi",
+        "World Port Index (WPI)": NaN,
+        "Boundaries Completed": "Yes",
+        "Port - Boundary polygon Ref.ID": NaN,
+        "Publication": NaN,
+        "Standard Nautical Chart": NaN,
+        "Digital Nautical Chart": NaN,
+        "IHO S-57 Electronic Navigational Chart": NaN,
+        "NAV-AREA": "VIII",
+        "Region Name": "India West Coast -- 48610",
+        "World Water Body": "Arabian Sea; Indian Ocean",
+        "also_known_as": null,
+        "opened_in": null,
+        "constructed_by": null,
+        "operated_by": null,
+        "owned_by": null,
+        "location": "Gujarat",
+        "country": "India",
+        "lat": "22.9574",
+        "lon": 70.4529,
+        "Tidal Range (m)": "1.5",
+        "Entrance Width (m)": null,
+        "Channel Depth (m)": null,
+        "Anchorage Depth (m)": "8-Jan",
+        "Cargo Pier Depth (m)": "4",
+        "Oil Terminal Depth (m)": null,
+        "LNG Terminal Depth(m)": null,
+        "Max Vessel Length (m)": null,
+        "Max Vessel Beam (m)": null,
+        "Max Vessel Draft (m)": "5",
+        "type_of_harbor": null,
+        "size_of_harbor": null,
+        "land_area": null,
+        "available_berths": null,
+        "wharfs": null,
+        "chairman": null,
+        "main_trades": null,
+        "major_exports": null,
+        "major_imports": null,
+        "source_name": null,
+        "source_url": null,
+        "source_date": "1/1/2026",
+        "state": "Gujarat",
+        "Updates / Source URLs": null,
+        "UN/LOCODE": "INNLK"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.4529,
+          "22.9574"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "Port_Name": "Navlakhi",
+        "World Port Index (WPI)": NaN,
+        "Boundaries Completed": "Yes",
+        "Port - Boundary polygon Ref.ID": NaN,
+        "Publication": NaN,
+        "Standard Nautical Chart": NaN,
+        "Digital Nautical Chart": NaN,
+        "IHO S-57 Electronic Navigational Chart": NaN,
+        "NAV-AREA": "VIII",
+        "Region Name": "India West Coast -- 48610",
+        "World Water Body": "Arabian Sea; Indian Ocean",
+        "also_known_as": null,
+        "opened_in": null,
+        "constructed_by": null,
+        "operated_by": null,
+        "owned_by": null,
+        "location": "Gujarat",
+        "country": "India",
+        "lat": "22.9574",
+        "lon": 70.4529,
+        "Tidal Range (m)": "1.5",
+        "Entrance Width (m)": null,
+        "Channel Depth (m)": null,
+        "Anchorage Depth (m)": "8-Jan",
+        "Cargo Pier Depth (m)": "4",
+        "Oil Terminal Depth (m)": null,
+        "LNG Terminal Depth(m)": null,
+        "Max Vessel Length (m)": null,
+        "Max Vessel Beam (m)": null,
+        "Max Vessel Draft (m)": "5",
+        "type_of_harbor": null,
+        "size_of_harbor": null,
+        "land_area": null,
+        "available_berths": null,
+        "wharfs": null,
+        "chairman": null,
+        "main_trades": null,
+        "major_exports": null,
+        "major_imports": null,
+        "source_name": null,
+        "source_url": null,
+        "source_date": "1/1/2026",
+        "state": "Gujarat",
+        "Updates / Source URLs": null,
+        "UN/LOCODE": "INNLK"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.44109170677578,
+              22.964924825605365
+            ],
+            [
+              70.43800033489703,
+              22.961119635855837
+            ],
+            [
+              70.43891147608187,
+              22.958482906142322
+            ],
+            [
+              70.44512676059594,
+              22.955306777100986
+            ],
+            [
+              70.45140712662433,
+              22.95195078614448
+            ],
+            [
+              70.45697159600559,
+              22.959711388882
+            ],
+            [
+              70.44109170677578,
+              22.964924825605365
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

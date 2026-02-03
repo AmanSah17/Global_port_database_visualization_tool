@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6a0ac5d681e9e5bcf8b412b07266fe2d {
+                    position: relative;
+                    width: 100.0%;
+                    height: 700.0px;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_6a0ac5d681e9e5bcf8b412b07266fe2d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6a0ac5d681e9e5bcf8b412b07266fe2d = L.map(
+                "map_6a0ac5d681e9e5bcf8b412b07266fe2d",
+                {
+                    center: [15.0, 72.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_156a004ced79e9958a11cb30084f39bd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_156a004ced79e9958a11cb30084f39bd.addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+            var polygon_4a38610e2734d26987e846573d94fd3a = L.polygon(
+                [[22.4667, 69.0833], [22.468, 69.087], [22.4675, 69.0855], [22.4667, 69.0833]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_6f25e3083429ffc6339faf15edced8c9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f75b2811b00c1c82532212bfc77d6d6e = $(`<div id="html_f75b2811b00c1c82532212bfc77d6d6e" style="width: 100.0%; height: 100.0%;">             <b>Okha Port (INOKH)</b><br>             GlobalID: <code>{DDB8B4D...</code><br>             UN/LOCODE: <b>INOKH</b><br>             WPI: 48965<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_6f25e3083429ffc6339faf15edced8c9.setContent(html_f75b2811b00c1c82532212bfc77d6d6e);
+            
+        
+
+        polygon_4a38610e2734d26987e846573d94fd3a.bindPopup(popup_6f25e3083429ffc6339faf15edced8c9)
+        ;
+
+        
+    
+    
+            polygon_4a38610e2734d26987e846573d94fd3a.bindTooltip(
+                `<div>
+                     Okha Port (INOKH) (INOKH)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_2fce7d34200a433873b69ccdbb777cc2 = L.polygon(
+                [[21.6333, 69.6167], [21.635, 69.622], [21.631, 69.62], [21.6333, 69.6167]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_789393def0c3cb2bf66c091625d9b002 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_09ce9061ea2d5e174526b53e99fc9a7d = $(`<div id="html_09ce9061ea2d5e174526b53e99fc9a7d" style="width: 100.0%; height: 100.0%;">             <b>Porbandar Port (INPBR)</b><br>             GlobalID: <code>{E4CA4FC...</code><br>             UN/LOCODE: <b>INPBR</b><br>             WPI: 48970<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_789393def0c3cb2bf66c091625d9b002.setContent(html_09ce9061ea2d5e174526b53e99fc9a7d);
+            
+        
+
+        polygon_2fce7d34200a433873b69ccdbb777cc2.bindPopup(popup_789393def0c3cb2bf66c091625d9b002)
+        ;
+
+        
+    
+    
+            polygon_2fce7d34200a433873b69ccdbb777cc2.bindTooltip(
+                `<div>
+                     Porbandar Port (INPBR) (INPBR)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_0e67e56259c23405f483a95d56718ed3 = L.polygon(
+                [[20.9, 70.3667], [20.902, 70.372], [20.898, 70.37], [20.9, 70.3667]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_531be9060ad2e6eebb1d845e9e0a0aad = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e5efa671e22d11db6907845aa06e0f30 = $(`<div id="html_e5efa671e22d11db6907845aa06e0f30" style="width: 100.0%; height: 100.0%;">             <b>Veraval Port (INVER)</b><br>             GlobalID: <code>{E1B47DF...</code><br>             UN/LOCODE: <b>INVER</b><br>             WPI: 48975<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_531be9060ad2e6eebb1d845e9e0a0aad.setContent(html_e5efa671e22d11db6907845aa06e0f30);
+            
+        
+
+        polygon_0e67e56259c23405f483a95d56718ed3.bindPopup(popup_531be9060ad2e6eebb1d845e9e0a0aad)
+        ;
+
+        
+    
+    
+            polygon_0e67e56259c23405f483a95d56718ed3.bindTooltip(
+                `<div>
+                     Veraval Port (INVER) (INVER)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_8c0d9edd6412c0dd05678f00988a0341 = L.polygon(
+                [[22.8333, 69.7333], [22.835, 69.74], [22.83, 69.738], [22.8333, 69.7333]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_04533d2bfa36c311ba0481bf2d574b0f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_88998f26f39ef6d67daa09c63279d62f = $(`<div id="html_88998f26f39ef6d67daa09c63279d62f" style="width: 100.0%; height: 100.0%;">             <b>Mundra Anchorage (INMUN)</b><br>             GlobalID: <code>{EA39E27...</code><br>             UN/LOCODE: <b>INMUN</b><br>             WPI: 48980<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_04533d2bfa36c311ba0481bf2d574b0f.setContent(html_88998f26f39ef6d67daa09c63279d62f);
+            
+        
+
+        polygon_8c0d9edd6412c0dd05678f00988a0341.bindPopup(popup_04533d2bfa36c311ba0481bf2d574b0f)
+        ;
+
+        
+    
+    
+            polygon_8c0d9edd6412c0dd05678f00988a0341.bindTooltip(
+                `<div>
+                     Mundra Anchorage (INMUN) (INMUN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_cc65193bf57d77c4217a969eec8c3406 = L.polygon(
+                [[22.4833, 70.05], [22.485, 70.055], [22.48, 70.053], [22.4833, 70.05]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_01bfaaced1face68a7d244560fad09ff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5f7aaa9283115d31fcdc42d61b5f8025 = $(`<div id="html_5f7aaa9283115d31fcdc42d61b5f8025" style="width: 100.0%; height: 100.0%;">             <b>Jamnagar Bedi (INBDI)</b><br>             GlobalID: <code>{DE6588F...</code><br>             UN/LOCODE: <b>INBDI</b><br>             WPI: 48955<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_01bfaaced1face68a7d244560fad09ff.setContent(html_5f7aaa9283115d31fcdc42d61b5f8025);
+            
+        
+
+        polygon_cc65193bf57d77c4217a969eec8c3406.bindPopup(popup_01bfaaced1face68a7d244560fad09ff)
+        ;
+
+        
+    
+    
+            polygon_cc65193bf57d77c4217a969eec8c3406.bindTooltip(
+                `<div>
+                     Jamnagar Bedi (INBDI) (INBDI)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_8b1dacbedd63d5fc1c5e700809a7622f = L.polygon(
+                [[19.9833, 72.7167], [19.985, 72.722], [19.98, 72.72], [19.9833, 72.7167]],
+                {"bubblingMouseEvents": true, "color": "darkgreen", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkgreen", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_923c6e3e879d791bd67e82b6618f20cc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d48a74e8b3a0bd49b0bdda1ee06af45e = $(`<div id="html_d48a74e8b3a0bd49b0bdda1ee06af45e" style="width: 100.0%; height: 100.0%;">             <b>Dahanu Creek (INDHN)</b><br>             GlobalID: <code>{6DD3B5A...</code><br>             UN/LOCODE: <b>INDHN</b><br>             WPI: 49005<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_923c6e3e879d791bd67e82b6618f20cc.setContent(html_d48a74e8b3a0bd49b0bdda1ee06af45e);
+            
+        
+
+        polygon_8b1dacbedd63d5fc1c5e700809a7622f.bindPopup(popup_923c6e3e879d791bd67e82b6618f20cc)
+        ;
+
+        
+    
+    
+            polygon_8b1dacbedd63d5fc1c5e700809a7622f.bindTooltip(
+                `<div>
+                     Dahanu Creek (INDHN) (INDHN)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_9ad0905ba4694fc99dd6510d5510b5bc = L.polygon(
+                [[20.85, 71.3333], [20.852, 71.34], [20.848, 71.338], [20.85, 71.3333]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "pink", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+        
+    
+        var popup_3eef8d760aa2f60a4961255253ecec08 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2123b837ed9a85b70acdfa8e7d4e2087 = $(`<div id="html_2123b837ed9a85b70acdfa8e7d4e2087" style="width: 100.0%; height: 100.0%;">             <b>Jafrabad Anchorage (INJFD)</b><br>             GlobalID: <code>{748C875...</code><br>             UN/LOCODE: <b>INJFD</b><br>             WPI: 48985<br>             <hr>             <small>Gujarat Minor Port - Category II</small>             </div>`)[0];
+                popup_3eef8d760aa2f60a4961255253ecec08.setContent(html_2123b837ed9a85b70acdfa8e7d4e2087);
+            
+        
+
+        polygon_9ad0905ba4694fc99dd6510d5510b5bc.bindPopup(popup_3eef8d760aa2f60a4961255253ecec08)
+        ;
+
+        
+    
+    
+            polygon_9ad0905ba4694fc99dd6510d5510b5bc.bindTooltip(
+                `<div>
+                     Jafrabad Anchorage (INJFD) (INJFD)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_e2ef879ada298084ea04f7dc0aafae37_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_156a004ced79e9958a11cb30084f39bd,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_e2ef879ada298084ea04f7dc0aafae37 = L.control.layers(
+                layer_control_e2ef879ada298084ea04f7dc0aafae37_layers.base_layers,
+                layer_control_e2ef879ada298084ea04f7dc0aafae37_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_6a0ac5d681e9e5bcf8b412b07266fe2d);
+
+        
+    
+            var tile_layer_b0e3df1ab1c8b8e216292c7a768334e9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_93da6650d59d06d289414d69a2d11fc5 = new L.Control.MiniMap(
+                tile_layer_b0e3df1ab1c8b8e216292c7a768334e9,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": false,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_6a0ac5d681e9e5bcf8b412b07266fe2d.addControl(mini_map_93da6650d59d06d289414d69a2d11fc5);
+        
+    
+            var measure_control_d2735e10af5b3cdaa6a70924c45f68ab = new L.Control.Measure(
+                {
+  "position": "topright",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_6a0ac5d681e9e5bcf8b412b07266fe2d.addControl(measure_control_d2735e10af5b3cdaa6a70924c45f68ab);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            map_6a0ac5d681e9e5bcf8b412b07266fe2d.fitBounds(
+                [[22.4667, 69.0833], [21.631, 69.6167], [20.898, 70.3667], [22.83, 69.7333], [22.48, 70.05], [19.98, 72.7167], [20.848, 71.3333], [22.468, 69.087], [21.635, 69.622], [20.902, 70.372], [22.835, 69.74], [22.485, 70.055], [19.985, 72.722], [20.852, 71.34]],
+                {}
+            );
+        
+</script>
+</html>

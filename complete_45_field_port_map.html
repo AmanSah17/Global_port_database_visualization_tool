@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ad3b659577c9c69e290e846f855104f1 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+    <style>
+        .leaflet-popup-content-wrapper { background: #f8fafc !important; border-radius: 20px !important; }
+        .leaflet-popup-content { background: #f8fafc !important; margin: 0 !important; }
+        .leaflet-popup-tip { background: #1e40af !important; }
+    </style>
+    
+    
+    <div style="position:fixed;top:20px;left:60px;width:450px;padding:35px;
+                background:linear-gradient(145deg,#0f766e,#115e59);color:white;
+                border-radius:28px;z-index:10000;box-shadow:0 30px 80px rgba(0,0,0,0.4);
+                font-family:'Segoe UI',sans-serif;">
+        <h2 style="margin:0 0 30px 0;font-size:24px;font-weight:800;">🌊 GLOBAL PORT INTELLIGENCE</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;font-size:14px;">
+            <div style="text-align:center;padding:30px;background:rgba(255,255,255,0.15);border-radius:20px;">
+                <div style="font-size:38px;font-weight:900;color:#fbbf24;">1</div>
+                <div>Total Ports</div>
+            </div>
+            <div style="text-align:center;padding:30px;background:rgba(255,255,255,0.15);border-radius:20px;">
+                <div style="font-size:38px;font-weight:900;color:#34d399;">0</div>
+                <div>Deep Water (>10m)</div>
+            </div>
+            <div style="text-align:center;padding:30px;background:rgba(255,255,255,0.15);border-radius:20px;">
+                <div style="font-size:38px;font-weight:900;color:#60a5fa;">1</div>
+                <div>With Boundaries</div>
+            </div>
+        </div>
+        <div style="margin-top:25px;padding:20px;background:rgba(255,255,255,0.25);
+                    border-radius:20px;text-align:center;font-weight:800;font-size:15px;color:#86efac;">
+            ✅ 63 Columns • 10 Schema Categories • 8-Decimal Precision
+        </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_ad3b659577c9c69e290e846f855104f1" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ad3b659577c9c69e290e846f855104f1 = L.map(
+                "map_ad3b659577c9c69e290e846f855104f1",
+                {
+                    center: [22.83, 69.37],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_2030b515369ccb7070756b666c362182 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2030b515369ccb7070756b666c362182.addTo(map_ad3b659577c9c69e290e846f855104f1);
+        
+    
+            var marker_cluster_6424603cd60e1cd8a37d784f75572c48 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_b19cd06a62bba35da64b6426c46d214a = L.marker(
+                [22.8227, 69.3496],
+                {
+}
+            ).addTo(marker_cluster_6424603cd60e1cd8a37d784f75572c48);
+        
+    
+            var icon_b9be92715b24dd1984cd4d193f3b3670 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ship",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+  "iconSize": [36, 36],
+}
+            );
+        
+    
+        var popup_8706c911f7de040bb712ddba4d1971d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f7eadea2ea0d151a04e8607920544afc = $(`<div id="html_f7eadea2ea0d151a04e8607920544afc" style="width: 100.0%; height: 100.0%;">     <div style="width:320px;padding:20px;background:#f8fafc;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.2);">         <h3 style="color:#1e40af;margin:0 0 15px 0;font-size:18px;">🚢 Mandvi</h3>         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;">             <div><strong>🆔 UN/LOCODE:</strong><br>INMDV</div>             <div><strong>📍 Coordinates:</strong><br>22.822700°, 69.349600°</div>             <div><strong>⚓ Max Draft:</strong><br>4.60m</div>             <div><strong>🌊 Channel:</strong><br>6.70m</div>         </div>         <div style="margin-top:15px;padding:12px;background:#e0f2fe;border-radius:8px;font-size:12px;text-align:center;">             👆 <strong>Click boundary polygon for 45+ field intelligence dashboard</strong>         </div>     </div>     </div>`)[0];
+                popup_8706c911f7de040bb712ddba4d1971d9.setContent(html_f7eadea2ea0d151a04e8607920544afc);
+            
+        
+
+        marker_b19cd06a62bba35da64b6426c46d214a.bindPopup(popup_8706c911f7de040bb712ddba4d1971d9)
+        ;
+
+        
+    
+    
+            marker_b19cd06a62bba35da64b6426c46d214a.bindTooltip(
+                `<div>
+                     N/A (0.0m)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b19cd06a62bba35da64b6426c46d214a.setIcon(icon_b9be92715b24dd1984cd4d193f3b3670);
+            
+    
+            marker_cluster_6424603cd60e1cd8a37d784f75572c48.addTo(map_ad3b659577c9c69e290e846f855104f1);
+        
+    
+        function geo_json_deb3b3d85c1f15dc0acaadd815111e2b_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1e40af", "dashArray": "10, 5", "fillColor": "green", "fillOpacity": 0.25, "weight": 5};
+            }
+        }
+
+        function geo_json_deb3b3d85c1f15dc0acaadd815111e2b_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_deb3b3d85c1f15dc0acaadd815111e2b = L.geoJson(null, {
+                onEachFeature: geo_json_deb3b3d85c1f15dc0acaadd815111e2b_onEachFeature,
+            
+                style: geo_json_deb3b3d85c1f15dc0acaadd815111e2b_styler,
+            ...{
+}
+        });
+
+        function geo_json_deb3b3d85c1f15dc0acaadd815111e2b_add (data) {
+            geo_json_deb3b3d85c1f15dc0acaadd815111e2b
+                .addData(data);
+        }
+            geo_json_deb3b3d85c1f15dc0acaadd815111e2b_add({"features": [{"geometry": {"coordinates": [[[69.346495044, 22.815530487], [69.356300664, 22.815387996], [69.356467719, 22.817916226], [69.353508782, 22.817726173], [69.353547987, 22.818451497], [69.353881979, 22.820699509], [69.354680504, 22.822650188], [69.355202854, 22.824668238], [69.351151273, 22.825282048], [69.349793198, 22.823748329], [69.348170629, 22.822458686], [69.346495044, 22.815530487]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+        var popup_14b0749343de971ec3b126ffe4119137 = L.popup({
+  "maxWidth": 950,
+  "maxHeight": 800,
+});
+
+        
+            
+                var html_786db117c59b9118a892e1d2c746578b = $(`<div id="html_786db117c59b9118a892e1d2c746578b" style="width: 100.0%; height: 100.0%;">     <div style="width:950px; max-height:800px; overflow-y:auto;                  font-family:Arial,sans-serif; background:#f8fafc;                  border-radius:20px; padding:25px; box-shadow:0 10px 40px rgba(0,0,0,0.2);">          <!-- EXECUTIVE HEADER -->         <div style="background:linear-gradient(135deg,#1e40af,#3b82f6); color:white;                      padding:30px; border-radius:20px; text-align:center; margin:-25px -25px 25px -25px;">             <h1 style="margin:0; font-size:28px; font-weight:800;">🌊 COMPLETE PORT INTELLIGENCE</h1>             <h2 style="margin:10px 0 0 0; font-size:22px;">                 <strong>N/A</strong>                  <span style="font-size:18px;">(N/A)</span>             </h2>             <div style="font-size:15px; opacity:0.95; margin-top:10px;">                 INDIA • Gujarat             </div>         </div>          <!-- NAVIGATION SPECS GRID -->         <div style="background:#f0fdf4; padding:25px; border-radius:15px; margin-bottom:25px;">             <h3 style="margin:0 0 20px 0; color:#166534; font-size:18px;">⚓ NAVIGATION SPECIFICATIONS</h3>             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; font-size:14px;">                  </div>         </div>          <!-- COMPLETE 45-FIELD TABLE -->         <div style="max-height:500px; overflow-y:auto; border:2px solid #e5e7eb;                      border-radius:15px; background:white; padding:25px;">             <h3 style="margin:0 0 20px 0; color:#1e40af; font-size:18px;">📋 ALL 45+ DATA FIELDS</h3>             <table style="width:100%; font-size:13px; border-collapse:collapse;">                 <thead>                     <tr style="background:#f3f4f6;">                         <th style="padding:12px 15px; text-align:left; font-weight:600; border-bottom:2px solid #e5e7eb;">Field</th>                         <th style="padding:12px 15px; text-align:left; font-weight:600; border-bottom:2px solid #e5e7eb;">Value</th>                     </tr>                 </thead>                 <tbody>                          <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Port Name</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Un/Locode</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">World Port Index (Wpi)</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Boundaries Completed</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Port - Boundary Polygon Ref.Id</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Publication</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Standard Nautical Chart</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Digital Nautical Chart</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Iho S-57 Electronic Navigational Chart</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Nav-Area</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Region Name</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">World Water Body</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Also Known As</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Opened In</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Constructed By</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Operated By</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Owned By</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Location</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Country</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">INDIA</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Lat</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">22.82270000</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Lon</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">69.34960000</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Tidal Range M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Entrance Width M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Channel Depth M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Anchorage Depth M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Cargo Pier Depth M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Oil Terminal Depth M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Lng Terminal Depthm</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Max Vessel Length M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Max Vessel Beam M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Max Vessel Draft M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Type Of Harbor</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Size Of Harbor</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Land Area</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Available Berths</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Wharfs</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Chairman</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Main Trades</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Major Exports</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Major Imports</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Source Name</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Source Url</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Source Date</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">State</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">Gujarat</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Updates / Source Urls</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#fef2f2;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Countrty Iso</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">N/A</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Lat</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">22.82270000</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Lon</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">69.34960000</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Boundary Geojson</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">{"type":"Polygon","coordinates":[[[69.346495044,22.815530487],[69.356300664,22.815387996],[69.356467719,22.817916226],[69.353508782,22.817726173],[69.353547987,22.818451497],[69.353881979,22.820699509],[69.354680504,22.822650188],[69.355202854,22.824668238],[69.351151273,22.825282048],[69.349793198,22.823748329],[69.348170629,22.822458686],[69.346495044,22.815530487]]]}</td>                     </tr>                              <tr style="background:#f9fafb;">                         <td style="padding:12px 15px; font-weight:500; border-bottom:1px solid #f3f4f6;">Max Vessel Draft M</td>                         <td style="padding:12px 15px; font-family:monospace; border-bottom:1px solid #f3f4f6;">4.6</td>                     </tr>                          </tbody>             </table>         </div>          <!-- FOOTER -->         <div style="text-align:center; padding:25px; font-size:14px; color:#6b7280;                      border-top:3px solid #3b82f6; margin-top:25px; border-radius:12px; background:#f8fafc;">             <strong>✅ COMPLETE DATASET</strong> | 45 CSV Fields + Database | Production Maritime Intelligence         </div>     </div>     </div>`)[0];
+                popup_14b0749343de971ec3b126ffe4119137.setContent(html_786db117c59b9118a892e1d2c746578b);
+            
+        
+
+        geo_json_deb3b3d85c1f15dc0acaadd815111e2b.bindPopup(popup_14b0749343de971ec3b126ffe4119137)
+        ;
+
+        
+    
+    
+            geo_json_deb3b3d85c1f15dc0acaadd815111e2b.addTo(map_ad3b659577c9c69e290e846f855104f1);
+        
+    
+            var measure_control_5a972489c0ceea59a2a947f1bafcade2 = new L.Control.Measure(
+                {
+  "position": "topright",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_ad3b659577c9c69e290e846f855104f1.addControl(measure_control_5a972489c0ceea59a2a947f1bafcade2);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_ad3b659577c9c69e290e846f855104f1);
+        
+    
+            var layer_control_0465c170f53f1a23163ec225058c8f47_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_2030b515369ccb7070756b666c362182,
+                },
+                overlays :  {
+                    "macro_element_6424603cd60e1cd8a37d784f75572c48" : marker_cluster_6424603cd60e1cd8a37d784f75572c48,
+                    "macro_element_deb3b3d85c1f15dc0acaadd815111e2b" : geo_json_deb3b3d85c1f15dc0acaadd815111e2b,
+                },
+            };
+            let layer_control_0465c170f53f1a23163ec225058c8f47 = L.control.layers(
+                layer_control_0465c170f53f1a23163ec225058c8f47_layers.base_layers,
+                layer_control_0465c170f53f1a23163ec225058c8f47_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_ad3b659577c9c69e290e846f855104f1);
+
+        
+    
+            map_ad3b659577c9c69e290e846f855104f1.fitBounds(
+                [[22.8227, 69.3496], [22.8227, 69.3496]],
+                {"padding": [100, 100]}
+            );
+        
+</script>
+</html>
