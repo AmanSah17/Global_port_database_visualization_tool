@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHCH",
+  "geometry": null,
+  "properties": {
+    "name": "Hechi",
+    "url": "https://www.searates.com/en/port/hechi_cn",
+    "features": {},
+    "un_locode": "CNHCH"
+  }
+}

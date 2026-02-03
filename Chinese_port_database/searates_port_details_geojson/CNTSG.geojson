@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNTSG",
+  "geometry": null,
+  "properties": {
+    "name": "Gongyi",
+    "url": "https://www.searates.com/en/port/gongyi_cn",
+    "features": {},
+    "un_locode": "CNTSG"
+  }
+}

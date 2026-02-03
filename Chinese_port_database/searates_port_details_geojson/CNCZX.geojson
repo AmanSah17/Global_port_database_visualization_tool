@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNCZX",
+  "geometry": null,
+  "properties": {
+    "name": "Changzhou",
+    "url": "https://www.searates.com/en/port/changzhou_cn",
+    "features": {},
+    "un_locode": "CNCZX"
+  }
+}

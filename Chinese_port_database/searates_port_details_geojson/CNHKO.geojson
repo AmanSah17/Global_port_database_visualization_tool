@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHKO",
+  "geometry": null,
+  "properties": {
+    "name": "Haikou",
+    "url": "https://www.searates.com/en/port/haikou_cn",
+    "features": {},
+    "un_locode": "CNHKO"
+  }
+}

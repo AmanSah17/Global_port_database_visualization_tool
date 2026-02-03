@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNCGM",
+  "geometry": null,
+  "properties": {
+    "name": "Chongming",
+    "url": "https://www.searates.com/en/port/chongming_cn",
+    "features": {},
+    "un_locode": "CNCGM"
+  }
+}

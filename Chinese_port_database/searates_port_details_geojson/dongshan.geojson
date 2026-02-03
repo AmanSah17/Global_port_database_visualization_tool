@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "dongshan",
+  "geometry": null,
+  "properties": {
+    "name": "Dongshan",
+    "url": "https://www.searates.com/en/port/dongshan_cn",
+    "features": {}
+  }
+}

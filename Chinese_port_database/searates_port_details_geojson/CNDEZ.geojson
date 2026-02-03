@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDEZ",
+  "geometry": null,
+  "properties": {
+    "name": "Dezhou",
+    "url": "https://www.searates.com/en/port/dezhou_cn",
+    "features": {},
+    "un_locode": "CNDEZ"
+  }
+}

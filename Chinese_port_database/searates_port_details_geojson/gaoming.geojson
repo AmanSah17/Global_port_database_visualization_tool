@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "gaoming",
+  "geometry": null,
+  "properties": {
+    "name": "Gaoming",
+    "url": "https://www.searates.com/en/port/gaoming_cn",
+    "features": {}
+  }
+}

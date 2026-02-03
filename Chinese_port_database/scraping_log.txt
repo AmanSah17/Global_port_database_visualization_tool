@@ -1,0 +1,82 @@
+Scraping Log - Chinese Ports (SeaRates)
+========================================
+
+--- Processing Anqing (https://www.searates.com/en/port/anqing_cn) ---
+SUCCESS: Extracted Decimal Coords: 30.51158, 117.0535
+SUCCESS: Found Address: Administration Office 7 Yanjiang Zhong Road Anqing, Anhui 246030 China
+INFO: Telephone is empty or '-'
+SUCCESS: Found Fax: 86 556 554 2843
+SUCCESS: Found UN/LOCODE: CNAQG
+INFO: Website is empty or '-'
+SUCCESS: Found Terminal: Yes
+MISSING: Feature section 'Piloting services' not found.
+SUCCESS: Found 19 items for Supplies
+MISSING: Feature section 'Lifts and cranes' not found.
+MISSING: Feature section 'Loading and unloading' not found.
+MISSING: Feature section 'Port services' not found.
+INFO: Repair header found but no items extracted.
+SUCCESS: Found 15 items for Communication
+
+--- Processing Anshan (https://www.searates.com/en/port/anshan_cn) ---
+SUCCESS: Extracted Decimal Coords: 41.07, 123.0
+INFO: Address is empty or '-'
+INFO: Telephone is empty or '-'
+INFO: Fax is empty or '-'
+SUCCESS: Found UN/LOCODE: CNASN
+INFO: Website is empty or '-'
+SUCCESS: Found Terminal: No
+MISSING: Feature section 'Piloting services' not found.
+SUCCESS: Found 19 items for Supplies
+MISSING: Feature section 'Lifts and cranes' not found.
+MISSING: Feature section 'Loading and unloading' not found.
+MISSING: Feature section 'Port services' not found.
+INFO: Repair header found but no items extracted.
+SUCCESS: Found 17 items for Communication
+
+--- Processing Bahe (https://www.searates.com/en/port/bahe_cn) ---
+SUCCESS: Extracted Decimal Coords: 30.3971866, 115.0164924
+INFO: Address is empty or '-'
+INFO: Telephone is empty or '-'
+INFO: Fax is empty or '-'
+SUCCESS: Found UN/LOCODE: CNBAH
+INFO: Website is empty or '-'
+SUCCESS: Found Terminal: No
+MISSING: Feature section 'Piloting services' not found.
+SUCCESS: Found 19 items for Supplies
+MISSING: Feature section 'Lifts and cranes' not found.
+MISSING: Feature section 'Loading and unloading' not found.
+MISSING: Feature section 'Port services' not found.
+INFO: Repair header found but no items extracted.
+SUCCESS: Found 17 items for Communication
+
+--- Processing Baimajing (https://www.searates.com/en/port/baimajing_cn) ---
+SUCCESS: Extracted Decimal Coords: 19.42, 109.13
+INFO: Address is empty or '-'
+INFO: Telephone is empty or '-'
+INFO: Fax is empty or '-'
+SUCCESS: Found UN/LOCODE: CNBMJ
+INFO: Website is empty or '-'
+SUCCESS: Found Terminal: No
+MISSING: Feature section 'Piloting services' not found.
+SUCCESS: Found 19 items for Supplies
+MISSING: Feature section 'Lifts and cranes' not found.
+MISSING: Feature section 'Loading and unloading' not found.
+MISSING: Feature section 'Port services' not found.
+INFO: Repair header found but no items extracted.
+SUCCESS: Found 17 items for Communication
+
+--- Processing Bao'An (https://www.searates.com/en/port/baoan_cn) ---
+SUCCESS: Extracted Decimal Coords: 22.5498781, 113.8718961
+INFO: Address is empty or '-'
+INFO: Telephone is empty or '-'
+INFO: Fax is empty or '-'
+INFO: UN/LOCODE is empty or '-'
+INFO: Website is empty or '-'
+SUCCESS: Found Terminal: No
+MISSING: Feature section 'Piloting services' not found.
+SUCCESS: Found 19 items for Supplies
+MISSING: Feature section 'Lifts and cranes' not found.
+MISSING: Feature section 'Loading and unloading' not found.
+MISSING: Feature section 'Port services' not found.
+INFO: Repair header found but no items extracted.
+SUCCESS: Found 17 items for Communication

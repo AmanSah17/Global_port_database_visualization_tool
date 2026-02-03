@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNCIH",
+  "geometry": null,
+  "properties": {
+    "name": "Changzhi",
+    "url": "https://www.searates.com/en/port/changzhi_cn",
+    "features": {},
+    "un_locode": "CNCIH"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDAA",
+  "geometry": null,
+  "properties": {
+    "name": "Dagang",
+    "url": "https://www.searates.com/en/port/dagang_cn",
+    "features": {},
+    "un_locode": "CNDAA"
+  }
+}

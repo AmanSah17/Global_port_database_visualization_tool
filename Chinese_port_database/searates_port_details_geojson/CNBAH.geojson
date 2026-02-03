@@ -1,0 +1,59 @@
+{
+  "type": "Feature",
+  "id": "CNBAH",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      115.0164924,
+      30.3971866
+    ]
+  },
+  "properties": {
+    "name": "Bahe",
+    "url": "https://www.searates.com/en/port/bahe_cn",
+    "features": {
+      "supplies": [
+        "Pilotage",
+        "Compulsory",
+        "Available",
+        "Advisable",
+        "Local Assist",
+        "Provisions",
+        "Fuel Oil",
+        "Deck",
+        "Water",
+        "Diesel Oil",
+        "Engine",
+        "Lifts & Cranes",
+        "0-24 Ton Lifts",
+        "25-49 Ton Lifts",
+        "50-100 Ton Lifts",
+        "100+ Ton Lifts",
+        "Fixed Cranes",
+        "Mobile Cranes",
+        "Floating Cranes"
+      ],
+      "communication": [
+        "Repairs, Drydock & Other Services",
+        "Ship Repairs",
+        "-",
+        "Marine Railroad",
+        "-",
+        "Degauss",
+        "-",
+        "Drydock Size",
+        "-",
+        "Garbage Disposal",
+        "Dirty Ballast",
+        "Telephone",
+        "Radio",
+        "Air",
+        "Telegraph",
+        "Radio Tel",
+        "Rail"
+      ]
+    },
+    "un_locode": "CNBAH",
+    "terminal": "No"
+  }
+}

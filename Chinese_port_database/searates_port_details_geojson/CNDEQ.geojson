@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDEQ",
+  "geometry": null,
+  "properties": {
+    "name": "Deqing",
+    "url": "https://www.searates.com/en/port/deqing_cn",
+    "features": {},
+    "un_locode": "CNDEQ"
+  }
+}

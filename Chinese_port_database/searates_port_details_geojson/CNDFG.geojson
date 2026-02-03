@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDFG",
+  "geometry": null,
+  "properties": {
+    "name": "Dafeng",
+    "url": "https://www.searates.com/en/port/dafeng_cn",
+    "features": {},
+    "un_locode": "CNDFG"
+  }
+}

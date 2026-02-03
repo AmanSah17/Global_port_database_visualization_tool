@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDAL",
+  "geometry": null,
+  "properties": {
+    "name": "Dalian",
+    "url": "https://www.searates.com/en/port/dalian_cn",
+    "features": {},
+    "un_locode": "CNDAL"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNGUG",
+  "geometry": null,
+  "properties": {
+    "name": "Guigang",
+    "url": "https://www.searates.com/en/port/guigang_cn",
+    "features": {},
+    "un_locode": "CNGUG"
+  }
+}

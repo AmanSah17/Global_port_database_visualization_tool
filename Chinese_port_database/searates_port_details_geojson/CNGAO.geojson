@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNGAO",
+  "geometry": null,
+  "properties": {
+    "name": "Gaogang",
+    "url": "https://www.searates.com/en/port/gaogang_cn",
+    "features": {},
+    "un_locode": "CNGAO"
+  }
+}

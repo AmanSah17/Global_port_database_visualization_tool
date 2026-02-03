@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNFZH",
+  "geometry": null,
+  "properties": {
+    "name": "Fuzhou",
+    "url": "https://www.searates.com/en/port/fuzhou_cn",
+    "features": {},
+    "un_locode": "CNFZH"
+  }
+}

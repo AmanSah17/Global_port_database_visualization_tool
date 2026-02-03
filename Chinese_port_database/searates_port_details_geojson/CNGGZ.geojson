@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNGGZ",
+  "geometry": null,
+  "properties": {
+    "name": "Guangzhou",
+    "url": "https://www.searates.com/en/port/guangzhou_cn",
+    "features": {},
+    "un_locode": "CNGGZ"
+  }
+}

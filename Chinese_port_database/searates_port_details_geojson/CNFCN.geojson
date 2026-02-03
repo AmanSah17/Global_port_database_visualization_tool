@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNFCN",
+  "geometry": null,
+  "properties": {
+    "name": "Fangcun",
+    "url": "https://www.searates.com/en/port/fangcun_cn",
+    "features": {},
+    "un_locode": "CNFCN"
+  }
+}

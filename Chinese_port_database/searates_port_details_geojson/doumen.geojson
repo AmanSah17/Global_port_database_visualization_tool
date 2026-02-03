@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "doumen",
+  "geometry": null,
+  "properties": {
+    "name": "Doumen",
+    "url": "https://www.searates.com/en/port/doumen_cn",
+    "features": {}
+  }
+}

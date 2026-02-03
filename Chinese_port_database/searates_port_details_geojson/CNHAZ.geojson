@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHAZ",
+  "geometry": null,
+  "properties": {
+    "name": "Hangzhou",
+    "url": "https://www.searates.com/en/port/hangzhou_cn",
+    "features": {},
+    "un_locode": "CNHAZ"
+  }
+}

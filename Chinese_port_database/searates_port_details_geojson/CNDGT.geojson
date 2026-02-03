@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDGT",
+  "geometry": null,
+  "properties": {
+    "name": "Dongtai",
+    "url": "https://www.searates.com/en/port/dongtai_cn",
+    "features": {},
+    "un_locode": "CNDGT"
+  }
+}

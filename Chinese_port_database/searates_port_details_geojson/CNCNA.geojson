@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNCNA",
+  "geometry": null,
+  "properties": {
+    "name": "Changsha",
+    "url": "https://www.searates.com/en/port/changsha_cn",
+    "features": {},
+    "un_locode": "CNCNA"
+  }
+}

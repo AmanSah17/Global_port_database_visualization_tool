@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "chiwan",
+  "geometry": null,
+  "properties": {
+    "name": "Chiwan",
+    "url": "https://www.searates.com/en/port/chiwan_cn",
+    "features": {}
+  }
+}

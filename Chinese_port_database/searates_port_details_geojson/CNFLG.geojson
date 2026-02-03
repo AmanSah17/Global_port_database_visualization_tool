@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNFLG",
+  "geometry": null,
+  "properties": {
+    "name": "Fuling",
+    "url": "https://www.searates.com/en/port/fuling_cn",
+    "features": {},
+    "un_locode": "CNFLG"
+  }
+}

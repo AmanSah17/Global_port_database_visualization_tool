@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNBJS",
+  "geometry": null,
+  "properties": {
+    "name": "Beijing",
+    "url": "https://www.searates.com/en/port/beijing_cn",
+    "features": {},
+    "un_locode": "CNBJS"
+  }
+}

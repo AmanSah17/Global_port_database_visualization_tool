@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "chuansha",
+  "geometry": null,
+  "properties": {
+    "name": "Chuansha",
+    "url": "https://www.searates.com/en/port/chuansha_cn",
+    "features": {}
+  }
+}

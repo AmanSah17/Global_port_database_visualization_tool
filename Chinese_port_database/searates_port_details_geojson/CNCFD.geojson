@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNCFD",
+  "geometry": null,
+  "properties": {
+    "name": "Caofeidian Pt",
+    "url": "https://www.searates.com/en/port/caofeidianpt_cn",
+    "features": {},
+    "un_locode": "CNCFD"
+  }
+}

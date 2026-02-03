@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDGG",
+  "geometry": null,
+  "properties": {
+    "name": "Dongguan",
+    "url": "https://www.searates.com/en/port/dongguan_cn",
+    "features": {},
+    "un_locode": "CNDGG"
+  }
+}

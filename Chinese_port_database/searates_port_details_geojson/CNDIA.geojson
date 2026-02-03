@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDIA",
+  "geometry": null,
+  "properties": {
+    "name": "DIGANG",
+    "url": "https://www.searates.com/en/port/digang_cn",
+    "features": {},
+    "un_locode": "CNDIA"
+  }
+}

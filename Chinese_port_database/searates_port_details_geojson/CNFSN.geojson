@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNFSN",
+  "geometry": null,
+  "properties": {
+    "name": "Fushun",
+    "url": "https://www.searates.com/en/port/fushun_cn",
+    "features": {},
+    "un_locode": "CNFSN"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNCGD",
+  "geometry": null,
+  "properties": {
+    "name": "Changde",
+    "url": "https://www.searates.com/en/port/changde_cn",
+    "features": {},
+    "un_locode": "CNCGD"
+  }
+}

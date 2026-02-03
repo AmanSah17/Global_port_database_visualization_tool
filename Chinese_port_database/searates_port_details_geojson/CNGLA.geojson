@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNGLA",
+  "geometry": null,
+  "properties": {
+    "name": "Gaolan",
+    "url": "https://www.searates.com/en/port/gaolan_cn",
+    "features": {},
+    "un_locode": "CNGLA"
+  }
+}

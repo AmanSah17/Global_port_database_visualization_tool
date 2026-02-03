@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNBBU",
+  "geometry": null,
+  "properties": {
+    "name": "Bengbu",
+    "url": "https://www.searates.com/en/port/bengbu_cn",
+    "features": {},
+    "un_locode": "CNBBU"
+  }
+}

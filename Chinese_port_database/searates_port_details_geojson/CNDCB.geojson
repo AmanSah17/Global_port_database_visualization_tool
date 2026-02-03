@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNDCB",
+  "geometry": null,
+  "properties": {
+    "name": "Da Chan Bay",
+    "url": "https://www.searates.com/en/port/dachanbay_cn",
+    "features": {},
+    "un_locode": "CNDCB"
+  }
+}

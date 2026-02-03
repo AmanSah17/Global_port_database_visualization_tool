@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "changshu",
+  "geometry": null,
+  "properties": {
+    "name": "Changshu",
+    "url": "https://www.searates.com/en/port/changshu_cn",
+    "features": {}
+  }
+}

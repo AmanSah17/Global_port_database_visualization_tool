@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNGIS",
+  "geometry": null,
+  "properties": {
+    "name": "Guishan",
+    "url": "https://www.searates.com/en/port/guishan_cn",
+    "features": {},
+    "un_locode": "CNGIS"
+  }
+}

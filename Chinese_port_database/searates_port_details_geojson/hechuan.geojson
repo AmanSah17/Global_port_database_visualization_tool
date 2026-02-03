@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "hechuan",
+  "geometry": null,
+  "properties": {
+    "name": "Hechuan",
+    "url": "https://www.searates.com/en/port/hechuan_cn",
+    "features": {}
+  }
+}
