@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLUZ",
+  "geometry": null,
+  "properties": {
+    "name": "Luzhou",
+    "url": "https://www.searates.com/en/port/luzhou_cn",
+    "features": {},
+    "un_locode": "CNLUZ"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLYF",
+  "geometry": null,
+  "properties": {
+    "name": "Longyan",
+    "url": "https://www.searates.com/en/port/longyan_cn",
+    "features": {},
+    "un_locode": "CNLYF"
+  }
+}

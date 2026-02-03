@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHNH",
+  "geometry": null,
+  "properties": {
+    "name": "Huanghua",
+    "url": "https://www.searates.com/en/port/huanghua_cn",
+    "features": {},
+    "un_locode": "CNHNH"
+  }
+}

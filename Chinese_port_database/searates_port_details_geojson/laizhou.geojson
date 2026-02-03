@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "laizhou",
+  "geometry": null,
+  "properties": {
+    "name": "Laizhou",
+    "url": "https://www.searates.com/en/port/laizhou_cn",
+    "features": {}
+  }
+}

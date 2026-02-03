@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNKNM",
+  "geometry": null,
+  "properties": {
+    "name": "Kunming",
+    "url": "https://www.searates.com/en/port/kunming_cn",
+    "features": {},
+    "un_locode": "CNKNM"
+  }
+}

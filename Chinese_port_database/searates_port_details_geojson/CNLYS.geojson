@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLYS",
+  "geometry": null,
+  "properties": {
+    "name": "Liaoyang",
+    "url": "https://www.searates.com/en/port/liaoyang_cn",
+    "features": {},
+    "un_locode": "CNLYS"
+  }
+}

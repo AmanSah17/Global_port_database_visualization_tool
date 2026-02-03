@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLFZ",
+  "geometry": null,
+  "properties": {
+    "name": "Langfang",
+    "url": "https://www.searates.com/en/port/langfang_cn",
+    "features": {},
+    "un_locode": "CNLFZ"
+  }
+}

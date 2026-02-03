@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLYI",
+  "geometry": null,
+  "properties": {
+    "name": "Linyi",
+    "url": "https://www.searates.com/en/port/linyi_cn",
+    "features": {},
+    "un_locode": "CNLYI"
+  }
+}

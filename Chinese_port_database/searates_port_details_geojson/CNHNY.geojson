@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHNY",
+  "geometry": null,
+  "properties": {
+    "name": "Hengyang",
+    "url": "https://www.searates.com/en/port/hengyang_cn",
+    "features": {},
+    "un_locode": "CNHNY"
+  }
+}

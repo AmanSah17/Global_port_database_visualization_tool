@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHAS",
+  "geometry": null,
+  "properties": {
+    "name": "Heshan",
+    "url": "https://www.searates.com/en/port/heshan_cn",
+    "features": {},
+    "un_locode": "CNHAS"
+  }
+}

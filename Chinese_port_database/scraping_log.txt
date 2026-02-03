@@ -80,3 +80,225 @@ MISSING: Feature section 'Loading and unloading' not found.
 MISSING: Feature section 'Port services' not found.
 INFO: Repair header found but no items extracted.
 SUCCESS: Found 17 items for Communication
+
+
+--- Starting Full Scale Scrape ---
+
+--- Processing Anqing (https://www.searates.com/en/port/anqing_cn) ---
+SUCCESS: Coords 30.51158, 117.0535
+
+--- Processing Anshan (https://www.searates.com/en/port/anshan_cn) ---
+SUCCESS: Coords 41.07, 123.0
+
+--- Processing Bahe (https://www.searates.com/en/port/bahe_cn) ---
+SUCCESS: Coords 30.3971866, 115.0164924
+
+--- Processing Baimajing (https://www.searates.com/en/port/baimajing_cn) ---
+SUCCESS: Coords 19.42, 109.13
+
+--- Processing Bao'An (https://www.searates.com/en/port/baoan_cn) ---
+SUCCESS: Coords 22.5498781, 113.8718961
+INFO: Resolved LOCODE from CSV: CNBON
+
+--- Processing Baotou (https://www.searates.com/en/port/baotou_cn) ---
+SUCCESS: Coords 40.39, 109.49
+
+--- Processing Basou (https://www.searates.com/en/port/basou_cn) ---
+SUCCESS: Coords 19.0870234, 108.6358936
+
+--- Processing Bayuquan (https://www.searates.com/en/port/bayuquan_cn) ---
+SUCCESS: Coords 40.6861972, 122.2448543
+
+--- Processing Beihai (https://www.searates.com/en/port/beihai_cn) ---
+SUCCESS: Coords 21.47948, 109.06373
+
+--- Processing Beijiao (https://www.searates.com/en/port/beijiao_cn) ---
+SUCCESS: Coords 22.894374, 113.169138
+
+--- Processing Beijing (https://www.searates.com/en/port/beijing_cn) ---
+INFO: Resolved LOCODE from CSV: CNBJS
+
+--- Processing Beipei (https://www.searates.com/en/port/beipei_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Bengbu (https://www.searates.com/en/port/bengbu_cn) ---
+INFO: Resolved LOCODE from CSV: CNBBU
+
+--- Processing Binhai (https://www.searates.com/en/port/binhai_cn) ---
+INFO: Resolved LOCODE from CSV: CNBHX
+
+--- Processing Buji (https://www.searates.com/en/port/buji_cn) ---
+INFO: Resolved LOCODE from CSV: CNBUJ
+
+--- Processing Caofeidian Pt (https://www.searates.com/en/port/caofeidianpt_cn) ---
+INFO: Resolved LOCODE from CSV: CNCFD
+
+--- Processing Changde (https://www.searates.com/en/port/changde_cn) ---
+INFO: Resolved LOCODE from CSV: CNCGD
+
+--- Processing Changsha (https://www.searates.com/en/port/changsha_cn) ---
+INFO: Resolved LOCODE from CSV: CNCNA
+
+--- Processing Changshu (https://www.searates.com/en/port/changshu_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Changzhi (https://www.searates.com/en/port/changzhi_cn) ---
+INFO: Resolved LOCODE from CSV: CNCIH
+
+--- Processing Changzhou (https://www.searates.com/en/port/changzhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNCZX
+
+--- Processing Chengdu (https://www.searates.com/en/port/chengdu_cn) ---
+INFO: Resolved LOCODE from CSV: CNCDU
+
+--- Processing Chenglingji (https://www.searates.com/en/port/chenglingji_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Chiwan (https://www.searates.com/en/port/chiwan_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Chizhou (https://www.searates.com/en/port/chizhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNCHI
+
+--- Processing Chongming (https://www.searates.com/en/port/chongming_cn) ---
+INFO: Resolved LOCODE from CSV: CNCGM
+
+--- Processing Chongqing (https://www.searates.com/en/port/chongqing_cn) ---
+INFO: Resolved LOCODE from CSV: CNCQI
+
+--- Processing Chuansha (https://www.searates.com/en/port/chuansha_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing DIGANG (https://www.searates.com/en/port/digang_cn) ---
+INFO: Resolved LOCODE from CSV: CNDIA
+
+--- Processing Da Chan Bay (https://www.searates.com/en/port/dachanbay_cn) ---
+INFO: Resolved LOCODE from CSV: CNDCB
+
+--- Processing Dafeng (https://www.searates.com/en/port/dafeng_cn) ---
+INFO: Resolved LOCODE from CSV: CNDFG
+
+--- Processing Dagang (https://www.searates.com/en/port/dagang_cn) ---
+INFO: Resolved LOCODE from CSV: CNDAA
+
+--- Processing Dalian (https://www.searates.com/en/port/dalian_cn) ---
+INFO: Resolved LOCODE from CSV: CNDAL
+
+--- Processing Dandong (https://www.searates.com/en/port/dandong_cn) ---
+INFO: Resolved LOCODE from CSV: CNDDZ
+
+--- Processing Daqing (https://www.searates.com/en/port/daqing_cn) ---
+INFO: Resolved LOCODE from CSV: CNDQG
+
+--- Processing Dazhong (https://www.searates.com/en/port/dazhong_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Deqing (https://www.searates.com/en/port/deqing_cn) ---
+INFO: Resolved LOCODE from CSV: CNDEQ
+
+--- Processing Dezhou (https://www.searates.com/en/port/dezhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNDEZ
+
+--- Processing Dianbai (https://www.searates.com/en/port/dianbai_cn) ---
+INFO: Resolved LOCODE from CSV: CNDBI
+
+--- Processing Dongguan (https://www.searates.com/en/port/dongguan_cn) ---
+INFO: Resolved LOCODE from CSV: CNDGG
+
+--- Processing Dongshan (https://www.searates.com/en/port/dongshan_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Dongtai (https://www.searates.com/en/port/dongtai_cn) ---
+INFO: Resolved LOCODE from CSV: CNDGT
+
+--- Processing Dongwan (https://www.searates.com/en/port/dongwan_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Doumen (https://www.searates.com/en/port/doumen_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Ezhou (https://www.searates.com/en/port/ezhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNEZH
+
+--- Processing Fangcheng (https://www.searates.com/en/port/fangcheng_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Fangcun (https://www.searates.com/en/port/fangcun_cn) ---
+INFO: Resolved LOCODE from CSV: CNFCN
+
+--- Processing Fengjie (https://www.searates.com/en/port/fengjie_cn) ---
+INFO: Resolved LOCODE from CSV: CNFJE
+
+--- Processing Foshan (https://www.searates.com/en/port/foshan_cn) ---
+INFO: Resolved LOCODE from CSV: CNFOS
+
+--- Processing Fujin (https://www.searates.com/en/port/fujin_cn) ---
+INFO: Resolved LOCODE from CSV: CNFUJ
+
+--- Processing Fuling (https://www.searates.com/en/port/fuling_cn) ---
+INFO: Resolved LOCODE from CSV: CNFLG
+
+--- Processing Fushun (https://www.searates.com/en/port/fushun_cn) ---
+INFO: Resolved LOCODE from CSV: CNFSN
+
+--- Processing Fuyang (https://www.searates.com/en/port/fuyang_cn) ---
+INFO: Resolved LOCODE from CSV: CNFYS
+
+--- Processing Fuzhou (https://www.searates.com/en/port/fuzhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNFZH
+
+--- Processing Ganzhou (https://www.searates.com/en/port/ganzhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNGZH
+
+--- Processing Gaogang (https://www.searates.com/en/port/gaogang_cn) ---
+INFO: Resolved LOCODE from CSV: CNGAO
+
+--- Processing Gaolan (https://www.searates.com/en/port/gaolan_cn) ---
+INFO: Resolved LOCODE from CSV: CNGLA
+
+--- Processing Gaoming (https://www.searates.com/en/port/gaoming_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Gaoxiong (https://www.searates.com/en/port/gaoxiong_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Gongyi (https://www.searates.com/en/port/gongyi_cn) ---
+INFO: Resolved LOCODE from CSV: CNTSG
+
+--- Processing Guangzhou (https://www.searates.com/en/port/guangzhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNGGZ
+
+--- Processing Guigang (https://www.searates.com/en/port/guigang_cn) ---
+INFO: Resolved LOCODE from CSV: CNGUG
+
+--- Processing Guishan (https://www.searates.com/en/port/guishan_cn) ---
+INFO: Resolved LOCODE from CSV: CNGIS
+
+--- Processing Haerbin (https://www.searates.com/en/port/haerbin_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Haian (https://www.searates.com/en/port/haian_cn) ---
+INFO: Resolved LOCODE from CSV: CNXWH
+
+--- Processing Haikou (https://www.searates.com/en/port/haikou_cn) ---
+INFO: Resolved LOCODE from CSV: CNHKO
+
+--- Processing Haimen (https://www.searates.com/en/port/haimen_cn) ---
+INFO: Resolved LOCODE from CSV: CNCYH
+
+--- Processing Hangzhou (https://www.searates.com/en/port/hangzhou_cn) ---
+INFO: Resolved LOCODE from CSV: CNHAZ
+
+--- Processing Hechi (https://www.searates.com/en/port/hechi_cn) ---
+INFO: Resolved LOCODE from CSV: CNHCH
+
+--- Processing Hechuan (https://www.searates.com/en/port/hechuan_cn) ---
+WARN: LOCODE not found in Page or CSV.
+
+--- Processing Hefei (https://www.searates.com/en/port/hefei_cn) ---
+INFO: Resolved LOCODE from CSV: CNHFI
+
+--- Processing Heihe (https://www.searates.com/en/port/heihe_cn) ---
+INFO: Resolved LOCODE from CSV: CNHEK
+
+--- Processing Hengyang (https://www.searates.com/en/port/hengyang_cn) ---

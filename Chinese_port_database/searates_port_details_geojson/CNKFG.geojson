@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNKFG",
+  "geometry": null,
+  "properties": {
+    "name": "Kaifeng",
+    "url": "https://www.searates.com/en/port/kaifeng_cn",
+    "features": {},
+    "un_locode": "CNKFG"
+  }
+}

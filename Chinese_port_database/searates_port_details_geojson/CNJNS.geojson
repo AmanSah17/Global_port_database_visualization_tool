@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNJNS",
+  "geometry": null,
+  "properties": {
+    "name": "Jinshan",
+    "url": "https://www.searates.com/en/port/jinshan_cn",
+    "features": {},
+    "un_locode": "CNJNS"
+  }
+}

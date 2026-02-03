@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "lian_hua_shan",
+  "geometry": null,
+  "properties": {
+    "name": "Lian Hua Shan",
+    "url": "https://www.searates.com/en/port/lianhuashan_cn",
+    "features": {}
+  }
+}

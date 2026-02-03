@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLYG",
+  "geometry": null,
+  "properties": {
+    "name": "Lianyungang",
+    "url": "https://www.searates.com/en/port/lianyungang_cn",
+    "features": {},
+    "un_locode": "CNLYG"
+  }
+}

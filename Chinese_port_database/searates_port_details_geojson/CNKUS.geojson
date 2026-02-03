@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNKUS",
+  "geometry": null,
+  "properties": {
+    "name": "Kunshan",
+    "url": "https://www.searates.com/en/port/kunshan_cn",
+    "features": {},
+    "un_locode": "CNKUS"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLAZ",
+  "geometry": null,
+  "properties": {
+    "name": "Lanzhou",
+    "url": "https://www.searates.com/en/port/lanzhou_cn",
+    "features": {},
+    "un_locode": "CNLAZ"
+  }
+}

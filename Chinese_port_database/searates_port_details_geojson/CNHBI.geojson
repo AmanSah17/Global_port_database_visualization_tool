@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHBI",
+  "geometry": null,
+  "properties": {
+    "name": "Huaibei",
+    "url": "https://www.searates.com/en/port/huaibei_cn",
+    "features": {},
+    "un_locode": "CNHBI"
+  }
+}

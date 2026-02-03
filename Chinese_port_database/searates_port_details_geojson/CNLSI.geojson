@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLSI",
+  "geometry": null,
+  "properties": {
+    "name": "Lanshi",
+    "url": "https://www.searates.com/en/port/lanshi_cn",
+    "features": {},
+    "un_locode": "CNLSI"
+  }
+}

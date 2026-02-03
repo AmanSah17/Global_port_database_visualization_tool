@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHIS",
+  "geometry": null,
+  "properties": {
+    "name": "Huangshi",
+    "url": "https://www.searates.com/en/port/huangshi_cn",
+    "features": {},
+    "un_locode": "CNHIS"
+  }
+}

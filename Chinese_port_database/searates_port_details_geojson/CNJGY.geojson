@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNJGY",
+  "geometry": null,
+  "properties": {
+    "name": "Jiangyin",
+    "url": "https://www.searates.com/en/port/jiangyin_cn",
+    "features": {},
+    "un_locode": "CNJGY"
+  }
+}

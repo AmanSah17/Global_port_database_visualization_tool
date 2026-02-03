@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNJMN",
+  "geometry": null,
+  "properties": {
+    "name": "Jiangmen",
+    "url": "https://www.searates.com/en/port/jiangmen_cn",
+    "features": {},
+    "un_locode": "CNJMN"
+  }
+}

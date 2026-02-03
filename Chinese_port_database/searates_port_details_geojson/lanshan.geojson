@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "lanshan",
+  "geometry": null,
+  "properties": {
+    "name": "Lanshan",
+    "url": "https://www.searates.com/en/port/lanshan_cn",
+    "features": {}
+  }
+}

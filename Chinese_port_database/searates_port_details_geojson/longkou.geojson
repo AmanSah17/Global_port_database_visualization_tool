@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "longkou",
+  "geometry": null,
+  "properties": {
+    "name": "Longkou",
+    "url": "https://www.searates.com/en/port/longkou_cn",
+    "features": {}
+  }
+}

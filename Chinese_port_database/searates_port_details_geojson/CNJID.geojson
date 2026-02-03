@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNJID",
+  "geometry": null,
+  "properties": {
+    "name": "Jiading",
+    "url": "https://www.searates.com/en/port/jiading_cn",
+    "features": {},
+    "un_locode": "CNJID"
+  }
+}

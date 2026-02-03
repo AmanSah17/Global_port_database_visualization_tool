@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNLSS",
+  "geometry": null,
+  "properties": {
+    "name": "Lishui",
+    "url": "https://www.searates.com/en/port/lishui_cn",
+    "features": {},
+    "un_locode": "CNLSS"
+  }
+}

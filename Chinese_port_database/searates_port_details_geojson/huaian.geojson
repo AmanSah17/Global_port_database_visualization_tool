@@ -1,0 +1,10 @@
+{
+  "type": "Feature",
+  "id": "huaian",
+  "geometry": null,
+  "properties": {
+    "name": "Huaian",
+    "url": "https://www.searates.com/en/port/huaian_cn",
+    "features": {}
+  }
+}

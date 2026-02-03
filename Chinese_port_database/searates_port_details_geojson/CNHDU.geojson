@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNHDU",
+  "geometry": null,
+  "properties": {
+    "name": "Huadu",
+    "url": "https://www.searates.com/en/port/huadu_cn",
+    "features": {},
+    "un_locode": "CNHDU"
+  }
+}

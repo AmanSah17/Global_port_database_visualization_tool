@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "id": "CNJNA",
+  "geometry": null,
+  "properties": {
+    "name": "Jinan",
+    "url": "https://www.searates.com/en/port/jinan_cn",
+    "features": {},
+    "un_locode": "CNJNA"
+  }
+}
