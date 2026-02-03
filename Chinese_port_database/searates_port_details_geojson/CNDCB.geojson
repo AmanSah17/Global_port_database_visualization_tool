@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNDCB",
-  "geometry": null,
-  "properties": {
-    "name": "Da Chan Bay",
-    "url": "https://www.searates.com/en/port/dachanbay_cn",
-    "features": {},
-    "un_locode": "CNDCB"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Da Chan Bay",
+        "url": "https://www.searates.com/en/port/dachanbay_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNDCB",
+        "website": null,
+        "terminal": null
+      },
+      "id": 29
+    }
+  ]
 }

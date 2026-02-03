@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.49,
+          40.39
+        ]
+      },
+      "properties": {
+        "name": "Baotou",
+        "url": "https://www.searates.com/en/port/baotou_cn",
+        "features": "{\"supplies\": [\"Pilotage\", \"Compulsory\", \"Available\", \"Advisable\", \"Local Assist\", \"Provisions\", \"Fuel Oil\", \"Deck\", \"Water\", \"Diesel Oil\", \"Engine\", \"Lifts & Cranes\", \"0-24 Ton Lifts\", \"25-49 Ton Lifts\", \"50-100 Ton Lifts\", \"100+ Ton Lifts\", \"Fixed Cranes\", \"Mobile Cranes\", \"Floating Cranes\"], \"communication\": [\"Repairs, Drydock & Other Services\", \"Ship Repairs\", \"-\", \"Marine Railroad\", \"-\", \"Degauss\", \"-\", \"Drydock Size\", \"-\", \"Garbage Disposal\", \"Dirty Ballast\", \"Telephone\", \"Radio\", \"Air\", \"Telegraph\", \"Radio Tel\", \"Rail\"]}",
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNBAT",
+        "website": null,
+        "terminal": "No"
+      },
+      "id": 5
+    }
+  ]
+}

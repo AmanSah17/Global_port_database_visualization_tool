@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Zhuhai",
+        "url": "https://www.searates.com/en/port/zhuhai_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNZUH",
+        "website": null,
+        "terminal": null
+      },
+      "id": 272
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Sanya",
+        "url": "https://www.searates.com/en/port/sanya_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNSYX",
+        "website": null,
+        "terminal": null
+      },
+      "id": 165
+    }
+  ]
+}

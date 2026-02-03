@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNJHA",
-  "geometry": null,
-  "properties": {
-    "name": "Jinhua",
-    "url": "https://www.searates.com/en/port/jinhua_cn",
-    "features": {},
-    "un_locode": "CNJHA"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Jinhua",
+        "url": "https://www.searates.com/en/port/jinhua_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNJHA",
+        "website": null,
+        "terminal": null
+      },
+      "id": 96
+    }
+  ]
 }

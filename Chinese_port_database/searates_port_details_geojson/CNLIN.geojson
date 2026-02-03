@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNLIN",
-  "geometry": null,
-  "properties": {
-    "name": "Linjiang",
-    "url": "https://www.searates.com/en/port/linjiang_cn",
-    "features": {},
-    "un_locode": "CNLIN"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Linjiang",
+        "url": "https://www.searates.com/en/port/linjiang_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNLIN",
+        "website": null,
+        "terminal": null
+      },
+      "id": 117
+    }
+  ]
 }

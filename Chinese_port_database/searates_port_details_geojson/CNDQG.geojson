@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNDQG",
-  "geometry": null,
-  "properties": {
-    "name": "Daqing",
-    "url": "https://www.searates.com/en/port/daqing_cn",
-    "features": {},
-    "un_locode": "CNDQG"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Daqing",
+        "url": "https://www.searates.com/en/port/daqing_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNDQG",
+        "website": null,
+        "terminal": null
+      },
+      "id": 34
+    }
+  ]
 }

@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNFUJ",
-  "geometry": null,
-  "properties": {
-    "name": "Fujin",
-    "url": "https://www.searates.com/en/port/fujin_cn",
-    "features": {},
-    "un_locode": "CNFUJ"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Fujin",
+        "url": "https://www.searates.com/en/port/fujin_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNFUJ",
+        "website": null,
+        "terminal": null
+      },
+      "id": 49
+    }
+  ]
 }

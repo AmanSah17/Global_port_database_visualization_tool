@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Darshak | Crimson Energy</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet Draw CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar - Left -->
+        <div class="sidebar">
+            <div class="header">
+                <div class="brand-wrapper">
+                    <img src="/static/logo.png" alt="Crimson Energy Logo" class="logo">
+                    <div class="brand-text">
+                        <h1>Deep Darshak</h1>
+                        <p class="tagline">Port Analytics Environment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-label">Total Ports</span>
+                    <span class="stat-value" id="total-ports">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Boundaries Set</span>
+                    <span class="stat-value" id="with-boundaries">-</span>
+                </div>
+                <div class="stat-card full-width">
+                    <span class="stat-label">Work Progress</span>
+                    <span class="stat-value" id="progress">-</span>
+                </div>
+            </div>
+
+            <!-- Port Selector -->
+            <div class="control-group">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="port-search" placeholder="Search ports by name or LOCODE..."
+                        class="port-search-input">
+                </div>
+                <select id="port-select" class="port-select">
+                    <option value="">Syncing with server...</option>
+                </select>
+            </div>
+
+            <!-- Port Info -->
+            <div id="port-info" class="port-info-card" style="display: none;">
+                <div class="info-header">
+                    <i data-lucide="info" class="info-icon"></i>
+                    <h3>Port Intelligence</h3>
+                </div>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="tag"></i> Official Name</span>
+                        <span id="info-name">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="hash"></i> UN/LOCODE</span>
+                        <span id="info-locode">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="map-pin"></i> Coordinates (Lat, Lon)</span>
+                        <span id="info-coords">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="shield-check"></i> Verified Status</span>
+                        <span id="info-boundary" class="badge">Pending</span>
+                    </div>
+                </div>
+
+                <!-- Extra Details Section -->
+                <div id="extra-info" class="extra-details" style="display: none;">
+                    <div class="detail-section">
+                        <h4><i data-lucide="map"></i> Address</h4>
+                        <p id="info-address" class="detail-text">-</p>
+                    </div>
+                    <div id="supplies-section" class="detail-section">
+                        <h4><i data-lucide="package"></i> Supplies</h4>
+                        <ul id="info-supplies" class="detail-list"></ul>
+                    </div>
+                    <div id="comm-section" class="detail-section">
+                        <h4><i data-lucide="message-square"></i> Communication</h4>
+                        <ul id="info-comm" class="detail-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>🛠️ Operating Workflow</h3>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <p>Locate target port in the registry.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <p>Define boundaries using the upper toolbar.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <p>Commit data to verify and save.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button id="save-btn" class="btn btn-primary" disabled title="Commit and sync with registry">
+                    <i data-lucide="save"></i> Commit Verified Boundary
+                </button>
+                <div class="btn-group">
+                    <button id="next-pending-btn" class="btn btn-accent" title="Jump to next port needing boundary">
+                        <i data-lucide="skip-forward"></i> Next Pending
+                    </button>
+                    <button id="download-btn" class="btn btn-secondary" disabled title="Download current GeoJSON">
+                        <i data-lucide="download"></i>
+                    </button>
+                </div>
+                <button id="clear-btn" class="btn btn-ghost" disabled title="Clear current drawings">
+                    <i data-lucide="trash-2"></i> Reset Layer
+                </button>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+
+        <!-- JSON Panel - Right (Similar to geojson.io) -->
+        <div class="json-panel">
+            <div class="json-header">
+                <div class="json-title">
+                    <i data-lucide="file-json"></i>
+                    <span>GEOJSON SOURCE</span>
+                </div>
+                <div class="json-actions">
+                    <span id="char-count" class="char-count">0 chars</span>
+                    <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
+                        <i data-lucide="copy"></i>
+                    </button>
+                </div>
+            </div>
+            <textarea id="json-editor" spellcheck="false" readonly></textarea>
+        </div>
+    </div>
+
+    <!-- Status Toast -->
+    <div id="status-toast" class="status-toast"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet Draw JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/static/js/map_manager.js"></script>
+    <script src="/static/js/port_editor.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

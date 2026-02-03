@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNFCN",
-  "geometry": null,
-  "properties": {
-    "name": "Fangcun",
-    "url": "https://www.searates.com/en/port/fangcun_cn",
-    "features": {},
-    "un_locode": "CNFCN"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Fangcun",
+        "url": "https://www.searates.com/en/port/fangcun_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNFCN",
+        "website": null,
+        "terminal": null
+      },
+      "id": 46
+    }
+  ]
 }

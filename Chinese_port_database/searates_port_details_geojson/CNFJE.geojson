@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNFJE",
-  "geometry": null,
-  "properties": {
-    "name": "Fengjie",
-    "url": "https://www.searates.com/en/port/fengjie_cn",
-    "features": {},
-    "un_locode": "CNFJE"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Fengjie",
+        "url": "https://www.searates.com/en/port/fengjie_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNFJE",
+        "website": null,
+        "terminal": null
+      },
+      "id": 47
+    }
+  ]
 }

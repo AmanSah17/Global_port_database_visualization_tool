@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNJSI",
-  "geometry": null,
-  "properties": {
-    "name": "Jinshi",
-    "url": "https://www.searates.com/en/port/jinshi_cn",
-    "features": {},
-    "un_locode": "CNJSI"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Jinshi",
+        "url": "https://www.searates.com/en/port/jinshi_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNJSI",
+        "website": null,
+        "terminal": null
+      },
+      "id": 98
+    }
+  ]
 }

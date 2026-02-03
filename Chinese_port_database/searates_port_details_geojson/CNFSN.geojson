@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNFSN",
-  "geometry": null,
-  "properties": {
-    "name": "Fushun",
-    "url": "https://www.searates.com/en/port/fushun_cn",
-    "features": {},
-    "un_locode": "CNFSN"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Fushun",
+        "url": "https://www.searates.com/en/port/fushun_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNFSN",
+        "website": null,
+        "terminal": null
+      },
+      "id": 51
+    }
+  ]
 }

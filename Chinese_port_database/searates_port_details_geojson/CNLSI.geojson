@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNLSI",
-  "geometry": null,
-  "properties": {
-    "name": "Lanshi",
-    "url": "https://www.searates.com/en/port/lanshi_cn",
-    "features": {},
-    "un_locode": "CNLSI"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Lanshi",
+        "url": "https://www.searates.com/en/port/lanshi_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNLSI",
+        "website": null,
+        "terminal": null
+      },
+      "id": 108
+    }
+  ]
 }

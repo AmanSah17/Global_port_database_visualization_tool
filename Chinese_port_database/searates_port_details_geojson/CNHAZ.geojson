@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNHAZ",
-  "geometry": null,
-  "properties": {
-    "name": "Hangzhou",
-    "url": "https://www.searates.com/en/port/hangzhou_cn",
-    "features": {},
-    "un_locode": "CNHAZ"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Hangzhou",
+        "url": "https://www.searates.com/en/port/hangzhou_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNHAZ",
+        "website": null,
+        "terminal": null
+      },
+      "id": 67
+    }
+  ]
 }

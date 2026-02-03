@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNLUZ",
-  "geometry": null,
-  "properties": {
-    "name": "Luzhou",
-    "url": "https://www.searates.com/en/port/luzhou_cn",
-    "features": {},
-    "un_locode": "CNLUZ"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Luzhou",
+        "url": "https://www.searates.com/en/port/luzhou_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNLUZ",
+        "website": null,
+        "terminal": null
+      },
+      "id": 123
+    }
+  ]
 }

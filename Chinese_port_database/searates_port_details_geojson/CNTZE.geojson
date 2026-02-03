@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Tianzhen",
+        "url": "https://www.searates.com/en/port/tianzhen_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNTZE",
+        "website": null,
+        "terminal": null
+      },
+      "id": 198
+    }
+  ]
+}

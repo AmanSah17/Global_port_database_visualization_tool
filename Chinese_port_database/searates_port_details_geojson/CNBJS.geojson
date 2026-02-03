@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNBJS",
-  "geometry": null,
-  "properties": {
-    "name": "Beijing",
-    "url": "https://www.searates.com/en/port/beijing_cn",
-    "features": {},
-    "un_locode": "CNBJS"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Beijing",
+        "url": "https://www.searates.com/en/port/beijing_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNBJS",
+        "website": null,
+        "terminal": null
+      },
+      "id": 10
+    }
+  ]
 }

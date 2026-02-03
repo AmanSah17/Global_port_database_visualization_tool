@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNHCH",
-  "geometry": null,
-  "properties": {
-    "name": "Hechi",
-    "url": "https://www.searates.com/en/port/hechi_cn",
-    "features": {},
-    "un_locode": "CNHCH"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Hechi",
+        "url": "https://www.searates.com/en/port/hechi_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNHCH",
+        "website": null,
+        "terminal": null
+      },
+      "id": 68
+    }
+  ]
 }

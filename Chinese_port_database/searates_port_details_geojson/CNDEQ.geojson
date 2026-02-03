@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNDEQ",
-  "geometry": null,
-  "properties": {
-    "name": "Deqing",
-    "url": "https://www.searates.com/en/port/deqing_cn",
-    "features": {},
-    "un_locode": "CNDEQ"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Deqing",
+        "url": "https://www.searates.com/en/port/deqing_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNDEQ",
+        "website": null,
+        "terminal": null
+      },
+      "id": 36
+    }
+  ]
 }

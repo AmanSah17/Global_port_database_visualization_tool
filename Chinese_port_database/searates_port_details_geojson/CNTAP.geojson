@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Taiping",
+        "url": "https://www.searates.com/en/port/taiping_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNTAP",
+        "website": null,
+        "terminal": null
+      },
+      "id": 191
+    }
+  ]
+}

@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNDDZ",
-  "geometry": null,
-  "properties": {
-    "name": "Dandong",
-    "url": "https://www.searates.com/en/port/dandong_cn",
-    "features": {},
-    "un_locode": "CNDDZ"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Dandong",
+        "url": "https://www.searates.com/en/port/dandong_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNDDZ",
+        "website": null,
+        "terminal": null
+      },
+      "id": 33
+    }
+  ]
 }

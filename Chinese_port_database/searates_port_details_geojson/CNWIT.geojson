@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Weitou",
+        "url": "https://www.searates.com/en/port/weitou_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNWIT",
+        "website": null,
+        "terminal": null
+      },
+      "id": 209
+    }
+  ]
+}

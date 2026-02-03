@@ -1,304 +1,2145 @@
-Scraping Log - Chinese Ports (SeaRates)
+Scraping Log - Chinese Ports (Strict Schema)
 ========================================
 
 --- Processing Anqing (https://www.searates.com/en/port/anqing_cn) ---
-SUCCESS: Extracted Decimal Coords: 30.51158, 117.0535
-SUCCESS: Found Address: Administration Office 7 Yanjiang Zhong Road Anqing, Anhui 246030 China
-INFO: Telephone is empty or '-'
-SUCCESS: Found Fax: 86 556 554 2843
-SUCCESS: Found UN/LOCODE: CNAQG
-INFO: Website is empty or '-'
-SUCCESS: Found Terminal: Yes
-MISSING: Feature section 'Piloting services' not found.
-SUCCESS: Found 19 items for Supplies
-MISSING: Feature section 'Lifts and cranes' not found.
-MISSING: Feature section 'Loading and unloading' not found.
-MISSING: Feature section 'Port services' not found.
-INFO: Repair header found but no items extracted.
-SUCCESS: Found 15 items for Communication
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNAQG
 
 --- Processing Anshan (https://www.searates.com/en/port/anshan_cn) ---
-SUCCESS: Extracted Decimal Coords: 41.07, 123.0
-INFO: Address is empty or '-'
-INFO: Telephone is empty or '-'
-INFO: Fax is empty or '-'
-SUCCESS: Found UN/LOCODE: CNASN
-INFO: Website is empty or '-'
-SUCCESS: Found Terminal: No
-MISSING: Feature section 'Piloting services' not found.
-SUCCESS: Found 19 items for Supplies
-MISSING: Feature section 'Lifts and cranes' not found.
-MISSING: Feature section 'Loading and unloading' not found.
-MISSING: Feature section 'Port services' not found.
-INFO: Repair header found but no items extracted.
-SUCCESS: Found 17 items for Communication
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNASN
 
 --- Processing Bahe (https://www.searates.com/en/port/bahe_cn) ---
-SUCCESS: Extracted Decimal Coords: 30.3971866, 115.0164924
-INFO: Address is empty or '-'
-INFO: Telephone is empty or '-'
-INFO: Fax is empty or '-'
-SUCCESS: Found UN/LOCODE: CNBAH
-INFO: Website is empty or '-'
-SUCCESS: Found Terminal: No
-MISSING: Feature section 'Piloting services' not found.
-SUCCESS: Found 19 items for Supplies
-MISSING: Feature section 'Lifts and cranes' not found.
-MISSING: Feature section 'Loading and unloading' not found.
-MISSING: Feature section 'Port services' not found.
-INFO: Repair header found but no items extracted.
-SUCCESS: Found 17 items for Communication
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNBAH
 
 --- Processing Baimajing (https://www.searates.com/en/port/baimajing_cn) ---
-SUCCESS: Extracted Decimal Coords: 19.42, 109.13
-INFO: Address is empty or '-'
-INFO: Telephone is empty or '-'
-INFO: Fax is empty or '-'
-SUCCESS: Found UN/LOCODE: CNBMJ
-INFO: Website is empty or '-'
-SUCCESS: Found Terminal: No
-MISSING: Feature section 'Piloting services' not found.
-SUCCESS: Found 19 items for Supplies
-MISSING: Feature section 'Lifts and cranes' not found.
-MISSING: Feature section 'Loading and unloading' not found.
-MISSING: Feature section 'Port services' not found.
-INFO: Repair header found but no items extracted.
-SUCCESS: Found 17 items for Communication
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNBMJ
 
 --- Processing Bao'An (https://www.searates.com/en/port/baoan_cn) ---
-SUCCESS: Extracted Decimal Coords: 22.5498781, 113.8718961
-INFO: Address is empty or '-'
-INFO: Telephone is empty or '-'
-INFO: Fax is empty or '-'
-INFO: UN/LOCODE is empty or '-'
-INFO: Website is empty or '-'
-SUCCESS: Found Terminal: No
-MISSING: Feature section 'Piloting services' not found.
-SUCCESS: Found 19 items for Supplies
-MISSING: Feature section 'Lifts and cranes' not found.
-MISSING: Feature section 'Loading and unloading' not found.
-MISSING: Feature section 'Port services' not found.
-INFO: Repair header found but no items extracted.
-SUCCESS: Found 17 items for Communication
-
-
---- Starting Full Scale Scrape ---
-
---- Processing Anqing (https://www.searates.com/en/port/anqing_cn) ---
-SUCCESS: Coords 30.51158, 117.0535
-
---- Processing Anshan (https://www.searates.com/en/port/anshan_cn) ---
-SUCCESS: Coords 41.07, 123.0
-
---- Processing Bahe (https://www.searates.com/en/port/bahe_cn) ---
-SUCCESS: Coords 30.3971866, 115.0164924
-
---- Processing Baimajing (https://www.searates.com/en/port/baimajing_cn) ---
-SUCCESS: Coords 19.42, 109.13
-
---- Processing Bao'An (https://www.searates.com/en/port/baoan_cn) ---
-SUCCESS: Coords 22.5498781, 113.8718961
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNBON
 
 --- Processing Baotou (https://www.searates.com/en/port/baotou_cn) ---
-SUCCESS: Coords 40.39, 109.49
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNBOT
 
 --- Processing Basou (https://www.searates.com/en/port/basou_cn) ---
-SUCCESS: Coords 19.0870234, 108.6358936
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Bayuquan (https://www.searates.com/en/port/bayuquan_cn) ---
-SUCCESS: Coords 40.6861972, 122.2448543
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNBYQ
 
 --- Processing Beihai (https://www.searates.com/en/port/beihai_cn) ---
-SUCCESS: Coords 21.47948, 109.06373
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNBHY
 
 --- Processing Beijiao (https://www.searates.com/en/port/beijiao_cn) ---
-SUCCESS: Coords 22.894374, 113.169138
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNBJO
 
 --- Processing Beijing (https://www.searates.com/en/port/beijing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNBJS
 
 --- Processing Beipei (https://www.searates.com/en/port/beipei_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Bengbu (https://www.searates.com/en/port/bengbu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNBBU
 
 --- Processing Binhai (https://www.searates.com/en/port/binhai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNBHX
 
 --- Processing Buji (https://www.searates.com/en/port/buji_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNBUJ
 
 --- Processing Caofeidian Pt (https://www.searates.com/en/port/caofeidianpt_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCFD
 
 --- Processing Changde (https://www.searates.com/en/port/changde_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCGD
 
 --- Processing Changsha (https://www.searates.com/en/port/changsha_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCNA
 
 --- Processing Changshu (https://www.searates.com/en/port/changshu_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Changzhi (https://www.searates.com/en/port/changzhi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCIH
 
 --- Processing Changzhou (https://www.searates.com/en/port/changzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCZX
 
 --- Processing Chengdu (https://www.searates.com/en/port/chengdu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCDU
 
 --- Processing Chenglingji (https://www.searates.com/en/port/chenglingji_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Chiwan (https://www.searates.com/en/port/chiwan_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Chizhou (https://www.searates.com/en/port/chizhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCHI
 
 --- Processing Chongming (https://www.searates.com/en/port/chongming_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCGM
 
 --- Processing Chongqing (https://www.searates.com/en/port/chongqing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCQI
 
 --- Processing Chuansha (https://www.searates.com/en/port/chuansha_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing DIGANG (https://www.searates.com/en/port/digang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDIA
 
 --- Processing Da Chan Bay (https://www.searates.com/en/port/dachanbay_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDCB
 
 --- Processing Dafeng (https://www.searates.com/en/port/dafeng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDFG
 
 --- Processing Dagang (https://www.searates.com/en/port/dagang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDAA
 
 --- Processing Dalian (https://www.searates.com/en/port/dalian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDAL
 
 --- Processing Dandong (https://www.searates.com/en/port/dandong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDDZ
 
 --- Processing Daqing (https://www.searates.com/en/port/daqing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDQG
 
 --- Processing Dazhong (https://www.searates.com/en/port/dazhong_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Deqing (https://www.searates.com/en/port/deqing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDEQ
 
 --- Processing Dezhou (https://www.searates.com/en/port/dezhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDEZ
 
 --- Processing Dianbai (https://www.searates.com/en/port/dianbai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDBI
 
 --- Processing Dongguan (https://www.searates.com/en/port/dongguan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDGG
 
 --- Processing Dongshan (https://www.searates.com/en/port/dongshan_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Dongtai (https://www.searates.com/en/port/dongtai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNDGT
 
 --- Processing Dongwan (https://www.searates.com/en/port/dongwan_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Doumen (https://www.searates.com/en/port/doumen_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Ezhou (https://www.searates.com/en/port/ezhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNEZH
 
 --- Processing Fangcheng (https://www.searates.com/en/port/fangcheng_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Fangcun (https://www.searates.com/en/port/fangcun_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFCN
 
 --- Processing Fengjie (https://www.searates.com/en/port/fengjie_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFJE
 
 --- Processing Foshan (https://www.searates.com/en/port/foshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFOS
 
 --- Processing Fujin (https://www.searates.com/en/port/fujin_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFUJ
 
 --- Processing Fuling (https://www.searates.com/en/port/fuling_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFLG
 
 --- Processing Fushun (https://www.searates.com/en/port/fushun_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFSN
 
 --- Processing Fuyang (https://www.searates.com/en/port/fuyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFYS
 
 --- Processing Fuzhou (https://www.searates.com/en/port/fuzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNFZH
 
 --- Processing Ganzhou (https://www.searates.com/en/port/ganzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNGZH
 
 --- Processing Gaogang (https://www.searates.com/en/port/gaogang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNGAO
 
 --- Processing Gaolan (https://www.searates.com/en/port/gaolan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNGLA
 
 --- Processing Gaoming (https://www.searates.com/en/port/gaoming_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Gaoxiong (https://www.searates.com/en/port/gaoxiong_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Gongyi (https://www.searates.com/en/port/gongyi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNTSG
 
 --- Processing Guangzhou (https://www.searates.com/en/port/guangzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNGGZ
 
 --- Processing Guigang (https://www.searates.com/en/port/guigang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNGUG
 
 --- Processing Guishan (https://www.searates.com/en/port/guishan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNGIS
 
 --- Processing Haerbin (https://www.searates.com/en/port/haerbin_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Haian (https://www.searates.com/en/port/haian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNXWH
 
 --- Processing Haikou (https://www.searates.com/en/port/haikou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNHKO
 
 --- Processing Haimen (https://www.searates.com/en/port/haimen_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNCYH
 
 --- Processing Hangzhou (https://www.searates.com/en/port/hangzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNHAZ
 
 --- Processing Hechi (https://www.searates.com/en/port/hechi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNHCH
 
 --- Processing Hechuan (https://www.searates.com/en/port/hechuan_cn) ---
-WARN: LOCODE not found in Page or CSV.
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 
 --- Processing Hefei (https://www.searates.com/en/port/hefei_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNHFI
 
 --- Processing Heihe (https://www.searates.com/en/port/heihe_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
 INFO: Resolved LOCODE from CSV: CNHEK
 
 --- Processing Hengyang (https://www.searates.com/en/port/hengyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHNY
+
+--- Processing Heshan (https://www.searates.com/en/port/heshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHAS
+
+--- Processing Hongwan (https://www.searates.com/en/port/hongwan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHGW
+
+--- Processing Huadu (https://www.searates.com/en/port/huadu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHDU
+
+--- Processing Huaian (https://www.searates.com/en/port/huaian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Huaibei (https://www.searates.com/en/port/huaibei_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHBI
+
+--- Processing Huainan (https://www.searates.com/en/port/huainan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHII
+
+--- Processing Huaiyin (https://www.searates.com/en/port/huaiyin_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNAIN
+
+--- Processing Huanghua (https://www.searates.com/en/port/huanghua_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHNH
+
+--- Processing Huangpu (https://www.searates.com/en/port/huangpu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Huangshi (https://www.searates.com/en/port/huangshi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHIS
+
+--- Processing Huizhou (https://www.searates.com/en/port/huizhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHUI
+
+--- Processing Huzhou (https://www.searates.com/en/port/huzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNHZH
+
+--- Processing Jiading (https://www.searates.com/en/port/jiading_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJID
+
+--- Processing Jiamusi (https://www.searates.com/en/port/jiamusi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Jiande (https://www.searates.com/en/port/jiande_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJDE
+
+--- Processing Jiangmen (https://www.searates.com/en/port/jiangmen_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJMN
+
+--- Processing Jiangyin (https://www.searates.com/en/port/jiangyin_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJGY
+
+--- Processing Jianhu (https://www.searates.com/en/port/jianhu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Jiao Xin (https://www.searates.com/en/port/jiaoxin_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJXN
+
+--- Processing Jiaxing (https://www.searates.com/en/port/jiaxing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJAX
+
+--- Processing Jinan (https://www.searates.com/en/port/jinan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJNA
+
+--- Processing Jingdezhen (https://www.searates.com/en/port/jingdezhen_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJDZ
+
+--- Processing Jingtang (https://www.searates.com/en/port/jingtang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Jinhua (https://www.searates.com/en/port/jinhua_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJHA
+
+--- Processing Jinshan (https://www.searates.com/en/port/jinshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJNS
+
+--- Processing Jinshi (https://www.searates.com/en/port/jinshi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJSI
+
+--- Processing Jinzhou (https://www.searates.com/en/port/jinzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJZI
+
+--- Processing Jiujiang (https://www.searates.com/en/port/jiujiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNJUJ
+
+--- Processing Kaifeng (https://www.searates.com/en/port/kaifeng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNKFG
+
+--- Processing Kaiping (https://www.searates.com/en/port/kaiping_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNKPN
+
+--- Processing Kunming (https://www.searates.com/en/port/kunming_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNKNM
+
+--- Processing Kunshan (https://www.searates.com/en/port/kunshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNKUS
+
+--- Processing Laizhou (https://www.searates.com/en/port/laizhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Langfang (https://www.searates.com/en/port/langfang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLFZ
+
+--- Processing Lanshan (https://www.searates.com/en/port/lanshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Lanshi (https://www.searates.com/en/port/lanshi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLSI
+
+--- Processing Lanxi (https://www.searates.com/en/port/lanxi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLXI
+
+--- Processing Lanzhou (https://www.searates.com/en/port/lanzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLAZ
+
+--- Processing Leliu (https://www.searates.com/en/port/leliu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLUU
+
+--- Processing Lian Hua Shan (https://www.searates.com/en/port/lianhuashan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Lianyungang (https://www.searates.com/en/port/lianyungang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLYG
+
+--- Processing Liaoyang (https://www.searates.com/en/port/liaoyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLYS
+
+--- Processing Lihekou (https://www.searates.com/en/port/lihekou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Lijiaxiang (https://www.searates.com/en/port/lijiaxiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Linjiang (https://www.searates.com/en/port/linjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLIN
+
+--- Processing Linyi (https://www.searates.com/en/port/linyi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLYI
+
+--- Processing Lishui (https://www.searates.com/en/port/lishui_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLSS
+
+--- Processing Liuzhou (https://www.searates.com/en/port/liuzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLZH
+
+--- Processing Longkou (https://www.searates.com/en/port/longkou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Longyan (https://www.searates.com/en/port/longyan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLYF
+
+--- Processing Luzhou (https://www.searates.com/en/port/luzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNLUZ
+
+--- Processing Maanshan (https://www.searates.com/en/port/maanshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Machong (https://www.searates.com/en/port/machong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNMCH
+
+--- Processing Macun (https://www.searates.com/en/port/macun_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNMAC
+
+--- Processing Mafang (https://www.searates.com/en/port/mafang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSHM
+
+--- Processing Maocaojie (https://www.searates.com/en/port/maocaojie_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Maoming (https://www.searates.com/en/port/maoming_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNMMI
+
+--- Processing Mawan (https://www.searates.com/en/port/mawan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Mawei (https://www.searates.com/en/port/mawei_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Meizhouwan (https://www.searates.com/en/port/meizhouwan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNMZW
+
+--- Processing Mianyang (https://www.searates.com/en/port/mianyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNMYG
+
+--- Processing Nanchang (https://www.searates.com/en/port/nanchang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNCH
+
+--- Processing Nangang (https://www.searates.com/en/port/nangang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNGG
+
+--- Processing Nanhai (https://www.searates.com/en/port/nanhai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Nanhui (https://www.searates.com/en/port/nanhui_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNNH
+
+--- Processing Nanjing (https://www.searates.com/en/port/nanjing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNJI
+
+--- Processing Nanning (https://www.searates.com/en/port/nanning_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNIN
+
+--- Processing Nansha (https://www.searates.com/en/port/nansha_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Nantong (https://www.searates.com/en/port/nantong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNTG
+
+--- Processing Ningbo (https://www.searates.com/en/port/ningbo_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNBO
+
+--- Processing Ningde (https://www.searates.com/en/port/ningde_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNDE
+
+--- Processing Panyu (https://www.searates.com/en/port/panyu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNPYU
+
+--- Processing Pinghu (https://www.searates.com/en/port/pinghu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNPNU
+
+--- Processing Pizhou (https://www.searates.com/en/port/pizhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNPJS
+
+--- Processing Putian (https://www.searates.com/en/port/putian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNPUT
+
+--- Processing Qingdao (https://www.searates.com/en/port/qingdao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNQIN
+
+--- Processing Qingpu (https://www.searates.com/en/port/qingpu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNQGP
+
+--- Processing Qingxi (https://www.searates.com/en/port/qingxi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNQXI
+
+--- Processing Qingyuan (https://www.searates.com/en/port/qingyuan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNQGY
+
+--- Processing Qinhuangdao (https://www.searates.com/en/port/qinhuangdao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Qinzhou (https://www.searates.com/en/port/qinzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNQZH
+
+--- Processing Quanzhou (https://www.searates.com/en/port/quanzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNQZL
+
+--- Processing Ranlishan (https://www.searates.com/en/port/ranlishan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Rizhao (https://www.searates.com/en/port/rizhao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNRZH
+
+--- Processing Rongcheng (https://www.searates.com/en/port/rongcheng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNRGC
+
+--- Processing Rongqi (https://www.searates.com/en/port/rongqi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Rugao (https://www.searates.com/en/port/rugao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNRUG
+
+--- Processing Ruili (https://www.searates.com/en/port/ruili_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNRUI
+
+--- Processing Saiqi (https://www.searates.com/en/port/saiqi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSIQ
+
+--- Processing Sanbing (https://www.searates.com/en/port/sanbing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Sanshan (https://www.searates.com/en/port/sanshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Sanshui (https://www.searates.com/en/port/sanshui_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSJQ
+
+--- Processing Sanya (https://www.searates.com/en/port/sanya_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSYX
+
+--- Processing Shahezi (https://www.searates.com/en/port/shahezi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSEZ
+
+--- Processing Shanghai (https://www.searates.com/en/port/shanghai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSGH
+
+--- Processing Shantou (https://www.searates.com/en/port/shantou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSTG
+
+--- Processing Shanwei (https://www.searates.com/en/port/shanwei_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSWE
+
+--- Processing Shaoxing (https://www.searates.com/en/port/shaoxing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSXG
+
+--- Processing Shashi (https://www.searates.com/en/port/shashi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSHS
+
+--- Processing Shatian (https://www.searates.com/en/port/shatian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSTI
+
+--- Processing Shekou (https://www.searates.com/en/port/shekou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Shenwan (https://www.searates.com/en/port/shenwan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSNW
+
+--- Processing Shenyang (https://www.searates.com/en/port/shenyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSHY
+
+--- Processing Shenzhen (https://www.searates.com/en/port/shenzhen_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSNZ
+
+--- Processing Sheyang (https://www.searates.com/en/port/sheyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSEY
+
+--- Processing Shidao (https://www.searates.com/en/port/shidao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Shipu (https://www.searates.com/en/port/shipu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXSP
+
+--- Processing Shiqiao (https://www.searates.com/en/port/shiqiao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSQU
+
+--- Processing Shuidong (https://www.searates.com/en/port/shuidong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Shunde (https://www.searates.com/en/port/shunde_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Sian (https://www.searates.com/en/port/sian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Simao (https://www.searates.com/en/port/simao_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSYM
+
+--- Processing Siping (https://www.searates.com/en/port/siping_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSPG
+
+--- Processing Songjiang (https://www.searates.com/en/port/songjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSGJ
+
+--- Processing Suzhou (https://www.searates.com/en/port/suzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNSUH
+
+--- Processing Taian (https://www.searates.com/en/port/taian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTAI
+
+--- Processing Taicang (https://www.searates.com/en/port/taicang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Taicheng (https://www.searates.com/en/port/taicheng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Taiping (https://www.searates.com/en/port/taiping_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTAP
+
+--- Processing Taixing (https://www.searates.com/en/port/taixing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTAX
+
+--- Processing Taiyuan (https://www.searates.com/en/port/taiyuan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTYU
+
+--- Processing Taizhoung (https://www.searates.com/en/port/taizhoung_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Tanggu (https://www.searates.com/en/port/tanggu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTGG
+
+--- Processing Tangshan (https://www.searates.com/en/port/tangshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Tianjin (https://www.searates.com/en/port/tianjin_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTNJ
+
+--- Processing Tianzhen (https://www.searates.com/en/port/tianzhen_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTZE
+
+--- Processing Tieling (https://www.searates.com/en/port/tieling_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTIL
+
+--- Processing Tongjiang (https://www.searates.com/en/port/tongjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTOJ
+
+--- Processing Tongling (https://www.searates.com/en/port/tongling_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNTOL
+
+--- Processing Tongshan (https://www.searates.com/en/port/tongshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Wanding (https://www.searates.com/en/port/wanding_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWAN
+
+--- Processing Wanxuan (https://www.searates.com/en/port/wanxuan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Wanzai (https://www.searates.com/en/port/wanzai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWAZ
+
+--- Processing Weifang (https://www.searates.com/en/port/weifang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWEF
+
+--- Processing Weihai (https://www.searates.com/en/port/weihai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWEI
+
+--- Processing Weitang (https://www.searates.com/en/port/weitang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Weitou (https://www.searates.com/en/port/weitou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWIT
+
+--- Processing Weizhou Marine Terminal (https://www.searates.com/en/port/weizhoumarineterminal_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Wen Zhou (https://www.searates.com/en/port/wenzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Wenzhou (https://www.searates.com/en/port/wenzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWNZ
+
+--- Processing Wuhan (https://www.searates.com/en/port/wuhan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNNHN
+
+--- Processing Wuhu (https://www.searates.com/en/port/wuhu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWHI
+
+--- Processing Wutong (https://www.searates.com/en/port/wutong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Wuxi (https://www.searates.com/en/port/wuxi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWXS
+
+--- Processing Wuxue (https://www.searates.com/en/port/wuxue_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Wuzhou (https://www.searates.com/en/port/wuzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWUZ
+
+--- Processing Xiahai (https://www.searates.com/en/port/xiahai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXIH
+
+--- Processing Xialong (https://www.searates.com/en/port/xialong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNFQX
+
+--- Processing Xiamen (https://www.searates.com/en/port/xiamen_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXAM
+
+--- Processing Xian (https://www.searates.com/en/port/xian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXIA
+
+--- Processing Xiangtan (https://www.searates.com/en/port/xiangtan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXTA
+
+--- Processing Xianyang (https://www.searates.com/en/port/xianyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXYA
+
+--- Processing Xiaogan (https://www.searates.com/en/port/xiaogan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXGN
+
+--- Processing Xiaolan (https://www.searates.com/en/port/xiaolan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXAO
+
+--- Processing Xiaopu (https://www.searates.com/en/port/xiaopu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xiaoshan (https://www.searates.com/en/port/xiaoshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXIS
+
+--- Processing Xiashi (https://www.searates.com/en/port/xiashi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xichong (https://www.searates.com/en/port/xichong_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xidi (https://www.searates.com/en/port/xidi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXTI
+
+--- Processing Xijiang Marine Terminal (https://www.searates.com/en/port/xijiangmarineterminal_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xinfeng (https://www.searates.com/en/port/xinfeng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXAB
+
+--- Processing Xingang (https://www.searates.com/en/port/xingang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXGA
+
+--- Processing Xinghua (https://www.searates.com/en/port/xinghua_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xingyi (https://www.searates.com/en/port/xingyi_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNACX
+
+--- Processing Xinhui (https://www.searates.com/en/port/xinhui_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xinsha (https://www.searates.com/en/port/xinsha_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXNA
+
+--- Processing Xinxiang (https://www.searates.com/en/port/xinxiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXXG
+
+--- Processing Xiuyu (https://www.searates.com/en/port/xiuyu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Xuzhou (https://www.searates.com/en/port/xuzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNXZH
+
+--- Processing Yangjiang (https://www.searates.com/en/port/yangjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYJI
+
+--- Processing Yangpu (https://www.searates.com/en/port/yangpu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYGP
+
+--- Processing Yangshan (https://www.searates.com/en/port/yangshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYSN
+
+--- Processing Yangzhou (https://www.searates.com/en/port/yangzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYZH
+
+--- Processing Yantai (https://www.searates.com/en/port/yantai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYAT
+
+--- Processing Yantian (https://www.searates.com/en/port/yantian_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYTN
+
+--- Processing Yibin (https://www.searates.com/en/port/yibin_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYIB
+
+--- Processing Yichang (https://www.searates.com/en/port/yichang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYIC
+
+--- Processing Yingkou (https://www.searates.com/en/port/yingkou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Yining (https://www.searates.com/en/port/yining_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYIN
+
+--- Processing Yiyang (https://www.searates.com/en/port/yiyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYIG
+
+--- Processing Yizheng (https://www.searates.com/en/port/yizheng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYIZ
+
+--- Processing Yuanjiang (https://www.searates.com/en/port/yuanjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Yueyang (https://www.searates.com/en/port/yueyang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYYA
+
+--- Processing Yunfu (https://www.searates.com/en/port/yunfu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNYUF
+
+--- Processing Zaozhuang (https://www.searates.com/en/port/zaozhuang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZZS
+
+--- Processing Zhangjiabu (https://www.searates.com/en/port/zhangjiabu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNWHZ
+
+--- Processing Zhangjiagang (https://www.searates.com/en/port/zhangjiagang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZJG
+
+--- Processing Zhangjiang (https://www.searates.com/en/port/zhangjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Zhangwan (https://www.searates.com/en/port/zhangwan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZGW
+
+--- Processing Zhangzhou (https://www.searates.com/en/port/zhangzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZZH
+
+--- Processing Zhanjiang (https://www.searates.com/en/port/zhanjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZHA
+
+--- Processing Zhaoqing (https://www.searates.com/en/port/zhaoqing_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZQG
+
+--- Processing Zhapu (https://www.searates.com/en/port/zhapu_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Zhengzhou (https://www.searates.com/en/port/zhengzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZGZ
+
+--- Processing Zhenjiang (https://www.searates.com/en/port/zhenjiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZHE
+
+--- Processing Zhicheng (https://www.searates.com/en/port/zhicheng_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZCG
+
+--- Processing Zhijiang (https://www.searates.com/en/port/zhijiang_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+
+--- Processing Zhongshan (https://www.searates.com/en/port/zhongshan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZSN
+
+--- Processing Zhoushan (https://www.searates.com/en/port/zhoushan_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZOS
+
+--- Processing Zhuhai (https://www.searates.com/en/port/zhuhai_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZUH
+
+--- Processing Zhuji (https://www.searates.com/en/port/zhuji_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZHJ
+
+--- Processing Zhuozhou (https://www.searates.com/en/port/zhuozhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZHZ
+
+--- Processing Zhuzhou (https://www.searates.com/en/port/zhuzhou_cn) ---
+MISSING: Coords
+MISSING: address label not found
+MISSING: fax label not found
+MISSING: un_locode label not found
+MISSING: terminal label not found
+INFO: Resolved LOCODE from CSV: CNZZO

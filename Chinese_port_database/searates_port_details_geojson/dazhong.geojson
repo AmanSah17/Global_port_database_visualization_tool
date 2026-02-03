@@ -1,10 +1,22 @@
 {
-  "type": "Feature",
-  "id": "dazhong",
-  "geometry": null,
-  "properties": {
-    "name": "Dazhong",
-    "url": "https://www.searates.com/en/port/dazhong_cn",
-    "features": {}
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Dazhong",
+        "url": "https://www.searates.com/en/port/dazhong_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": null,
+        "website": null,
+        "terminal": null
+      },
+      "id": 35
+    }
+  ]
 }

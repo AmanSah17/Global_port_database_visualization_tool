@@ -1,10 +1,22 @@
 {
-  "type": "Feature",
-  "id": "lian_hua_shan",
-  "geometry": null,
-  "properties": {
-    "name": "Lian Hua Shan",
-    "url": "https://www.searates.com/en/port/lianhuashan_cn",
-    "features": {}
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Lian Hua Shan",
+        "url": "https://www.searates.com/en/port/lianhuashan_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": null,
+        "website": null,
+        "terminal": null
+      },
+      "id": 112
+    }
+  ]
 }

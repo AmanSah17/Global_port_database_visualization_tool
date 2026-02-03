@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNBUJ",
-  "geometry": null,
-  "properties": {
-    "name": "Buji",
-    "url": "https://www.searates.com/en/port/buji_cn",
-    "features": {},
-    "un_locode": "CNBUJ"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Buji",
+        "url": "https://www.searates.com/en/port/buji_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNBUJ",
+        "website": null,
+        "terminal": null
+      },
+      "id": 14
+    }
+  ]
 }

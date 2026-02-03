@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Environment
+.agent/
+.gemini/
+
+# Node/Frontend
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project Specific
+port_boundary_editor/backend/venv/
+port_boundary_editor/data/output/*.geojson

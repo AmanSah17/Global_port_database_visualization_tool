@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNDIA",
-  "geometry": null,
-  "properties": {
-    "name": "DIGANG",
-    "url": "https://www.searates.com/en/port/digang_cn",
-    "features": {},
-    "un_locode": "CNDIA"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "DIGANG",
+        "url": "https://www.searates.com/en/port/digang_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNDIA",
+        "website": null,
+        "terminal": null
+      },
+      "id": 28
+    }
+  ]
 }

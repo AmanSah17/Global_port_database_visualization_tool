@@ -1,10 +1,22 @@
 {
-  "type": "Feature",
-  "id": "gaoming",
-  "geometry": null,
-  "properties": {
-    "name": "Gaoming",
-    "url": "https://www.searates.com/en/port/gaoming_cn",
-    "features": {}
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Gaoming",
+        "url": "https://www.searates.com/en/port/gaoming_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": null,
+        "website": null,
+        "terminal": null
+      },
+      "id": 57
+    }
+  ]
 }

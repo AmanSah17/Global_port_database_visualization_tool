@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNLYF",
-  "geometry": null,
-  "properties": {
-    "name": "Longyan",
-    "url": "https://www.searates.com/en/port/longyan_cn",
-    "features": {},
-    "un_locode": "CNLYF"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Longyan",
+        "url": "https://www.searates.com/en/port/longyan_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNLYF",
+        "website": null,
+        "terminal": null
+      },
+      "id": 122
+    }
+  ]
 }

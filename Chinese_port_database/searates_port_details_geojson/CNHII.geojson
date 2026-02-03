@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNHII",
-  "geometry": null,
-  "properties": {
-    "name": "Huainan",
-    "url": "https://www.searates.com/en/port/huainan_cn",
-    "features": {},
-    "un_locode": "CNHII"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Huainan",
+        "url": "https://www.searates.com/en/port/huainan_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNHII",
+        "website": null,
+        "terminal": null
+      },
+      "id": 78
+    }
+  ]
 }

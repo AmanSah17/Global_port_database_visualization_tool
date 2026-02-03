@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNKFG",
-  "geometry": null,
-  "properties": {
-    "name": "Kaifeng",
-    "url": "https://www.searates.com/en/port/kaifeng_cn",
-    "features": {},
-    "un_locode": "CNKFG"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Kaifeng",
+        "url": "https://www.searates.com/en/port/kaifeng_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNKFG",
+        "website": null,
+        "terminal": null
+      },
+      "id": 101
+    }
+  ]
 }

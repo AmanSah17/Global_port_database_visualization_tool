@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNLSS",
-  "geometry": null,
-  "properties": {
-    "name": "Lishui",
-    "url": "https://www.searates.com/en/port/lishui_cn",
-    "features": {},
-    "un_locode": "CNLSS"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Lishui",
+        "url": "https://www.searates.com/en/port/lishui_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNLSS",
+        "website": null,
+        "terminal": null
+      },
+      "id": 119
+    }
+  ]
 }

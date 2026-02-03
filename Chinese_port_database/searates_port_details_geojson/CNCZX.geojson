@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNCZX",
-  "geometry": null,
-  "properties": {
-    "name": "Changzhou",
-    "url": "https://www.searates.com/en/port/changzhou_cn",
-    "features": {},
-    "un_locode": "CNCZX"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Changzhou",
+        "url": "https://www.searates.com/en/port/changzhou_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNCZX",
+        "website": null,
+        "terminal": null
+      },
+      "id": 20
+    }
+  ]
 }

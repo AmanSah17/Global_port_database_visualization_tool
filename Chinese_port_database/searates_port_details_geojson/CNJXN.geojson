@@ -1,11 +1,22 @@
 {
-  "type": "Feature",
-  "id": "CNJXN",
-  "geometry": null,
-  "properties": {
-    "name": "Jiao Xin",
-    "url": "https://www.searates.com/en/port/jiaoxin_cn",
-    "features": {},
-    "un_locode": "CNJXN"
-  }
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "name": "Jiao Xin",
+        "url": "https://www.searates.com/en/port/jiaoxin_cn",
+        "features": null,
+        "address": null,
+        "telephone": null,
+        "fax": null,
+        "e_mail": null,
+        "un_locode": "CNJXN",
+        "website": null,
+        "terminal": null
+      },
+      "id": 91
+    }
+  ]
 }
