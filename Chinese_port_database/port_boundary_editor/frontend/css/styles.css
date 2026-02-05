@@ -12,7 +12,9 @@
     --text-secondary: #475569;
     --text-muted: #94a3b8;
     --glass-bg: rgba(255, 255, 255, 0.7);
-    --json-bg: #0f172a;
+    --json-bg: #ffffff;
+    --json-header-bg: #f8fafc;
+    --json-text: #334155;
     --accent-blue: #3b82f6;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
@@ -55,21 +57,45 @@ body {
 .json-panel {
     width: 450px;
     background: var(--json-bg);
-    border-left: 1px solid #000;
     display: flex;
     flex-direction: column;
     z-index: 1000;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.json-panel.collapsed {
+    width: 50px;
+}
+
+.json-panel.collapsed #json-editor,
+.json-panel.collapsed .json-title span,
+.json-panel.collapsed .char-count,
+.json-panel.collapsed #copy-btn {
+    display: none;
+}
+
+.json-panel.collapsed .json-header {
+    padding: 15px 10px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.json-panel.collapsed .json-title {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
 }
 
 .json-header {
     padding: 15px 20px;
-    background: #0f172a;
-    color: white;
+    background: var(--json-header-bg);
+    color: var(--text-primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--creme-border);
 }
 
 .json-title {
@@ -111,8 +137,8 @@ body {
 }
 
 .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--crimson-primary);
 }
 
 .icon-btn i {
@@ -125,8 +151,7 @@ body {
     width: 100%;
     background: transparent;
     border: none;
-    color: #ce9178;
-    /* Slightly warmer JSON color */
+    color: var(--json-text);
     font-family: 'Fira Code', monospace;
     font-size: 12px;
     padding: 20px;
@@ -359,6 +384,29 @@ body {
     word-break: break-word;
 }
 
+/* Coordinate Inputs */
+.coord-inputs {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.coord-input {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--creme-border);
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.coord-input:focus {
+    border-color: var(--crimson-primary);
+    background: white;
+}
+
 /* Scrollable Extra Details */
 .extra-details {
     margin-top: 15px;
@@ -587,41 +635,42 @@ body {
 }
 
 /* Fix Leaflet Draw Icons - FORCE VISIBILITY */
+/* Fix Leaflet Draw Icons - Standard sprite alignment */
 .leaflet-draw-toolbar a {
     background-image: url('https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/images/spritesheet.png') !important;
-    background-size: 270px 30px !important;
+    background-size: 300px 30px !important;
 }
 
 .leaflet-draw-draw-polyline {
-    background-position: -2px -2px !important;
+    background-position: 0px 0px !important;
 }
 
 .leaflet-draw-draw-polygon {
-    background-position: -31px -2px !important;
+    background-position: -30px 0px !important;
 }
 
 .leaflet-draw-draw-rectangle {
-    background-position: -62px -2px !important;
+    background-position: -60px 0px !important;
 }
 
 .leaflet-draw-draw-circle {
-    background-position: -92px -2px !important;
+    background-position: -90px 0px !important;
 }
 
 .leaflet-draw-draw-marker {
-    background-position: -122px -2px !important;
+    background-position: -120px 0px !important;
 }
 
 .leaflet-draw-draw-circlemarker {
-    background-position: -152px -2px !important;
+    background-position: -150px 0px !important;
 }
 
 .leaflet-draw-edit-edit {
-    background-position: -182px -2px !important;
+    background-position: -240px 0px !important;
 }
 
 .leaflet-draw-edit-remove {
-    background-position: -212px -2px !important;
+    background-position: -270px 0px !important;
 }
 
 /* Styling for the tooltips and actions */

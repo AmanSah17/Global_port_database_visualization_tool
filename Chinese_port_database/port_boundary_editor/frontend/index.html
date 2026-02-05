@@ -78,7 +78,10 @@
                     </div>
                     <div class="info-row">
                         <span class="info-label"><i data-lucide="map-pin"></i> Coordinates (Lat, Lon)</span>
-                        <span id="info-coords">-</span>
+                        <div class="coord-inputs">
+                            <input type="number" id="info-lat" step="0.0001" class="coord-input" placeholder="Lat">
+                            <input type="number" id="info-lon" step="0.0001" class="coord-input" placeholder="Lon">
+                        </div>
                     </div>
                     <div class="info-row">
                         <span class="info-label"><i data-lucide="shield-check"></i> Verified Status</span>
@@ -157,6 +160,9 @@
                     <span id="char-count" class="char-count">0 chars</span>
                     <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
                         <i data-lucide="copy"></i>
+                    </button>
+                    <button id="toggle-json-btn" class="icon-btn" title="Toggle JSON Panel">
+                        <i data-lucide="chevron-right"></i>
                     </button>
                 </div>
             </div>

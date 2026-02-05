@@ -18,6 +18,10 @@ const portSearch = document.getElementById('port-search');
 const copyBtn = document.getElementById('copy-btn');
 const nextPendingBtn = document.getElementById('next-pending-btn');
 const downloadBtn = document.getElementById('download-btn');
+const toggleJsonBtn = document.getElementById('toggle-json-btn');
+const jsonPanel = document.querySelector('.json-panel');
+const infoLat = document.getElementById('info-lat');
+const infoLon = document.getElementById('info-lon');
 
 let allPorts = []; // Cache for searching
 
@@ -117,8 +121,14 @@ function renderPortDetails(portInfoData, portData) {
 
     document.getElementById('info-name').textContent = props.name || '-';
     document.getElementById('info-locode').textContent = props.un_locode || '-';
-    document.getElementById('info-coords').textContent = coords ?
-        `${coords[1].toFixed(4)}, ${coords[0].toFixed(4)}` : '-';
+
+    if (coords) {
+        infoLat.value = coords[1].toFixed(4);
+        infoLon.value = coords[0].toFixed(4);
+    } else {
+        infoLat.value = '';
+        infoLon.value = '';
+    }
 
     const badge = document.getElementById('info-boundary');
     if (portInfoData.has_boundary) {
@@ -244,6 +254,38 @@ downloadBtn.addEventListener('click', () => {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showStatus('GeoJSON Download Initiated', 'success');
+});
+
+// Event: Coordinate Change
+[infoLat, infoLon].forEach(input => {
+    input.addEventListener('change', () => {
+        const lat = parseFloat(infoLat.value);
+        const lon = parseFloat(infoLon.value);
+        if (!isNaN(lat) && !isNaN(lon)) {
+            // Update the map marker
+            mapManager.loadPortMarker([lon, lat], document.getElementById('info-name').textContent);
+
+            // Update the internal GeoJSON feature
+            const feature = portEditor.getCurrentPortFeature();
+            if (feature) {
+                feature.geometry.coordinates = [lon, lat];
+                updateJSONView();
+            }
+            showStatus('Base coordinates updated', 'info');
+        }
+    });
+});
+
+// Event: Toggle JSON Panel
+toggleJsonBtn.addEventListener('click', () => {
+    const isCollapsed = jsonPanel.classList.toggle('collapsed');
+    const icon = toggleJsonBtn.querySelector('i');
+    if (isCollapsed) {
+        icon.setAttribute('data-lucide', 'chevron-left');
+    } else {
+        icon.setAttribute('data-lucide', 'chevron-right');
+    }
+    lucide.createIcons();
 });
 
 // Update JSON view on drawing events
