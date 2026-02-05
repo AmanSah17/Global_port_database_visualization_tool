@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.3833,
+          22.2
+        ]
+      },
       "properties": {
         "name": "Jiangmen",
         "url": "https://www.searates.com/en/port/jiangmen_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNJMN",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 88
     }

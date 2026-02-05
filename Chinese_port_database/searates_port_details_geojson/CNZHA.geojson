@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4657,
+          21.1861
+        ]
+      },
       "properties": {
         "name": "Zhanjiang",
         "url": "https://www.searates.com/en/port/zhanjiang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNZHA",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 263
     }

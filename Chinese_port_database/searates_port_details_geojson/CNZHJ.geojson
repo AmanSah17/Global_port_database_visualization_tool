@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.2333,
+          29.7167
+        ]
+      },
       "properties": {
         "name": "Zhuji",
         "url": "https://www.searates.com/en/port/zhuji_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNZHJ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 273
     }

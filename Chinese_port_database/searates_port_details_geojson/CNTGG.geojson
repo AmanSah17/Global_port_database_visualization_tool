@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.7449,
+          38.9868
+        ]
+      },
       "properties": {
         "name": "Tanggu",
         "url": "https://www.searates.com/en/port/tanggu_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNTGG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 195
     }

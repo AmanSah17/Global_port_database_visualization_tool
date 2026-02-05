@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.3167,
+          35.05
+        ]
+      },
       "properties": {
         "name": "Linyi",
         "url": "https://www.searates.com/en/port/linyi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNLYI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 118
     }

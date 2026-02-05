@@ -12,6 +12,9 @@
     <!-- Leaflet Draw CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
 
+    <!-- Leaflet Control Geocoder CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/static/css/styles.css">
 
@@ -158,6 +161,12 @@
                 </div>
                 <div class="json-actions">
                     <span id="char-count" class="char-count">0 chars</span>
+                    <button id="apply-json-btn" class="icon-btn" title="Apply Changes to Map">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                    <button id="save-json-btn" class="icon-btn" title="Save Changes to Server">
+                        <i data-lucide="save"></i>
+                    </button>
                     <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
                         <i data-lucide="copy"></i>
                     </button>
@@ -166,7 +175,7 @@
                     </button>
                 </div>
             </div>
-            <textarea id="json-editor" spellcheck="false" readonly></textarea>
+            <textarea id="json-editor" spellcheck="false"></textarea>
         </div>
     </div>
 
@@ -178,6 +187,9 @@
 
     <!-- Leaflet Draw JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+    <!-- Leaflet Control Geocoder JS -->
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
 
     <!-- Custom JS -->
     <script src="/static/js/map_manager.js"></script>

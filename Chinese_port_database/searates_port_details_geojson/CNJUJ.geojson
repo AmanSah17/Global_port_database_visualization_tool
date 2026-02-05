@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.0,
+          29.7
+        ]
+      },
       "properties": {
         "name": "Jiujiang",
         "url": "https://www.searates.com/en/port/jiujiang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNJUJ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 100
     }

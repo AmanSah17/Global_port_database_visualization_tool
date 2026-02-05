@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.2833,
+          30.7
+        ]
+      },
       "properties": {
         "name": "Yichang",
         "url": "https://www.searates.com/en/port/yichang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNYIC",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 249
     }

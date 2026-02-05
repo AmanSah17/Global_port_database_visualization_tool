@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.8167,
+          23.2667
+        ]
+      },
       "properties": {
         "name": "Zhangjiagang",
         "url": "https://www.searates.com/en/port/zhangjiagang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNZJG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 259
     }

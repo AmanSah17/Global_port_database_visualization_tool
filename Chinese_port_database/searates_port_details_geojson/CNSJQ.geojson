@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9,
+          23.2333
+        ]
+      },
       "properties": {
         "name": "Sanshui",
         "url": "https://www.searates.com/en/port/sanshui_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSJQ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 164
     }

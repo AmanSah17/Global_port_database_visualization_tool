@@ -26,8 +26,8 @@ app.add_middleware(
 
 # Initialize Port Manager
 BASE_DIR = Path(__file__).parent.parent
-INPUT_DIR = BASE_DIR.parent / "searates_port_details_geojson"
-OUTPUT_DIR = BASE_DIR / "data" / "output"
+INPUT_DIR = Path(os.getenv("INPUT_DIR", str(BASE_DIR.parent / "searates_port_details_geojson")))
+OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", str(BASE_DIR / "data" / "output")))
 
 port_manager = PortManager(str(INPUT_DIR), str(OUTPUT_DIR))
 
@@ -72,6 +72,17 @@ async def get_port(locode: str):
     
     if port_data is None:
         raise HTTPException(status_code=404, detail=f"Port {locode} not found")
+    
+    # Validate GeoJSON structure
+    if not isinstance(port_data, dict) or port_data.get('type') != 'FeatureCollection':
+        raise HTTPException(status_code=500, detail=f"Invalid GeoJSON structure for port {locode}")
+    
+    # Ensure features array exists
+    if 'features' not in port_data:
+        port_data['features'] = []
+    
+    # Validation removed to allow editing of ports with missing data
+    # The frontend will handle the empty/invalid state and allow users to fix it.
     
     return {
         "success": True,

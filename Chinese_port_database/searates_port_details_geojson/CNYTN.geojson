@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.2765,
+          22.575
+        ]
+      },
       "properties": {
         "name": "Yantian",
         "url": "https://www.searates.com/en/port/yantian_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNYTN",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 247
     }

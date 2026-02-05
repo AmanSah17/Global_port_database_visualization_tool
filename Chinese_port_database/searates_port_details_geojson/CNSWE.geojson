@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.358,
+          22.7595
+        ]
+      },
       "properties": {
         "name": "Shanwei",
         "url": "https://www.searates.com/en/port/shanwei_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSWE",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 169
     }

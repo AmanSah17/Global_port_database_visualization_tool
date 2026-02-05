@@ -20,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNBHY",
         "website": null,
-        "terminal": "Yes"
+        "terminal": "Yes",
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 8
     }

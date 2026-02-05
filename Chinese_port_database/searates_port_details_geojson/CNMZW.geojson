@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.125,
+          25.0649
+        ]
+      },
       "properties": {
         "name": "Meizhouwan",
         "url": "https://www.searates.com/en/port/meizhouwan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNMZW",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 132
     }

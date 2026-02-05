@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9833,
+          28.2333
+        ]
+      },
       "properties": {
         "name": "Nangang",
         "url": "https://www.searates.com/en/port/nangang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNNGG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 135
     }

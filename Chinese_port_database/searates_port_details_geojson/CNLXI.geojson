@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1333,
+          30.3166
+        ]
+      },
       "properties": {
         "name": "Lanxi",
         "url": "https://www.searates.com/en/port/lanxi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNLXI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 109
     }

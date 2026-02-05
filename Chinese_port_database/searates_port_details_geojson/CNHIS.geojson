@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0833,
+          30.2
+        ]
+      },
       "properties": {
         "name": "Huangshi",
         "url": "https://www.searates.com/en/port/huangshi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNHIS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 82
     }

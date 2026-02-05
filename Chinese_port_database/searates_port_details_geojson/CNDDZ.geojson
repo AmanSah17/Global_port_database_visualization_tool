@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.15,
+          39.82
+        ]
+      },
       "properties": {
         "name": "Dandong",
         "url": "https://www.searates.com/en/port/dandong_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNDDZ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 33
     }

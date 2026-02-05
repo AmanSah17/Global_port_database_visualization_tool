@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.5167,
+          18.25
+        ]
+      },
       "properties": {
         "name": "Sanya",
         "url": "https://www.searates.com/en/port/sanya_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSYX",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 165
     }

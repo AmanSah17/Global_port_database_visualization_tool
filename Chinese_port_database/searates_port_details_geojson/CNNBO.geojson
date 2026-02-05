@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.6167,
+          29.8833
+        ]
+      },
       "properties": {
         "name": "Ningbo",
         "url": "https://www.searates.com/en/port/ningbo_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNNBO",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 142
     }

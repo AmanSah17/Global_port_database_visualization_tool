@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.25,
+          33.7667
+        ]
+      },
       "properties": {
         "name": "Sheyang",
         "url": "https://www.searates.com/en/port/sheyang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSEY",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 177
     }

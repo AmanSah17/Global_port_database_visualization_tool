@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.9833,
+          31.8167
+        ]
+      },
       "properties": {
         "name": "Changzhou",
         "url": "https://www.searates.com/en/port/changzhou_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNCZX",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 20
     }

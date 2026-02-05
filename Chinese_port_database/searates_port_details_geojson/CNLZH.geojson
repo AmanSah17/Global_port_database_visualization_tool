@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.4167,
+          24.3167
+        ]
+      },
       "properties": {
         "name": "Liuzhou",
         "url": "https://www.searates.com/en/port/liuzhou_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNLZH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 120
     }

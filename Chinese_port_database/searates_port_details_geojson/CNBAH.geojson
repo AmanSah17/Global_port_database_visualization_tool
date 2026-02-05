@@ -20,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNBAH",
         "website": null,
-        "terminal": "No"
+        "terminal": "No",
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 2
     }

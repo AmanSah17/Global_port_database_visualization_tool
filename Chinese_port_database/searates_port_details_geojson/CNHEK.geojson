@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.5,
+          50.25
+        ]
+      },
       "properties": {
         "name": "Heihe",
         "url": "https://www.searates.com/en/port/heihe_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNHEK",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 71
     }

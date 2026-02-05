@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.8833,
+          28.9833
+        ]
+      },
       "properties": {
         "name": "Jinshi",
         "url": "https://www.searates.com/en/port/jinshi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNJSI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 98
     }

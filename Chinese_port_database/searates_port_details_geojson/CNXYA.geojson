@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.7167,
+          34.3333
+        ]
+      },
       "properties": {
         "name": "Xianyang",
         "url": "https://www.searates.com/en/port/xianyang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNXYA",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 224
     }

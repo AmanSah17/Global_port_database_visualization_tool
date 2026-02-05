@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.9167,
+          28.45
+        ]
+      },
       "properties": {
         "name": "Lishui",
         "url": "https://www.searates.com/en/port/lishui_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNLSS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 119
     }

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          122.2667,
+          29.9833
+        ]
+      },
       "properties": {
         "name": "Zhoushan",
         "url": "https://www.searates.com/en/port/zhoushan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNZOS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 271
     }

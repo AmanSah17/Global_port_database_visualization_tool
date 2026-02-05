@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.5667,
+          23.0167
+        ]
+      },
       "properties": {
         "name": "Machong",
         "url": "https://www.searates.com/en/port/machong_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNMCH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 125
     }

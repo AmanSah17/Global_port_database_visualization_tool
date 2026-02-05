@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.8833,
+          28.6833
+        ]
+      },
       "properties": {
         "name": "Nanchang",
         "url": "https://www.searates.com/en/port/nanchang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNNCH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 134
     }

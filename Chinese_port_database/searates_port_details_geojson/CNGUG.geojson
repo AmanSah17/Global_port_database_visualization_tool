@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.6167,
+          23.4
+        ]
+      },
       "properties": {
         "name": "Guigang",
         "url": "https://www.searates.com/en/port/guigang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNGUG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 61
     }

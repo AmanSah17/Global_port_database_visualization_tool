@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  port-boundary-editor:
+    build: .
+    container_name: port-boundary-editor
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/output:/app/data/output
+      - ../searates_port_details_geojson:/app/data/input
+    environment:
+      - INPUT_DIR=/app/data/input
+      - OUTPUT_DIR=/app/data/output
+    restart: always
+
+networks:
+  default:
+    name: port-editor-network

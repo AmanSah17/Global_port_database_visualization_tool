@@ -21,11 +21,55 @@ class MapManager {
         // Add layer control
         this._addBaseLayers();
         this._addDrawingControls();
+        this._addSearchControl(); // Add search features
+        this._customizeDrawToolbar();
 
         // Add drawn items layer
         this.map.addLayer(this.drawnItems);
 
         return this.map;
+    }
+
+    _addSearchControl() {
+        if (!L.Control.Geocoder) {
+            console.warn('Leaflet Control Geocoder not loaded');
+            return;
+        }
+
+        const geocoder = L.Control.geocoder({
+            defaultMarkGeocode: false,
+            position: 'topleft',
+            placeholder: 'Search for places...',
+            errorMessage: 'Nothing found.',
+            geocoder: L.Control.Geocoder.nominatim({
+                geocodingQueryParams: {
+                    limit: 5
+                }
+            })
+        })
+            .on('markgeocode', (e) => {
+                const bbox = e.geocode.bbox;
+                const poly = L.polygon([
+                    bbox.getSouthEast(),
+                    bbox.getNorthEast(),
+                    bbox.getNorthWest(),
+                    bbox.getSouthWest()
+                ]);
+
+                this.map.fitBounds(poly.getBounds());
+
+                // Optionally add a temporary marker
+                const marker = L.marker(e.geocode.center)
+                    .bindPopup(e.geocode.name)
+                    .addTo(this.map)
+                    .openPopup();
+
+                // Remove marker on click so it doesn't clutter
+                marker.on('click', () => {
+                    this.map.removeLayer(marker);
+                });
+            })
+            .addTo(this.map);
     }
 
     _addBaseLayers() {
@@ -56,14 +100,34 @@ class MapManager {
             }
         );
 
+        // Esri World Imagery (Standard Satellite)
+        this.layers.esriSatellite = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            {
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+            }
+        );
+
+        // CartoDB Dark Matter
+        this.layers.darkMatter = L.tileLayer(
+            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+            {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 20
+            }
+        );
+
         // Add default layer
         this.layers.googleSatellite.addTo(this.map);
 
         // Layer control
         const baseMaps = {
             "🛰️ Google Satellite (English)": this.layers.googleSatellite,
+            "🛰️ Esri Satellite (Standard)": this.layers.esriSatellite,
             "🗺️ Google Streets (English)": this.layers.googleStreets,
-            "🌍 OpenStreetMap": this.layers.osm
+            "🌍 OpenStreetMap": this.layers.osm,
+            "🌑 Dark Mode": this.layers.darkMatter
         };
 
         L.control.layers(baseMaps).addTo(this.map);
@@ -117,6 +181,7 @@ class MapManager {
         // Drawing event handlers
         this.map.on(L.Draw.Event.CREATED, (e) => {
             const layer = e.layer;
+            this._setupFeaturePopup(layer);
             this.drawnItems.addLayer(layer);
             this._onDrawingChanged();
         });
@@ -130,6 +195,66 @@ class MapManager {
         });
     }
 
+    _customizeDrawToolbar() {
+        // Use a slight delay to ensure Leaflet has rendered the bar
+        setTimeout(() => {
+            const iconMapping = {
+                'leaflet-draw-draw-polyline': 'share-2',
+                'leaflet-draw-draw-polygon': 'pentagon',
+                'leaflet-draw-draw-rectangle': 'square',
+                'leaflet-draw-draw-marker': 'map-pin',
+                'leaflet-draw-edit-edit': 'edit-3',
+                'leaflet-draw-edit-remove': 'trash-2'
+            };
+
+            Object.entries(iconMapping).forEach(([className, iconName]) => {
+                const elements = document.querySelectorAll(`.${className}`);
+                elements.forEach(el => {
+                    el.innerHTML = `<i data-lucide="${iconName}" style="width: 15px; height: 15px; color: #475569;"></i>`;
+                    el.style.display = 'flex';
+                    el.style.alignItems = 'center';
+                    el.style.justifyContent = 'center';
+                    el.style.backgroundImage = 'none';
+                    el.style.backgroundColor = 'white';
+                });
+            });
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }, 100);
+    }
+
+    _setupFeaturePopup(layer) {
+        const type = layer instanceof L.Polygon ? 'Boundary' :
+            layer instanceof L.Polyline ? 'Line' : 'Point';
+
+        const popupContent = document.createElement('div');
+        popupContent.className = 'feature-popup';
+        popupContent.innerHTML = `
+            <div class="popup-header">
+                <strong>${type} Feature</strong>
+            </div>
+            <div class="popup-actions">
+                <button class="popup-btn delete-feat-btn">
+                    <i data-lucide="trash-2"></i> Delete
+                </button>
+            </div>
+        `;
+
+        const deleteBtn = popupContent.querySelector('.delete-feat-btn');
+        deleteBtn.onclick = () => {
+            this.drawnItems.removeLayer(layer);
+            this._onDrawingChanged();
+        };
+
+        layer.bindPopup(popupContent, { minWidth: 150 });
+
+        layer.on('popupopen', () => {
+            if (window.lucide) lucide.createIcons();
+        });
+    }
+
     _onDrawingChanged() {
         // Trigger custom event
         const event = new CustomEvent('drawingChanged', {
@@ -140,9 +265,15 @@ class MapManager {
         document.dispatchEvent(event);
     }
 
-    loadPortMarker(coordinates, portName) {
+    loadPortMarker(coordinates, portName, shouldCenter = true) {
         // Clear existing port markers
-        this.clearPortMarker();
+        if (this.portMarker) {
+            const [lon, lat] = coordinates;
+            this.portMarker.setLatLng([lat, lon]);
+            this.portMarker.setPopupContent(`<b>${portName}</b><br>Port Location`);
+            if (shouldCenter) this.map.setView([lat, lon], 13);
+            return;
+        }
 
         if (!coordinates || coordinates.length !== 2) {
             console.warn('Invalid coordinates:', coordinates);
@@ -151,8 +282,9 @@ class MapManager {
 
         const [lon, lat] = coordinates;
 
-        // Add port marker
+        // Add port marker - make it draggable for easy repositioning
         this.portMarker = L.marker([lat, lon], {
+            draggable: true,
             icon: L.icon({
                 iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
                 iconSize: [25, 41],
@@ -161,10 +293,19 @@ class MapManager {
             })
         }).addTo(this.map);
 
+        // Notify app when marker is moved
+        this.portMarker.on('dragend', () => {
+            const pos = this.portMarker.getLatLng();
+            const event = new CustomEvent('portMarkerMoved', {
+                detail: { lat: pos.lat, lon: pos.lng }
+            });
+            document.dispatchEvent(event);
+        });
+
         this.portMarker.bindPopup(`<b>${portName}</b><br>Port Location`).openPopup();
 
         // Center map on port
-        this.map.setView([lat, lon], 13);
+        if (shouldCenter) this.map.setView([lat, lon], 13);
     }
 
     clearPortMarker() {
@@ -207,6 +348,7 @@ class MapManager {
             layer.eachLayer((l) => {
                 // Skip the port point marker
                 if (feature.geometry.type !== 'Point') {
+                    this._setupFeaturePopup(l);
                     this.drawnItems.addLayer(l);
                 }
             });

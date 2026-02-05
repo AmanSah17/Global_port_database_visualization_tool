@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5,
+          31.2333
+        ]
+      },
       "properties": {
         "name": "Shanghai",
         "url": "https://www.searates.com/en/port/shanghai_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSGH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 167
     }

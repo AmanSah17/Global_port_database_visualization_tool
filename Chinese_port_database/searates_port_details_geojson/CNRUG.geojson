@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.5667,
+          32.05
+        ]
+      },
       "properties": {
         "name": "Rugao",
         "url": "https://www.searates.com/en/port/rugao_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNRUG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 159
     }

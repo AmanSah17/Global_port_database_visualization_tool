@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.5833,
+          23.1333
+        ]
+      },
       "properties": {
         "name": "Shatian",
         "url": "https://www.searates.com/en/port/shatian_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSTI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 172
     }

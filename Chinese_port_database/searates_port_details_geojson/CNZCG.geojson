@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.5,
+          30.3
+        ]
+      },
       "properties": {
         "name": "Zhicheng",
         "url": "https://www.searates.com/en/port/zhicheng_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNZCG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 268
     }

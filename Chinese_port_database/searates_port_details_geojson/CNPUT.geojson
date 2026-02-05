@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.0167,
+          25.45
+        ]
+      },
       "properties": {
         "name": "Putian",
         "url": "https://www.searates.com/en/port/putian_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNPUT",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 147
     }

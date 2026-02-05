@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.6333,
+          28.3667
+        ]
+      },
       "properties": {
         "name": "Wanzai",
         "url": "https://www.searates.com/en/port/wanzai_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNWAZ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 205
     }

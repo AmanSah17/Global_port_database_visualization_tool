@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.9,
+          34.2667
+        ]
+      },
       "properties": {
         "name": "Xian",
         "url": "https://www.searates.com/en/port/xian_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNXIA",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 222
     }

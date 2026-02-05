@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.55,
+          35.0
+        ]
+      },
       "properties": {
         "name": "Zaozhuang",
         "url": "https://www.searates.com/en/port/zaozhuang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNZZS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 257
     }

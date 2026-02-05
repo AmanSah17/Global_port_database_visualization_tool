@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.git/
+.gitignore
+.dockerignore
+node_modules/
+data/output/*
+!data/output/.gitkeep

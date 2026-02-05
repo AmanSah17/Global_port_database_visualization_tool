@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.5333,
+          35.4167
+        ]
+      },
       "properties": {
         "name": "Rizhao",
         "url": "https://www.searates.com/en/port/rizhao_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNRZH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 156
     }

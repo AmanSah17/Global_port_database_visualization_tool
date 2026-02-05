@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.62,
+          33.72
+        ]
+      },
       "properties": {
         "name": "Binhai",
         "url": "https://www.searates.com/en/port/binhai_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNBHX",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 13
     }

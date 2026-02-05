@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.0667,
+          24.6833
+        ]
+      },
       "properties": {
         "name": "Taiping",
         "url": "https://www.searates.com/en/port/taiping_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNTAP",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 191
     }

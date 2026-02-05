@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.6167,
+          29.9167
+        ]
+      },
       "properties": {
         "name": "Xidi",
         "url": "https://www.searates.com/en/port/xidi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNXTI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 231
     }

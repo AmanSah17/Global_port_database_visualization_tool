@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.0668,
+          30.657
+        ]
+      },
       "properties": {
         "name": "Chengdu",
         "url": "https://www.searates.com/en/port/chengdu_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNCDU",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 21
     }

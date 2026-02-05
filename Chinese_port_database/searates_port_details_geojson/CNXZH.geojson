@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.2,
+          34.2667
+        ]
+      },
       "properties": {
         "name": "Xuzhou",
         "url": "https://www.searates.com/en/port/xuzhou_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNXZH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 241
     }

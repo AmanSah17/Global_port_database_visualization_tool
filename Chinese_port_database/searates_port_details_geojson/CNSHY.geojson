@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.4328,
+          41.7922
+        ]
+      },
       "properties": {
         "name": "Shenyang",
         "url": "https://www.searates.com/en/port/shenyang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSHY",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 175
     }

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.8167,
+          22.2333
+        ]
+      },
       "properties": {
         "name": "Guishan",
         "url": "https://www.searates.com/en/port/guishan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNGIS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 62
     }

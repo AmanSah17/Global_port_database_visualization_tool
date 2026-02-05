@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.4833,
+          33.2667
+        ]
+      },
       "properties": {
         "name": "Dafeng",
         "url": "https://www.searates.com/en/port/dafeng_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNDFG",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 30
     }

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.85,
+          24.0167
+        ]
+      },
       "properties": {
         "name": "Ruili",
         "url": "https://www.searates.com/en/port/ruili_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNRUI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 160
     }

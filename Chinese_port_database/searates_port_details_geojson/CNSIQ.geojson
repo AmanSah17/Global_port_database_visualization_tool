@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.95,
+          24.95
+        ]
+      },
       "properties": {
         "name": "Saiqi",
         "url": "https://www.searates.com/en/port/saiqi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSIQ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 161
     }

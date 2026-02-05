@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.5667,
+          21.8167
+        ]
+      },
       "properties": {
         "name": "Shenwan",
         "url": "https://www.searates.com/en/port/shenwan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSNW",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 174
     }

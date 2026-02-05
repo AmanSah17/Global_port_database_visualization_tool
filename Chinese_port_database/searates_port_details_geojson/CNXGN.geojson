@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.9167,
+          30.9333
+        ]
+      },
       "properties": {
         "name": "Xiaogan",
         "url": "https://www.searates.com/en/port/xiaogan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNXGN",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 225
     }

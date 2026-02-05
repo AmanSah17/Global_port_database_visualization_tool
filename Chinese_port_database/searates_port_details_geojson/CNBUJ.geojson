@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.0833,
+          22.6333
+        ]
+      },
       "properties": {
         "name": "Buji",
         "url": "https://www.searates.com/en/port/buji_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNBUJ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 14
     }

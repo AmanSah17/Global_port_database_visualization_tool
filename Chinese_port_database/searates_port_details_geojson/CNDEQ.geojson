@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.1,
+          30.8667
+        ]
+      },
       "properties": {
         "name": "Deqing",
         "url": "https://www.searates.com/en/port/deqing_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNDEQ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 36
     }

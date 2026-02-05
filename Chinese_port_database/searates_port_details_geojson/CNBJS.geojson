@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.4074,
+          39.9385
+        ]
+      },
       "properties": {
         "name": "Beijing",
         "url": "https://www.searates.com/en/port/beijing_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNBJS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 10
     }

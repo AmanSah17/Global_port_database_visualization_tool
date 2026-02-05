@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.3167,
+          23.4833
+        ]
+      },
       "properties": {
         "name": "Wuzhou",
         "url": "https://www.searates.com/en/port/wuzhou_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNWUZ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 218
     }

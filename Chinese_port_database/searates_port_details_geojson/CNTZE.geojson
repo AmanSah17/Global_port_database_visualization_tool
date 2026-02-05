@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.0833,
+          40.4333
+        ]
+      },
       "properties": {
         "name": "Tianzhen",
         "url": "https://www.searates.com/en/port/tianzhen_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNTZE",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 198
     }

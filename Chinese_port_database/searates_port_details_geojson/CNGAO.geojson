@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.8333,
+          32.2667
+        ]
+      },
       "properties": {
         "name": "Gaogang",
         "url": "https://www.searates.com/en/port/gaogang_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNGAO",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 55
     }

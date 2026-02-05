@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.8333,
+          26.65
+        ]
+      },
       "properties": {
         "name": "Ningde",
         "url": "https://www.searates.com/en/port/ningde_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNNDE",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 143
     }

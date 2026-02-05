@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          81.5167,
+          43.95
+        ]
+      },
       "properties": {
         "name": "Yining",
         "url": "https://www.searates.com/en/port/yining_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNYIN",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 251
     }

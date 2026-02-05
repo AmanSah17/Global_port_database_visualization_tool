@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.6167,
+          34.3167
+        ]
+      },
       "properties": {
         "name": "Pizhou",
         "url": "https://www.searates.com/en/port/pizhou_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNPJS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 146
     }

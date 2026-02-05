@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.6667,
+          28.0
+        ]
+      },
       "properties": {
         "name": "Wenzhou",
         "url": "https://www.searates.com/en/port/wenzhou_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNWNZ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 212
     }

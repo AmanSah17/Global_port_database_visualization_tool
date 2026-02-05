@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.15,
+          30.8833
+        ]
+      },
       "properties": {
         "name": "Jinshan",
         "url": "https://www.searates.com/en/port/jinshan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNJNS",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 97
     }

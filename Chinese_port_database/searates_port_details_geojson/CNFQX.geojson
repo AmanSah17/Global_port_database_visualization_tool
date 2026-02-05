@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.2667,
+          23.0167
+        ]
+      },
       "properties": {
         "name": "Xialong",
         "url": "https://www.searates.com/en/port/xialong_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNFQX",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 220
     }

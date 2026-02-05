@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9,
+          27.8667
+        ]
+      },
       "properties": {
         "name": "Xiangtan",
         "url": "https://www.searates.com/en/port/xiangtan_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNXTA",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 223
     }

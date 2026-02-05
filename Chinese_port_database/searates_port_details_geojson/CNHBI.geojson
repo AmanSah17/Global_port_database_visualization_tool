@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.7833,
+          33.9667
+        ]
+      },
       "properties": {
         "name": "Huaibei",
         "url": "https://www.searates.com/en/port/huaibei_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNHBI",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 77
     }

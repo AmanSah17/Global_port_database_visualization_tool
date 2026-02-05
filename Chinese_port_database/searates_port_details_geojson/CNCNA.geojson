@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9697,
+          28.1888
+        ]
+      },
       "properties": {
         "name": "Changsha",
         "url": "https://www.searates.com/en/port/changsha_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNCNA",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 17
     }

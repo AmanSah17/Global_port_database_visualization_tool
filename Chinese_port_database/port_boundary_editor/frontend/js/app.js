@@ -22,6 +22,8 @@ const toggleJsonBtn = document.getElementById('toggle-json-btn');
 const jsonPanel = document.querySelector('.json-panel');
 const infoLat = document.getElementById('info-lat');
 const infoLon = document.getElementById('info-lon');
+const applyJsonBtn = document.getElementById('apply-json-btn');
+const saveJsonBtn = document.getElementById('save-json-btn');
 
 let allPorts = []; // Cache for searching
 
@@ -51,8 +53,20 @@ function populatePortSelect(ports) {
     ports.forEach(port => {
         const option = document.createElement('option');
         option.value = port.locode;
-        option.textContent = `${port.name} [${port.un_locode || port.locode}]`;
-        if (port.has_boundary) option.textContent += ' • Verified';
+        let displayText = `${port.name} [${port.un_locode || port.locode}]`;
+
+        if (port.has_boundary) {
+            displayText += ' • Verified';
+        }
+
+        // Mark ports without coordinates
+        if (port.has_coordinates === false) {
+            displayText += ' ⚠ No Coords';
+            option.style.color = '#94a3b8'; // Gray out
+            option.title = 'This port does not have coordinate data';
+        }
+
+        option.textContent = displayText;
         portSelect.appendChild(option);
     });
 }
@@ -97,11 +111,33 @@ portSelect.addEventListener('change', async (e) => {
         const portData = await portEditor.loadPort(locode);
         const info = portEditor.getPortInfo(locode);
 
+        // Validate port data structure
+        // Validate port data structure
+        if (!portData || !portData.features || portData.features.length === 0) {
+            showStatus('Notice: Port data missing. Use Editor to add.', 'warning');
+
+            // Allow editing even if empty
+            portInfoPanel.style.display = 'block';
+
+            // Clear map but keep context
+            mapManager.clearPortMarker();
+            mapManager.clearDrawings();
+
+            // Initialize empty state for editing
+            portEditor.currentPortData = { type: 'FeatureCollection', features: [] };
+            updateJSONView();
+
+            // Skip renderPortDetails for now as it expects features
+            return;
+        }
+
         renderPortDetails(info, portData);
 
         const feature = portEditor.getCurrentPortFeature();
         if (feature?.geometry?.coordinates) {
             mapManager.loadPortMarker(feature.geometry.coordinates, info.name);
+        } else {
+            showStatus('Warning: Port coordinates not available', 'warning');
         }
 
         mapManager.loadGeoJSON(portData);
@@ -110,19 +146,48 @@ portSelect.addEventListener('change', async (e) => {
         showStatus('Data Environment Synchronized', 'success');
         setTimeout(() => hideStatus(), 2000);
     } catch (error) {
-        showStatus('Intelligence Retrieval Error: ' + error.message, 'error');
+        console.error('Port loading error:', error);
+
+        // Parse error message if it's from the API
+        let errorMessage = error.message;
+        if (error.message && error.message.includes('does not have coordinate data')) {
+            errorMessage = 'This port does not have coordinate data in the database. Please select another port.';
+            showStatus(errorMessage, 'warning');
+        } else if (error.message && error.message.includes('coordinates are missing')) {
+            errorMessage = 'Port geometry data is incomplete. Please select another port.';
+            showStatus(errorMessage, 'warning');
+        } else {
+            showStatus('Intelligence Retrieval Error: ' + errorMessage, 'error');
+        }
+
+        // Clear the display
+        portInfoPanel.style.display = 'none';
+        mapManager.clearPortMarker();
+        mapManager.clearDrawings();
+        updateJSONView();
     }
 });
 
 function renderPortDetails(portInfoData, portData) {
+    // Safety checks for port data
+    if (!portData || !portData.features || portData.features.length === 0) {
+        console.error('Invalid port data structure');
+        return;
+    }
+
     const feature = portData.features[0];
+    if (!feature || !feature.properties) {
+        console.error('Feature or properties missing');
+        return;
+    }
+
     const props = feature.properties;
-    const coords = feature.geometry.coordinates;
+    const coords = feature.geometry?.coordinates;
 
     document.getElementById('info-name').textContent = props.name || '-';
     document.getElementById('info-locode').textContent = props.un_locode || '-';
 
-    if (coords) {
+    if (coords && coords.length >= 2) {
         infoLat.value = coords[1].toFixed(4);
         infoLon.value = coords[0].toFixed(4);
     } else {
@@ -262,8 +327,8 @@ downloadBtn.addEventListener('click', () => {
         const lat = parseFloat(infoLat.value);
         const lon = parseFloat(infoLon.value);
         if (!isNaN(lat) && !isNaN(lon)) {
-            // Update the map marker
-            mapManager.loadPortMarker([lon, lat], document.getElementById('info-name').textContent);
+            // Update the map marker without jumping the map
+            mapManager.loadPortMarker([lon, lat], document.getElementById('info-name').textContent, false);
 
             // Update the internal GeoJSON feature
             const feature = portEditor.getCurrentPortFeature();
@@ -288,6 +353,23 @@ toggleJsonBtn.addEventListener('click', () => {
     lucide.createIcons();
 });
 
+// Event: Port Marker Dragged
+document.addEventListener('portMarkerMoved', (e) => {
+    const { lat, lon } = e.detail;
+    infoLat.value = lat.toFixed(4);
+    infoLon.value = lon.toFixed(4);
+
+    // Find the primary point feature (usually the first one)
+    if (portEditor.currentPortData && portEditor.currentPortData.features) {
+        const portFeature = portEditor.currentPortData.features.find(f => f.geometry.type === 'Point');
+        if (portFeature) {
+            portFeature.geometry.coordinates = [lon, lat];
+            updateJSONView();
+        }
+    }
+    showStatus('Coordinates synchronized from map', 'info');
+});
+
 // Update JSON view on drawing events
 document.addEventListener('drawingChanged', (e) => {
     const hasDrawings = e.detail.hasDrawings;
@@ -305,3 +387,84 @@ function showStatus(message, type = 'info') {
 function hideStatus() { statusToast.style.display = 'none'; }
 
 document.addEventListener('DOMContentLoaded', initializeApp);
+
+// Event: Apply JSON Changes to Map
+// Event: Apply JSON Changes to Map
+applyJsonBtn.addEventListener('click', () => {
+    try {
+        const raw = jsonEditor.value;
+        const geojson = JSON.parse(raw);
+
+        if (!geojson || geojson.type !== 'FeatureCollection') {
+            throw new Error('Invalid GeoJSON: Root must be FeatureCollection');
+        }
+
+        // 1. Update Port Location (Point) & Internal Data FIRST
+        // We must do this before updating map boundaries, because map update triggers
+        // updateJSONView(), which reads from internal data. If internal data is stale,
+        // the JSON editor will be overwritten with old data.
+        const pointFeature = geojson.features.find(f => f.geometry && f.geometry.type === 'Point');
+
+        if (pointFeature) {
+            const coords = pointFeature.geometry.coordinates;
+            if (coords && coords.length === 2) {
+                const [lon, lat] = coords;
+
+                // Update Inputs
+                infoLat.value = lat;
+                infoLon.value = lon;
+
+                // Update Name from Properties if available
+                if (pointFeature.properties && pointFeature.properties.name) {
+                    const newName = pointFeature.properties.name;
+                    document.getElementById('info-name').textContent = newName;
+                }
+
+                // Update Map Marker
+                mapManager.loadPortMarker([lon, lat], document.getElementById('info-name').textContent, false);
+
+                // Update Internal Data
+                if (portEditor.currentPortData) {
+                    // Update the existing point feature or replace features list
+                    // Use a clean array with just the point to start, boundaries added by mapManager
+                    portEditor.currentPortData.features = [pointFeature];
+                }
+            }
+        }
+
+        // 2. Update Map Boundaries (Polygons/Lines)
+        // This triggers 'drawingChanged' -> 'updateJSONView' -> Refreshes JSON Editor content
+        mapManager.loadGeoJSON(geojson);
+
+        showStatus('Changes applied to map visualization', 'success');
+
+    } catch (e) {
+        showStatus('JSON Parse Error: ' + e.message, 'error');
+    }
+});
+
+// Event: Save JSON Changes (Apply + Commit)
+saveJsonBtn.addEventListener('click', () => {
+    // First apply the changes to ensure state is synced
+    applyJsonBtn.click();
+
+    // Then trigger the main save
+    // We can simulate a click on the main save button if it's enabled
+    if (!saveBtn.disabled) {
+        saveBtn.click();
+    } else {
+        // If disabled (e.g. no port selected), show warning
+        if (!portSelect.value) {
+            showStatus('Select a port first', 'warning');
+        } else {
+            // Force save attempt
+            saveBtn.disabled = false;
+            saveBtn.click();
+        }
+    }
+});
+
+// Event: JSON Editor input (Character Count)
+jsonEditor.addEventListener('input', () => {
+    charCount.textContent = `${jsonEditor.value.length} characters`;
+});

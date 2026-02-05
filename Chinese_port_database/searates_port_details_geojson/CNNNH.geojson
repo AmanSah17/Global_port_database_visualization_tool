@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.75,
+          30.8833
+        ]
+      },
       "properties": {
         "name": "Nanhui",
         "url": "https://www.searates.com/en/port/nanhui_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNNNH",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 137
     }

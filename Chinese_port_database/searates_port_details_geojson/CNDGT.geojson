@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.6333,
+          32.5333
+        ]
+      },
       "properties": {
         "name": "Dongtai",
         "url": "https://www.searates.com/en/port/dongtai_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNDGT",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 41
     }

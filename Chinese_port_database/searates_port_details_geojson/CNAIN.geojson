@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.1366,
+          33.5667
+        ]
+      },
       "properties": {
         "name": "Huaiyin",
         "url": "https://www.searates.com/en/port/huaiyin_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNAIN",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 79
     }

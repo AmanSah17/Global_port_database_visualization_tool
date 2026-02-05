@@ -30,11 +30,20 @@ class PortManager:
                     feature = data['features'][0]
                     props = feature.get('properties', {})
                     
+                    # Check if geometry and coordinates are valid
+                    has_valid_coords = False
+                    geometry = feature.get('geometry')
+                    if geometry and geometry is not None:
+                        coords = geometry.get('coordinates')
+                        if coords and coords is not None:
+                            has_valid_coords = True
+                    
                     ports.append({
                         'locode': file_path.stem,
                         'name': props.get('name', file_path.stem),
                         'un_locode': props.get('un_locode', ''),
-                        'has_boundary': self._has_boundary_saved(file_path.stem)
+                        'has_boundary': self._has_boundary_saved(file_path.stem),
+                        'has_coordinates': has_valid_coords
                     })
             except Exception as e:
                 print(f"Error reading {file_path}: {e}")
@@ -56,14 +65,11 @@ class PortManager:
             with open(file_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
             
-            # Check if output version exists (with boundary)
+            # Check if output version exists (with boundary or moved coordinates)
             output_path = self.output_dir / f"{locode}.geojson"
             if output_path.exists():
                 with open(output_path, 'r', encoding='utf-8') as f:
-                    output_data = json.load(f)
-                    # If output has more features (boundary added), use it
-                    if len(output_data.get('features', [])) > len(data.get('features', [])):
-                        data = output_data
+                    data = json.load(f)
             
             return data
         except Exception as e:
@@ -82,7 +88,8 @@ class PortManager:
                         feature['properties'] = {}
                     
                     # Mark boundary features
-                    if feature.get('geometry', {}).get('type') == 'Polygon':
+                    geometry = feature.get('geometry')
+                    if geometry and geometry.get('type') == 'Polygon':
                         if 'boundary_created' not in feature['properties']:
                             feature['properties']['boundary_created'] = datetime.now().isoformat()
                             feature['properties']['boundary_type'] = 'port_boundary'

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.1333,
+          45.25
+        ]
+      },
       "properties": {
         "name": "Shahezi",
         "url": "https://www.searates.com/en/port/shahezi_cn",
@@ -14,7 +20,9 @@
         "e_mail": null,
         "un_locode": "CNSEZ",
         "website": null,
-        "terminal": null
+        "terminal": null,
+        "coordinate_source": "additional_port_data.csv",
+        "coordinate_accuracy": "high"
       },
       "id": 166
     }
