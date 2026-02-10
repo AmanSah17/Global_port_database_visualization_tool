@@ -1,0 +1,373 @@
+from fastapi import FastAPI, Depends, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, Response, FileResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
+from sqlalchemy import text
+from typing import List, Optional, Dict
+import time
+from datetime import datetime
+from pathlib import Path
+from pydantic import BaseModel
+import os
+
+from database import SessionLocal, engine, Base
+from auth import verify_api_key
+from port_service import search_ports_by_name
+from port_service_extended import (
+    get_port_by_id,
+    get_ports_paginated,
+    get_ports_by_country,
+    get_ports_with_geometry,
+    get_port_statistics,
+    search_ports_advanced
+)
+from schemas import (
+    PortResponse, 
+    PortDetailResponse, 
+    PortListResponse, 
+    PortGeometryResponse,
+    PortStatisticsResponse,
+    HealthCheckResponse,
+    PaginationMetadata,
+    PortBoundaryUpdate
+)
+from logging_config import setup_logging, LoggingMiddleware, get_logger
+from monitoring import get_metrics
+
+# Import PortManager from copied file
+from port_manager_file import PortManager
+
+# Initialize logging
+logger = setup_logging()
+
+app = FastAPI(
+    title="Deep Darshak Port System",
+    description="Unified API for Port Data and Boundary Editing",
+    version="1.1.0"
+)
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Add logging middleware
+app.add_middleware(LoggingMiddleware)
+
+# --- Configuration for Port Boundary Editor ---
+EDITOR_BASE_DIR = Path("/home/crimsondeepdarshak/Desktop/Deep_Darshak/References/Build_1_docs/PORT_DETAILS/Chinese_port_database/port_boundary_editor")
+FRONTEND_DIR = EDITOR_BASE_DIR / "frontend"
+# Assuming input dir is peer to Chinese_port_database based on original app.py logic using parents
+# Original: BASE_DIR.parent / "searates_port_details_geojson"
+# Current Path structure: .../Chinese_port_database/port_boundary_editor
+# So Input is .../Chinese_port_database/searates_port_details_geojson ?
+# Let's verify existing app.py logic: BASE_DIR = Path(__file__).parent.parent (backend -> editor root)
+# INPUT_DIR = BASE_DIR.parent / "searates_port_details_geojson"
+# So it is outside "port_boundary_editor".
+INPUT_DIR = EDITOR_BASE_DIR.parent / "searates_port_details_geojson"
+OUTPUT_DIR = EDITOR_BASE_DIR / "backend" / "data" / "output"
+
+# Ensure output directory exists
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Initialize Port Manager
+port_manager = PortManager(str(INPUT_DIR), str(OUTPUT_DIR))
+
+# Pydantic model for boundary saving
+class PortBoundaryData(BaseModel):
+    geojson: Dict
+
+# Mount Frontend Static Files
+app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+
+# --------------------------------------------
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+@app.get("/health", response_model=HealthCheckResponse)
+def health_check(db: Session = Depends(get_db)):
+    """API Health Check"""
+    start_time = time.time()
+    db_connected = False
+    try:
+        # Test database connection
+        db.execute(text("SELECT 1"))
+        db_connected = True
+        get_metrics().record_db_query((time.time() - start_time) * 1000)
+    except Exception as e:
+        logger.error(f"Health check database failure: {str(e)}")
+        get_metrics().record_db_query((time.time() - start_time) * 1000, error=True)
+    
+    metrics = get_metrics().get_metrics_summary()
+    
+    return {
+        "status": "healthy" if db_connected else "degraded",
+        "timestamp": datetime.utcnow(),
+        "database_connected": db_connected,
+        "version": "1.1.0",
+        "uptime_seconds": metrics["uptime_seconds"]
+    }
+
+
+@app.get("/metrics")
+def metrics():
+    """Prometheus metrics endpoint"""
+    return Response(
+        content=get_metrics().get_prometheus_metrics(),
+        media_type="text/plain"
+    )
+
+# --- Editor Frontend Routes ---
+
+@app.get("/")
+async def root():
+    """Serve the main Editor HTML page."""
+    index_path = FRONTEND_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    raise HTTPException(status_code=404, detail="Frontend not found")
+
+@app.get("/test-api")
+async def api_test_page():
+    """Serve the API Test Dashboard."""
+    test_page_path = FRONTEND_DIR / "api_test.html"
+    if test_page_path.exists():
+        return FileResponse(str(test_page_path))
+    raise HTTPException(status_code=404, detail="Test page not found")
+
+# --- Editor API Endpoints (File-based) ---
+
+@app.get("/api/ports")
+async def list_editor_ports():
+    """List all available ports for editing (File-based)."""
+    try:
+        ports = port_manager.list_ports()
+        return {
+            "success": True,
+            "count": len(ports),
+            "ports": ports
+        }
+    except Exception as e:
+        logger.error(f"Editor: Error listing ports: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/port/{locode}")
+async def get_editor_port(locode: str):
+    """Get specific port GeoJSON data for editing."""
+    port_data = port_manager.get_port(locode)
+    
+    if port_data is None:
+        raise HTTPException(status_code=404, detail=f"Port {locode} not found")
+    
+    # Ensure features array exists
+    if isinstance(port_data, dict) and 'features' not in port_data:
+        port_data['features'] = []
+    
+    return {
+        "success": True,
+        "locode": locode,
+        "data": port_data
+    }
+
+@app.post("/api/port/{locode}/boundary")
+async def save_port_boundary(locode: str, boundary_data: PortBoundaryData):
+    """Save port with boundary polygon."""
+    try:
+        success = port_manager.save_port_with_boundary(locode, boundary_data.geojson)
+        
+        if success:
+            logger.info(f"Editor: Saved boundary for {locode}")
+            return {
+                "success": True,
+                "message": f"Boundary saved for port {locode}",
+                "output_path": str(OUTPUT_DIR / f"{locode}.geojson")
+            }
+        else:
+            raise HTTPException(status_code=500, detail="Failed to save boundary")
+    except Exception as e:
+        logger.error(f"Editor: Error saving boundary for {locode}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/stats")
+async def get_editor_stats():
+    """Get statistics about file-based ports."""
+    try:
+        ports = port_manager.list_ports()
+        total = len(ports)
+        with_boundaries = sum(1 for p in ports if p['has_boundary'])
+        
+        return {
+            "success": True,
+            "stats": {
+                "total_ports": total,
+                "with_boundaries": with_boundaries,
+                "without_boundaries": total - with_boundaries,
+                "completion_percentage": round((with_boundaries / total * 100) if total > 0 else 0, 2)
+            }
+        }
+    except Exception as e:
+        logger.error(f"Editor: Error getting stats: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# --- Database API v0 Endpoints ---
+
+@app.get("/api/v0/port_find", response_model=List[PortResponse])
+def port_find(
+    name: str,
+    fuzzy: int = 0,
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Legacy endpoint for finding ports by name"""
+    return search_ports_by_name(
+        db,
+        name=name,
+        fuzzy=bool(fuzzy)
+    )
+
+
+@app.get("/api/v0/ports", response_model=PortListResponse)
+def list_ports(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """List ports with pagination"""
+    ports, total = get_ports_paginated(db, page, page_size)
+    
+    total_pages = (total + page_size - 1) // page_size
+    
+    return {
+        "data": ports,
+        "pagination": {
+            "total": total,
+            "page": page,
+            "page_size": page_size,
+            "total_pages": total_pages
+        }
+    }
+
+
+@app.get("/api/v0/ports/{port_id}", response_model=PortDetailResponse)
+def get_port(
+    port_id: str,
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Get detailed information for a specific port"""
+    port = get_port_by_id(db, port_id)
+    if not port:
+        raise HTTPException(status_code=404, detail="Port not found")
+    return port
+
+
+@app.get("/api/v0/ports/country/{country}", response_model=PortListResponse)
+def list_ports_by_country(
+    country: str,
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """List ports filtered by country"""
+    ports, total = get_ports_by_country(db, country, page, page_size)
+    
+    total_pages = (total + page_size - 1) // page_size
+    
+    return {
+        "data": ports,
+        "pagination": {
+            "total": total,
+            "page": page,
+            "page_size": page_size,
+            "total_pages": total_pages
+        }
+    }
+
+
+@app.get("/api/v0/ports/data/statistics", response_model=PortStatisticsResponse)
+def get_statistics(
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Get aggregated port statistics"""
+    return get_port_statistics(db)
+
+
+@app.get("/api/v0/ports/data/geometry", response_model=List[PortGeometryResponse])
+def get_geometry_ports(
+    limit: int = Query(100, ge=1, le=5000),
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Get ports that have geometry data"""
+    return get_ports_with_geometry(db, limit)
+
+
+@app.get("/visualization")
+async def visualization_page():
+    """Serve the Port Database Visualization Page."""
+    viz_page_path = FRONTEND_DIR / "port_visualization.html"
+    if viz_page_path.exists():
+        return FileResponse(str(viz_page_path))
+    raise HTTPException(status_code=404, detail="Visualization page not found")
+
+
+@app.get("/api/v0/ports/search/advanced", response_model=List[PortDetailResponse])
+def search_ports(
+    q: str,
+    country: Optional[str] = None,
+    state: Optional[str] = None,
+    limit: int = Query(50, ge=1, le=100),
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Advanced multi-field search"""
+@app.put("/api/v0/ports/{port_id}", response_model=PortDetailResponse)
+def update_port(
+    port_id: str,
+    update_data: PortMetadataUpdate,
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Update port metadata"""
+    from port_service_extended import update_port_metadata
+    
+    updated_port = update_port_metadata(db, port_id, update_data.model_dump(exclude_unset=True))
+    if not updated_port:
+        raise HTTPException(status_code=404, detail="Port not found")
+        
+    return updated_port
+
+
+@app.put("/api/v0/ports/{port_id}/boundary", response_model=PortDetailResponse)
+def update_boundary(
+    port_id: str,
+    boundary_update: PortBoundaryUpdate,
+    db: Session = Depends(get_db),
+    api_key: str = Depends(verify_api_key)
+):
+    """Update port boundary geometry"""
+    from port_service_extended import update_port_boundary
+    
+    updated_port = update_port_boundary(db, port_id, boundary_update.geojson)
+    if not updated_port:
+        raise HTTPException(status_code=404, detail="Port not found")
+        
+    return updated_port
+
+
+
