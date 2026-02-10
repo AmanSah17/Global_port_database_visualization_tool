@@ -30,7 +30,8 @@ from schemas import (
     PortStatisticsResponse,
     HealthCheckResponse,
     PaginationMetadata,
-    PortBoundaryUpdate
+    PortBoundaryUpdate,
+    PortMetadataUpdate
 )
 from logging_config import setup_logging, LoggingMiddleware, get_logger
 from monitoring import get_metrics
@@ -336,6 +337,10 @@ def search_ports(
     api_key: str = Depends(verify_api_key)
 ):
     """Advanced multi-field search"""
+    from port_service_extended import search_ports_advanced
+    return search_ports_advanced(db, q, country, state, limit)
+
+
 @app.put("/api/v0/ports/{port_id}", response_model=PortDetailResponse)
 def update_port(
     port_id: str,

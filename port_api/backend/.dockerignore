@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.git
+.gitignore
+backend/logs
+env/
+venv/
+.pytest_cache
+.vscode
+.idea
