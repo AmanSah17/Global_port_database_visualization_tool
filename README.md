@@ -1,15 +1,20 @@
-# Deep Darshak: Global Port Database & Visualization Tool
+# Deep Darshak: Global Port Database & Visualization Tool (V1.2)
 
 Deep Darshak is a comprehensive web application for managing, visualizing, and editing global port data. It combines a robust Python FastAPI backend with a dynamic vanilla JavaScript frontend to provide an intuitive interface for port authorities, maritime researchers, and data analysts.
+
+**Version 1.2** introduces enhanced maritime layer rendering, including Straits, EEZ Zones, Coastlines, and FAO Fishing Areas, with professional styling and real-time statistics.
 
 ## 🌟 Features
 
 *   **Interactive Map Interface**: Visualize ports and their boundaries on a global map using Leaflet.js.
+*   **Maritime Intelligence Layers**:
+    *   **Straits**: Major maritime passages with detailed metadata.
+    *   **EEZ Zones**: Exclusive Economic Zones for global maritime jurisdiction.
+    *   **Territorial & Contiguous Seas**: International maritime boundaries (12nm/24nm).
+    *   **FAO Fishing Areas**: Global fishing zones.
+    *   **Coastlines**: Detailed global coastline data.
 *   **Port Editor**: Create and edit port polygon boundaries with precision drawing tools.
 *   **Metadata Management**: Manage detailed port information including administrative details, physical constraints, and trade data.
-*   **Visualization Dashboard**: A dedicated mode for viewing port data with advanced filtering and search capabilities.
-*   **Analytics**: View statistical breakdowns of port data by country, state, and verified status.
-*   **Secure Authentication**: JWT-based authentication system to protect data integrity.
 *   **PostgreSQL/PostGIS Integration**: High-performance spatial database backend for efficient geospatial queries.
 
 ## 🚀 Getting Started
@@ -18,9 +23,9 @@ Deep Darshak is a comprehensive web application for managing, visualizing, and e
 
 *   **Python 3.10+**
 *   **PostgreSQL 14+** with **PostGIS** extension enabled.
-*   **Node.js** (optional, for package management if extended).
+*   **Database**: Ensure you have a database named `port_geodata`.
 
-### Installation
+### Installation & Setup
 
 1.  **Clone the Repository**
     ```bash
@@ -28,38 +33,53 @@ Deep Darshak is a comprehensive web application for managing, visualizing, and e
     cd Global_port_database_visualization_tool
     ```
 
-2.  **Set Up Database**
-    Ensure PostgreSQL is running and create the `port_geodata` database. You can use the provided script (update credentials in `.env` first):
-    ```bash
-    python create_db.py
-    ```
-
-3.  **Configure Environment**
-    Create a `.env` file in `port_api/` with your database credentials:
+2.  **Configure Environment**
+    Create a `.env` file in the `port_api/` directory:
     ```ini
     DB_HOST=localhost
     DB_PORT=5432
     DB_NAME=port_geodata
     DB_USER=postgres
     DB_PASS=your_password
-    DB_SSLMODE=allow
-    SECRET_KEY=your_secret_key
+    DB_SSLMODE=disable
     ```
 
-4.  **Install Backend Dependencies**
+3.  **Install Dependencies**
+    ```bash
+    pip install -r port_api/backend/requirements.txt
+    ```
+
+### 🗄️ Database Initialization
+
+1.  **Initialize Port Tables**
+    From the root directory:
+    ```bash
+    python create_db.py
+    ```
+
+2.  **Initialize Maritime Schema**
+    This creates the tables for straits, coastlines, and maritime zones.
     ```bash
     cd port_api
-    pip install -r requirements.txt
+    python create_maritime_schema.py
     ```
-    *(Note: Ensure `fastapi`, `uvicorn`, `sqlalchemy`, `psycopg2`, `geoalchemy2`, `python-jose`, `passlib`, `slowapi` are installed)*
 
-5.  **Migrate Data** (Optional)
-    If you have initial GeoJSON data:
+### 📥 Data Ingestion
+
+1.  **Ingest Port Data**
     ```bash
     python sanitize_and_push_ports.py
     ```
 
-### Running the Application
+2.  **Ingest Maritime Layers**
+    Ensure your GeoJSON sources are in the `reference_data` directory, then run:
+    ```bash
+    cd port_api
+    python ingest_maritime_data.py
+    ```
+    *Note: This script processes Straits, India Coastlines, EEZ, and Territorial Seas.*
+
+### 🏃 Running the Application
 
 1.  **Start the Backend Server**
     ```bash
@@ -67,24 +87,22 @@ Deep Darshak is a comprehensive web application for managing, visualizing, and e
     python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
     ```
 
-2.  **Access the Application**
-    Open your browser and navigate to: http://localhost:8000
+2.  **Access the Visualization**
+    Open your browser and navigate to: `http://localhost:8000/visualization`
 
 ## 📂 Project Structure
 
 *   `port_api/`: Main application source code.
-    *   `backend/`: FastAPI application, models, schemas, and service logic.
-    *   `frontend/`: HTML, CSS, and JavaScript assets.
-*   `api_ready_geojson/`: Directory for input GeoJSON files.
-*   `sanitize_and_push_ports.py`: Script to ingest GeoJSON data into the database.
-*   `create_db.py`: Database initialization script.
+    *   `backend/`: FastAPI application, models, and maritime services.
+    *   `frontend/`: HTML, CSS, and dynamic JavaScript (`port_viz.js`).
+*   `port_api/ingest_maritime_data.py`: Primary script for maritime layer synchronization.
+*   `port_api/create_maritime_schema.py`: Schema setup for spatial data.
 
 ## 🛠️ Tech Stack
 
-*   **Backend**: Python, FastAPI, SQLAlchemy, Pydantic
-*   **Database**: PostgreSQL, PostGIS
-*   **Frontend**: HTML5, CSS3, Vanilla JavaScript, Leaflet.js
-*   **Authentication**: OAuth2 with JWT Bearer tokens
+*   **Backend**: Python, FastAPI, SQLAlchemy, GeoAlchemy2
+*   **Database**: PostgreSQL + PostGIS
+*   **Frontend**: HTML5, Vanilla JavaScript, Leaflet.js
 
 ## 📄 License
 

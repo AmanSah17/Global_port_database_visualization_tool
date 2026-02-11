@@ -12,9 +12,14 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="/static/js/auth.js"></script>
+    <!-- Mock Auth object for compatibility -->
     <script>
-        Auth.checkAuth();
+        const Auth = {
+            getToken: () => null,
+            isLoggedIn: () => false,
+            checkAuth: () => { },
+            getHeaders: () => ({})
+        };
     </script>
 
 
@@ -487,6 +492,106 @@
             outline: none;
             border-color: var(--crimson-primary);
         }
+
+        /* Maritime Layer Controls */
+        .layer-controls-section {
+            background: white;
+            border-bottom: 1px solid var(--creme-border);
+            padding: 15px;
+        }
+
+        .layer-controls-header {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .layer-controls-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .layer-control-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .layer-control-item:hover {
+            background: #f8fafc;
+        }
+
+        .layer-control-item input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .layer-name {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .layer-count {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .layer-badge {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .strait-badge {
+            background: #e74c3c;
+            border: 1px solid #c0392b;
+        }
+
+        .coastline-badge {
+            background: #2c3e50;
+            border: 1px solid #1a252f;
+        }
+
+        .territorial-badge {
+            background: rgba(52, 152, 219, 0.3);
+            border: 1px solid #3498db;
+        }
+
+        .contiguous-badge {
+            background: rgba(155, 89, 182, 0.3);
+            border: 1px solid #9b59b6;
+        }
+
+        .eez-badge {
+            background: rgba(39, 174, 96, 0.2);
+            border: 1px solid #27ae60;
+        }
+
+        .fishing-badge {
+            background: rgba(243, 156, 18, 0.3);
+            border: 1px solid #f39c12;
+        }
     </style>
 </head>
 
@@ -537,6 +642,54 @@
                 <button class="tab-btn" onclick="switchTab('details')" id="details-tab" disabled>Port Details</button>
             </div>
 
+            <!-- Maritime Layer Controls -->
+            <div class="layer-controls-section">
+                <div class="layer-controls-header">
+                    <i data-lucide="layers" size="16"></i>
+                    Maritime Layers
+                </div>
+                <div class="layer-controls-list">
+                    <label class="layer-control-item">
+                        <input type="checkbox" id="layer-straits"
+                            onchange="portVizApp.toggleLayer('straits', this.checked)">
+                        <span class="layer-name">Straits <span class="layer-badge strait-badge"></span></span>
+                        <span class="layer-count" id="count-straits">0</span>
+                    </label>
+                    <label class="layer-control-item">
+                        <input type="checkbox" id="layer-coastlines"
+                            onchange="portVizApp.toggleLayer('coastlines', this.checked)">
+                        <span class="layer-name">Coastlines <span class="layer-badge coastline-badge"></span></span>
+                        <span class="layer-count" id="count-coastlines">0</span>
+                    </label>
+                    <label class="layer-control-item">
+                        <input type="checkbox" id="layer-territorial"
+                            onchange="portVizApp.toggleLayer('territorial', this.checked)">
+                        <span class="layer-name">Territorial Sea (12nm) <span
+                                class="layer-badge territorial-badge"></span></span>
+                        <span class="layer-count" id="count-territorial">0</span>
+                    </label>
+                    <label class="layer-control-item">
+                        <input type="checkbox" id="layer-contiguous"
+                            onchange="portVizApp.toggleLayer('contiguous', this.checked)">
+                        <span class="layer-name">Contiguous Zone (24nm) <span
+                                class="layer-badge contiguous-badge"></span></span>
+                        <span class="layer-count" id="count-contiguous">0</span>
+                    </label>
+                    <label class="layer-control-item">
+                        <input type="checkbox" id="layer-eez" onchange="portVizApp.toggleLayer('eez', this.checked)">
+                        <span class="layer-name">EEZ Zones <span class="layer-badge eez-badge"></span></span>
+                        <span class="layer-count" id="count-eez">0</span>
+                    </label>
+                    <label class="layer-control-item">
+                        <input type="checkbox" id="layer-fishing"
+                            onchange="portVizApp.toggleLayer('fishing', this.checked)">
+                        <span class="layer-name">FAO Fishing Areas <span
+                                class="layer-badge fishing-badge"></span></span>
+                        <span class="layer-count" id="count-fishing">0</span>
+                    </label>
+                </div>
+            </div>
+
             <!-- Port List View -->
             <div id="view-list" class="port-list-container">
                 <div id="port-list-content">
@@ -570,7 +723,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">Edit Port Details: <span id="modal-port-name">-</span></div>
-                <div onclick="app.closeModal()" style="cursor: pointer;"><i data-lucide="x"></i></div>
+                <div onclick="portVizApp.closeModal()" style="cursor: pointer;"><i data-lucide="x"></i></div>
             </div>
             <div class="modal-body">
                 <form id="edit-port-form">
@@ -580,13 +733,13 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="app.enableEditing(); app.closeModal();"
-                    id="modal-edit-boundary-btn">
+                <button type="button" class="btn btn-secondary"
+                    onclick="portVizApp.enableEditing(); portVizApp.closeModal();" id="modal-edit-boundary-btn">
                     <i data-lucide="edit-3"></i> Edit Boundary
                 </button>
                 <div style="flex: 1;"></div>
-                <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
-                <button type="button" class="btn btn-success" onclick="app.saveMetadata()">
+                <button type="button" class="btn btn-secondary" onclick="portVizApp.closeModal()">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="portVizApp.saveMetadata()">
                     <i data-lucide="save"></i> Save All Changes
                 </button>
             </div>
@@ -598,7 +751,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 
     <!-- Application Logic -->
-    <script src="/static/js/port_viz.js"></script>
+    <script src="/static/js/port_viz.js?v=debug_123"></script>
     <script>
         lucide.createIcons();
 

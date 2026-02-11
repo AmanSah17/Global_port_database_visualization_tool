@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Maritime API Test</title>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+
+        #log {
+            padding: 20px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Maritime Layer API Test</h1>
+    <div id="log"></div>
+    <div id="map"></div>
+
+    <script>
+        const log = document.getElementById('log');
+        function logMsg(msg) {
+            log.textContent += msg + '\n';
+            console.log(msg);
+        }
+
+        // Initialize map
+        const map = L.map('map').setView([20, 78], 5);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        const eezLayer = L.geoJSON(null, {
+            style: { color: '#2ca02c', fillOpacity: 0.25, weight: 1.8 }
+        }).addTo(map);
+
+        // Test API call
+        logMsg('Testing EEZ API...');
+        fetch('http://localhost:8000/api/v0/maritime-zones?zone_type=eez&limit=5')
+            .then(response => {
+                logMsg(`Response status: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                logMsg(`Received ${data.length} items`);
+                data.forEach((item, idx) => {
+                    logMsg(`Item ${idx}: has geojson = ${!!item.geojson}, type = ${item.geojson?.type}`);
+                    if (item.geojson) {
+                        try {
+                            eezLayer.addData(item.geojson);
+                            logMsg(`  ✓ Added to layer successfully`);
+                        } catch (e) {
+                            logMsg(`  ✗ Error adding to layer: ${e.message}`);
+                        }
+                    }
+                });
+                logMsg(`Total features on map: ${eezLayer.getLayers().length}`);
+            })
+            .catch(error => {
+                logMsg(`ERROR: ${error.message}`);
+            });
+    </script>
+</body>
+
+</html>

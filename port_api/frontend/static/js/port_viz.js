@@ -15,6 +15,35 @@ class PortVisualizer {
             }
         });
 
+        // Maritime layers with enhanced professional styling
+        this.maritimeLayers = {
+            straits: L.geoJSON(null, {
+                style: { color: '#e74c3c', weight: 2.5, opacity: 0.8 },
+                onEachFeature: (feature, layer) => this.bindMaritimePopup(feature, layer, 'Strait')
+            }),
+            coastlines: L.geoJSON(null, {
+                style: { color: '#2c3e50', weight: 2, opacity: 0.9 },
+                onEachFeature: (feature, layer) => this.bindMaritimePopup(feature, layer, 'Coastline')
+            }),
+            territorial: L.geoJSON(null, {
+                style: { color: '#ff6b6b', fillOpacity: 0.35, weight: 1.5, opacity: 0.7 },
+                onEachFeature: (feature, layer) => this.bindMaritimePopup(feature, layer, '12NM Territorial Sea')
+            }),
+            contiguous: L.geoJSON(null, {
+                style: { color: '#1f77b4', fillOpacity: 0.3, weight: 1.5, opacity: 0.7 },
+                onEachFeature: (feature, layer) => this.bindMaritimePopup(feature, layer, '24NM Contiguous Zone')
+            }),
+            eez: L.geoJSON(null, {
+                style: { color: '#2ca02c', fillOpacity: 0.25, weight: 1.8, opacity: 0.7 },
+                onEachFeature: (feature, layer) => this.bindMaritimePopup(feature, layer, 'Exclusive Economic Zone')
+            }),
+            fishing: L.geoJSON(null, {
+                style: { color: '#ffa500', fillOpacity: 0.2, weight: 1.2, opacity: 0.6 },
+                onEachFeature: (feature, layer) => this.bindMaritimePopup(feature, layer, 'FAO Fishing Area')
+            })
+        };
+        this.maritimeLayersLoaded = {}; // Track what's been loaded
+
         // Base API URL
         this.apiBase = '/api/v0';
 
@@ -27,6 +56,7 @@ class PortVisualizer {
         this.loadAllPorts();
         this.setupSearch();
         this.setupModalListeners();
+        this.loadMaritimeStats(); // Fetch initial counts
     }
 
     setupModalListeners() {
@@ -87,8 +117,6 @@ class PortVisualizer {
                 });
             } else {
                 // Fallback if added via addData directly without feature wrapping
-                // But typically boundaryLayer.addData() wraps in feature.
-                // We can grab geojson
                 const geojson = layer.toGeoJSON();
                 L.geoJSON(geojson).eachLayer((l) => {
                     this.drawnItems.addLayer(l);
@@ -124,16 +152,11 @@ class PortVisualizer {
         // Convert to GeoJSON FeatureCollection
         const geojson = this.drawnItems.toGeoJSON();
 
-        // Ideally we want to merge this with existing properties if any, 
-        // but for now we just save the geometry wrapped in a feature collection.
-        // We should ensure the ID matches.
-
         try {
             const response = await fetch(`${this.apiBase}/ports/${this.currentPort.port_id}/boundary`, {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${Auth.getToken()}`
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ geojson: geojson })
             });
@@ -153,14 +176,9 @@ class PortVisualizer {
         }
     }
 
-    // ... existing loadAllPorts, setupSearch, selectPort ...
-    // NOTE: Need to store currentPort in selectPort
-
     async selectPort(portId) {
         try {
-            const res = await fetch(`${this.apiBase}/ports/${portId}`, {
-                headers: { 'Authorization': `Bearer ${Auth.getToken()}` }
-            });
+            const res = await fetch(`${this.apiBase}/ports/${portId}`);
             if (!res.ok) throw new Error("Port not found");
             const port = await res.json();
 
@@ -204,17 +222,17 @@ class PortVisualizer {
         if (this.isEditing) {
             controls = `
                 <div style="display:flex; gap:10px; margin-top:10px;">
-                    <button onclick="app.saveBoundary()" class="btn btn-primary" style="background:green;">Save</button>
-                    <button onclick="app.disableEditing()" class="btn btn-secondary">Cancel</button>
+                    <button onclick="portVizApp.saveBoundary()" class="btn btn-primary" style="background:green;">Save</button>
+                    <button onclick="portVizApp.disableEditing()" class="btn btn-secondary">Cancel</button>
                 </div>
              `;
         } else {
             controls = `
                 <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
-                     <button onclick="app.openModal('${port.port_id}')" class="btn btn-primary" style="width:100%;">
+                     <button onclick="portVizApp.openModal('${port.port_id}')" class="btn btn-primary" style="width:100%;">
                         <i data-lucide="edit-3" style="width:14px; margin-right:5px;"></i> Edit Details
                      </button>
-                     <button onclick="app.enableEditing()" class="btn btn-secondary" style="width:100%; border:1px solid #ccc;">
+                     <button onclick="portVizApp.enableEditing()" class="btn btn-secondary" style="width:100%; border:1px solid #ccc;">
                         <i data-lucide="edit-2" style="width:14px; margin-right:5px;"></i> Edit Boundary
                      </button>
                 </div>
@@ -239,7 +257,6 @@ class PortVisualizer {
                     <div class="detail-label">Country</div>
                     <div class="detail-value">${safe(port.country)}</div>
                 </div>
-                <!-- ... other fields ... -->
             </div>
         `;
 
@@ -305,9 +322,7 @@ class PortVisualizer {
 
     async openModal(portId) {
         try {
-            const res = await fetch(`${this.apiBase}/ports/${portId}`, {
-                headers: { 'Authorization': `Bearer ${Auth.getToken()}` }
-            });
+            const res = await fetch(`${this.apiBase}/ports/${portId}`);
             if (!res.ok) throw new Error("Port not found");
             const port = await res.json();
             this.currentPort = port;
@@ -316,15 +331,11 @@ class PortVisualizer {
             const table = document.getElementById('modal-table');
             table.innerHTML = '';
 
-            // Fields to exclude from editing
             const excludeFields = ['port_id', 'geojson', 'boundary_geom', 'center_geom', 'created_at', 'updated_at'];
 
-            // Iterate over all properties
             Object.keys(port).forEach(key => {
                 if (!excludeFields.includes(key)) {
                     const row = document.createElement('tr');
-
-                    // Human readable label
                     const label = key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
                     row.innerHTML = `
@@ -364,8 +375,7 @@ class PortVisualizer {
             const response = await fetch(`${this.apiBase}/ports/${this.currentPort.port_id}`, {
                 method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${Auth.getToken()}`
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(updateData)
             });
@@ -378,7 +388,7 @@ class PortVisualizer {
             this.currentPort = updatedPort;
             this.closeModal();
             this.showPortDetails(updatedPort);
-            this.loadAllPorts(); // Refresh list to reflect changes
+            this.loadAllPorts();
 
         } catch (error) {
             console.error("Metadata save error:", error);
@@ -387,17 +397,14 @@ class PortVisualizer {
     }
 
     initMap() {
-        // Initialize map (Centered on India/Asia as default)
         this.map = L.map('viz-map', {
             center: [20.5937, 78.9629],
             zoom: 5,
             zoomControl: false
         });
 
-        // Add zoom control top right
         L.control.zoom({ position: 'topright' }).addTo(this.map);
 
-        // Base Layers
         const googleSat = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=en', {
             maxZoom: 20, attribution: 'Google'
         });
@@ -410,10 +417,8 @@ class PortVisualizer {
             maxZoom: 20, attribution: 'CartoDB'
         });
 
-        // Add default
         googleSat.addTo(this.map);
 
-        // Layers Control
         const baseMaps = {
             "Satellite": googleSat,
             "OSM": osm,
@@ -427,7 +432,6 @@ class PortVisualizer {
 
         L.control.layers(baseMaps, overlays).addTo(this.map);
 
-        // Add overlays
         this.portMarkers.addTo(this.map);
         this.boundaryLayer.addTo(this.map);
     }
@@ -436,19 +440,12 @@ class PortVisualizer {
         try {
             const listContainer = document.getElementById('port-list-content');
 
-            // Fetch all ports with geometry
-            // Note: Increasing limit to ensure we get all (db has ~202)
-            const response = await fetch(`${this.apiBase}/ports/data/geometry?limit=1000`, {
-                headers: {
-                    'Authorization': `Bearer ${Auth.getToken()}`
-                }
-            });
+            const response = await fetch(`${this.apiBase}/ports/data/geometry?limit=1000`);
 
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
             const ports = await response.json();
 
-            // Render list
             listContainer.innerHTML = '';
             ports.forEach(port => {
                 const el = document.createElement('div');
@@ -466,7 +463,6 @@ class PortVisualizer {
                 listContainer.appendChild(el);
             });
 
-            // Render markers
             this.portMarkers.clearLayers();
 
             const icon = L.icon({
@@ -478,7 +474,6 @@ class PortVisualizer {
 
             ports.forEach(port => {
                 if (port.center_geom && port.center_geom.coordinates) {
-                    // GeoJSON is [lon, lat], Leaflet wants [lat, lon]
                     const lat = port.center_geom.coordinates[1];
                     const lon = port.center_geom.coordinates[0];
 
@@ -490,7 +485,6 @@ class PortVisualizer {
                 }
             });
 
-            // Update counter
             document.getElementById('port-count').innerText = ports.length;
 
         } catch (error) {
@@ -516,11 +510,7 @@ class PortVisualizer {
 
             debounceTimer = setTimeout(async () => {
                 try {
-                    const res = await fetch(`${this.apiBase}/ports/search/advanced?q=${encodeURIComponent(query)}&limit=5`, {
-                        headers: {
-                            'Authorization': `Bearer ${Auth.getToken()}`
-                        }
-                    });
+                    const res = await fetch(`${this.apiBase}/ports/search/advanced?q=${encodeURIComponent(query)}&limit=5`);
 
                     if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
@@ -552,7 +542,6 @@ class PortVisualizer {
             }, 300);
         });
 
-        // Close details on click outside
         document.addEventListener('click', (e) => {
             if (!input.contains(e.target) && !suggestions.contains(e.target)) {
                 suggestions.style.display = 'none';
@@ -560,7 +549,157 @@ class PortVisualizer {
         });
     }
 
+    async toggleLayer(layerType, show) {
+        if (show) {
+            if (!this.maritimeLayersLoaded[layerType]) {
+                await this.loadMaritimeLayer(layerType);
+            }
+            this.maritimeLayers[layerType].addTo(this.map);
+        } else {
+            this.map.removeLayer(this.maritimeLayers[layerType]);
+        }
+    }
+
+    async loadMaritimeStats() {
+        try {
+            const response = await fetch(`${this.apiBase}/maritime-statistics`);
+            if (!response.ok) throw new Error("Failed to load maritime statistics");
+            const stats = await response.json();
+
+            // Map internal layer types to statistics keys
+            const keyMap = {
+                'straits': 'total_straits',
+                'coastlines': 'total_coastlines',
+                'territorial': '12nm_territorial',
+                'contiguous': '24nm_contiguous',
+                'eez': 'eez',
+                'fishing': 'fao_fishing'
+            };
+
+            Object.entries(keyMap).forEach(([layerType, statKey]) => {
+                const count = stats.zones_by_type ? stats.zones_by_type[statKey] : null;
+                const value = (layerType === 'straits' || layerType === 'coastlines') ? stats[statKey] : count;
+
+                if (value !== undefined) {
+                    const countEl = document.getElementById(`count-${layerType}`);
+                    if (countEl) countEl.textContent = value;
+                }
+            });
+            console.log("Maritime statistics loaded successfully", stats);
+        } catch (error) {
+            console.error("Error loading maritime statistics:", error);
+        }
+    }
+
+    async loadMaritimeLayer(layerType) {
+        try {
+            let url, zoneType;
+
+            switch (layerType) {
+                case 'straits':
+                    url = `${this.apiBase}/straits?limit=100`;
+                    break;
+                case 'coastlines':
+                    url = `${this.apiBase}/coastlines`;
+                    break;
+                case 'territorial':
+                    zoneType = '12nm_territorial';
+                    url = `${this.apiBase}/maritime-zones?zone_type=${zoneType}&limit=500`;
+                    break;
+                case 'contiguous':
+                    zoneType = '24nm_contiguous';
+                    url = `${this.apiBase}/maritime-zones?zone_type=${zoneType}&limit=500`;
+                    break;
+                case 'eez':
+                    zoneType = 'eez';
+                    url = `${this.apiBase}/maritime-zones?zone_type=${zoneType}&limit=500`;
+                    break;
+                case 'fishing':
+                    zoneType = 'fao_fishing';
+                    url = `${this.apiBase}/maritime-zones?zone_type=${zoneType}&limit=500`;
+                    break;
+            }
+
+            const response = await fetch(url);
+
+            console.log(`[Maritime] ${layerType} - Response status: ${response.status}`);
+            if (!response.ok) throw new Error(`Failed to load ${layerType}`);
+
+            const data = await response.json();
+            console.log(`[Maritime] ${layerType} - Received ${data.length} items`);
+
+            data.forEach((item, idx) => {
+                if (item.geojson) {
+                    console.log(`[Maritime] ${layerType} - Adding item ${idx}, geojson type: ${item.geojson.type}`);
+                    this.maritimeLayers[layerType].addData(item.geojson);
+                } else {
+                    console.warn(`[Maritime] ${layerType} - Item ${idx} has no geojson`);
+                }
+            });
+
+            console.log(`[Maritime] ${layerType} - Total features in layer: ${this.maritimeLayers[layerType].getLayers().length}`);
+
+            const countId = `count-${layerType}`;
+            const countEl = document.getElementById(countId);
+            if (countEl) {
+                countEl.textContent = data.length;
+            }
+
+            this.maritimeLayersLoaded[layerType] = true;
+            console.log(`Loaded ${data.length} ${layerType} features`);
+
+        } catch (error) {
+            console.error(`Error loading ${layerType}:`, error);
+
+            const countId = `count-${layerType}`;
+            const countEl = document.getElementById(countId);
+            if (countEl) {
+                countEl.textContent = 'Err';
+                countEl.style.background = '#fee2e2';
+                countEl.style.color = '#991b1b';
+            }
+
+            const checkbox = document.getElementById(`layer-${layerType}`);
+            if (checkbox) checkbox.checked = false;
+        }
+    }
+
+    bindMaritimePopup(feature, layer, type) {
+        const props = feature.properties || {};
+        let title = props.GEONAME || props.Port_Name || props.name || props.F_NAME || type;
+        let color = '#333';
+
+        if (type.includes('Territorial')) color = '#ff6b6b';
+        else if (type.includes('Contiguous')) color = '#1f77b4';
+        else if (type.includes('EEZ')) color = '#2ca02c';
+        else if (type.includes('Fishing')) color = '#ffa500';
+        else if (type.includes('Strait')) color = '#e74c3c';
+
+        let popupContent = `
+            <div style="font-family: 'Inter', sans-serif; font-size: 13px; width: 250px; padding: 5px;">
+                <b style="color: ${color}; font-size: 15px;">${title}</b>
+                <div style="font-size: 11px; color: #666; margin-bottom: 8px;">${type}</div>
+                <hr style="margin: 8px 0; border: 0; border-top: 1px solid #eee;">
+        `;
+
+        if (props.TERRITORY1) popupContent += `<div><b>Territory:</b> ${props.TERRITORY1}</div>`;
+        if (props.SOVEREIGN1) popupContent += `<div><b>Sovereign:</b> ${props.SOVEREIGN1}</div>`;
+        if (props.AREA_KM2) popupContent += `<div><b>Area:</b> ${Number(props.AREA_KM2).toLocaleString()} km²</div>`;
+        if (props.POL_TYPE) popupContent += `<div><b>Type:</b> ${props.POL_TYPE}</div>`;
+        if (props.OCEAN) popupContent += `<div><b>Ocean:</b> ${props.OCEAN}</div>`;
+        if (props.F_CODE) popupContent += `<div><b>FAO Code:</b> ${props.F_CODE}</div>`;
+        if (props.region) popupContent += `<div><b>Region:</b> ${props.region}</div>`;
+
+        popupContent += `
+                <div style="margin-top: 10px; font-size: 10px; color: #999; text-align: right;">
+                    Data: Deep Darshak Maritime System
+                </div>
+            </div>
+        `;
+        layer.bindPopup(popupContent, { maxWidth: 300 });
+        layer.bindTooltip(title, { sticky: true, opacity: 0.9 });
+    }
 }
 
 // Initialize
-const app = new PortVisualizer();
+const portVizApp = new PortVisualizer();

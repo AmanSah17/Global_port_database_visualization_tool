@@ -195,4 +195,49 @@ class PortMetadataUpdate(BaseModel):
     updates_source_urls: Optional[str] = None
 
 
+# Maritime Data Schemas
+
+class StraitResponse(BaseModel):
+    """Strait data with geometry"""
+    strait_id: UUID | str
+    name: str
+    region: str | None
+    num_points: int | None
+    geojson: Dict[str, Any]
+    meta_info: Dict[str, Any] | None  # Renamed from metadata
+    
+    class Config:
+        from_attributes = True
+
+
+class CoastlineResponse(BaseModel):
+    """Coastline data with geometry"""
+    coastline_id: UUID | str
+    country: str
+    region: str | None
+    geojson: Dict[str, Any]
+    
+    class Config:
+        from_attributes = True
+
+
+class MaritimeZoneResponse(BaseModel):
+    """Maritime zone data with geometry"""
+    zone_id: UUID | str
+    zone_type: str
+    territory: str | None
+    area_km2: float | None
+    properties: Dict[str, Any] | None
+    geojson: Dict[str, Any]
+    
+    class Config:
+        from_attributes = True
+
+
+class MaritimeDataStatistics(BaseModel):
+    """Statistics for maritime data"""
+    total_straits: int
+    total_coastlines: int
+    total_maritime_zones: int
+    zones_by_type: Dict[str, int]
 

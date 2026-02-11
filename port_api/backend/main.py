@@ -92,9 +92,10 @@ port_manager = PortManager(str(INPUT_DIR), str(OUTPUT_DIR))
 class PortBoundaryData(BaseModel):
     geojson: Dict
 
-# Mount Frontend Static Files (Local fallback)
-STATIC_DIR = BASE_DIR / "static"
-STATIC_DIR.mkdir(exist_ok=True)
+# Mount Frontend Static Files
+STATIC_DIR = FRONTEND_DIR / "static"
+if not STATIC_DIR.exists():
+    STATIC_DIR = BASE_DIR / "static" # Fallback
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 # --------------------------------------------
@@ -444,6 +445,138 @@ def update_boundary(
         
     return updated_port
 
+
+# --- Maritime Data API Endpoints ---
+
+from .maritime_service import (
+    get_all_straits,
+    get_strait_by_name,
+    get_all_coastlines,
+    get_coastline_by_country,
+    get_all_maritime_zones,
+    get_maritime_zones_by_territory,
+    get_maritime_statistics
+)
+from .schemas import (
+    StraitResponse,
+    CoastlineResponse,
+    MaritimeZoneResponse,
+    MaritimeDataStatistics
+)
+
+
+@app.get("/api/v0/straits")
+@limiter.limit("20/minute")
+def list_straits(
+    request: Request,
+    limit: int = Query(100, ge=1, le=500),
+    db: Session = Depends(get_db)
+):
+    """Get all straits"""
+    straits = get_all_straits(db, limit)
+    # Manually convert to serializable dicts
+    return [
+        {
+            "strait_id": str(s.strait_id),
+            "name": s.name,
+            "region": s.region,
+            "num_points": s.num_points,
+            "geojson": s.geojson,
+            "meta_info": s.meta_info
+        } for s in straits
+    ]
+
+
+@app.get("/api/v0/straits/{name}", response_model=StraitResponse)
+@limiter.limit("50/minute")
+def get_strait(
+    request: Request,
+    name: str,
+    db: Session = Depends(get_db)
+):
+    """Get specific strait by name"""
+    strait = get_strait_by_name(db, name)
+    if not strait:
+        raise HTTPException(status_code=404, detail=f"Strait {name} not found")
+    return strait
+
+
+@app.get("/api/v0/coastlines")
+@limiter.limit("20/minute")
+def list_coastlines(
+    request: Request,
+    limit: int = Query(10, ge=1, le=50),
+    db: Session = Depends(get_db)
+):
+    """Get all coastlines"""
+    coastlines = get_all_coastlines(db, limit)
+    return [
+        {
+            "coastline_id": str(c.coastline_id),
+            "country": c.country,
+            "region": c.region,
+            "geojson": c.geojson
+        } for c in coastlines
+    ]
+
+
+@app.get("/api/v0/coastlines/{country}", response_model=CoastlineResponse)
+@limiter.limit("50/minute")
+def get_coastline(
+    request: Request,
+    country: str,
+    db: Session = Depends(get_db)
+):
+    """Get coastline by country"""
+    coastline = get_coastline_by_country(db, country)
+    if not coastline:
+        raise HTTPException(status_code=404, detail=f"Coastline for {country} not found")
+    return coastline
+
+
+@app.get("/api/v0/maritime-zones")
+@limiter.limit("20/minute")
+def list_maritime_zones(
+    request: Request,
+    zone_type: Optional[str] = Query(None, description="Filter by zone type: 12nm_territorial, 24nm_contiguous, eez, fao_fishing"),
+    limit: int = Query(300, ge=1, le=1000),
+    db: Session = Depends(get_db)
+):
+    """Get maritime zones, optionally filtered by type"""
+    zones = get_all_maritime_zones(db, zone_type=zone_type, limit=limit)
+    return [
+        {
+            "zone_id": str(z.zone_id),
+            "zone_type": z.zone_type,
+            "territory": z.territory,
+            "area_km2": z.area_km2,
+            "properties": z.properties,
+            "geojson": z.geojson
+        } for z in zones
+    ]
+
+
+@app.get("/api/v0/maritime-zones/territory/{territory}", response_model=List[MaritimeZoneResponse])
+@limiter.limit("20/minute")
+def get_zones_by_territory(
+    request: Request,
+    territory: str,
+    db: Session = Depends(get_db)
+):
+    """Get all maritime zones for a specific territory"""
+    zones = get_maritime_zones_by_territory(db, territory)
+    return zones
+
+
+@app.get("/api/v0/maritime-statistics", response_model=MaritimeDataStatistics)
+@limiter.limit("10/minute")
+def get_maritime_stats(
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Get statistics about maritime data"""
+    stats = get_maritime_statistics(db)
+    return stats
 
 
 

@@ -1,7 +1,7 @@
-from sqlalchemy import Column, Text, Date, TIMESTAMP
+from sqlalchemy import Column, Text, Date, TIMESTAMP, Float, Integer
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from geoalchemy2 import Geometry
-from database import Base
+from .database import Base
 from datetime import datetime
 
 
@@ -81,5 +81,42 @@ class Port(Base):
     updated_at = Column(TIMESTAMP, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
+class Strait(Base):
+    __tablename__ = "straits"
+    
+    strait_id = Column(UUID(as_uuid=True), primary_key=True)
+    name = Column(Text, nullable=False)
+    region = Column(Text)
+    num_points = Column(Integer)
+    geometry = Column(Geometry('MULTIPOLYGON', srid=4326))
+    geojson = Column(JSONB, nullable=False)
+    meta_info = Column("metadata", JSONB)  # Map DB column 'metadata' to property 'meta_info'
+    created_at = Column(TIMESTAMP, default=datetime.utcnow)
+    updated_at = Column(TIMESTAMP, default=datetime.utcnow, onupdate=datetime.utcnow)
 
+
+class Coastline(Base):
+    __tablename__ = "coastlines"
+    
+    coastline_id = Column(UUID(as_uuid=True), primary_key=True)
+    country = Column(Text, nullable=False)
+    region = Column(Text)
+    geometry = Column(Geometry('MULTIPOLYGON', srid=4326))
+    geojson = Column(JSONB, nullable=False)
+    created_at = Column(TIMESTAMP, default=datetime.utcnow)
+    updated_at = Column(TIMESTAMP, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class MaritimeZone(Base):
+    __tablename__ = "maritime_zones"
+    
+    zone_id = Column(UUID(as_uuid=True), primary_key=True)
+    zone_type = Column(Text, nullable=False)
+    territory = Column(Text)
+    area_km2 = Column(Float)
+    geometry = Column(Geometry('MULTIPOLYGON', srid=4326))
+    properties = Column(JSONB)
+    geojson = Column(JSONB, nullable=False)
+    created_at = Column(TIMESTAMP, default=datetime.utcnow)
+    updated_at = Column(TIMESTAMP, default=datetime.utcnow, onupdate=datetime.utcnow)
 

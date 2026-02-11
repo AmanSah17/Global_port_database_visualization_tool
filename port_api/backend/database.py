@@ -3,6 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 from dotenv import load_dotenv
 
+# Force reload of environment variables - updated 2026-02-11
 load_dotenv(override=True)
 
 from urllib.parse import quote_plus
