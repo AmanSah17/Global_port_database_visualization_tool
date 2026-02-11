@@ -4,626 +4,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deep Darshak | Port Database Visualization</title>
+    <title>Deep Darshak | Crimson Energy</title>
 
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet Draw CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Leaflet Control Geocoder CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/static/css/styles.css">
 
-    <style>
-        /* Navbar */
-        .navbar {
-            height: 60px;
-            background: #941115;
-            /* Crimson Primary */
-            display: flex;
-            align-items: center;
-            padding: 0 20px;
-            color: white;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            z-index: 2000;
-            position: relative;
-        }
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-        .nav-brand {
-            font-weight: 700;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            margin-left: auto;
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-link {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .nav-link:hover {
-            color: white;
-        }
-
-        .nav-link.active {
-            color: white;
-            border-bottom: 2px solid white;
-        }
-
-        /* Layout */
-        .viz-container {
-            display: flex;
-            height: calc(100vh - 60px);
-            /* Subtract Navbar */
-            position: relative;
-        }
-
-        /* Sidebar Overlay */
-        .viz-sidebar {
-            width: 400px;
-            background: rgba(253, 251, 247, 0.95);
-            /* Creme with opacity */
-            backdrop-filter: blur(10px);
-            border-right: 1px solid var(--creme-border);
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .viz-sidebar.collapsed {
-            transform: translateX(-400px);
-        }
-
-        .sidebar-toggle {
-            position: absolute;
-            right: -40px;
-            top: 20px;
-            width: 40px;
-            height: 40px;
-            background: white;
-            border: 1px solid var(--creme-border);
-            border-left: none;
-            border-radius: 0 8px 8px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Search Section */
-        .search-section {
-            padding: 20px;
-            border-bottom: 1px solid var(--creme-border);
-            background: white;
-        }
-
-        .search-box {
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 12px 12px 12px 40px;
-            border: 1px solid var(--creme-border);
-            border-radius: 8px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        .search-input:focus {
-            border-color: var(--crimson-primary);
-            box-shadow: 0 0 0 3px rgba(148, 17, 21, 0.1);
-        }
-
-        .search-icon-overlay {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            width: 18px;
-            height: 18px;
-        }
-
-        .suggestions-list {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: white;
-            border: 1px solid var(--creme-border);
-            border-radius: 8px;
-            margin-top: 5px;
-            max-height: 300px;
-            overflow-y: auto;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            z-index: 2000;
-            display: none;
-        }
-
-        .suggestion-item {
-            padding: 10px 15px;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            transition: background 0.1s;
-        }
-
-        .suggestion-item:hover {
-            background: #f1f5f9;
-        }
-
-        .suggestion-main {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .suggestion-sub {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        /* Tabs */
-        .sidebar-tabs {
-            display: flex;
-            border-bottom: 1px solid var(--creme-border);
-            background: white;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            background: transparent;
-            font-weight: 600;
-            color: var(--text-secondary);
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-        }
-
-        .tab-btn.active {
-            color: var(--crimson-primary);
-            border-bottom-color: var(--crimson-primary);
-            background: rgba(148, 17, 21, 0.02);
-        }
-
-        /* Port List */
-        .port-list-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 10px;
-        }
-
-        .port-list-item {
-            padding: 12px;
-            border-radius: 8px;
-            background: white;
-            border: 1px solid var(--creme-border);
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .port-list-item:hover {
-            border-color: var(--crimson-primary);
-            transform: translateY(-2px);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        }
-
-        .port-list-item.active {
-            border-color: var(--crimson-primary);
-            background: rgba(148, 17, 21, 0.05);
-        }
-
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 5px;
-        }
-
-        .item-name {
-            font-weight: 700;
-            font-size: 14px;
-        }
-
-        .item-locode {
-            font-family: 'Fira Code', monospace;
-            font-size: 11px;
-            background: #e2e8f0;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        .item-meta {
-            font-size: 12px;
-            color: var(--text-secondary);
-            display: flex;
-            gap: 10px;
-        }
-
-        /* Details Panel */
-        .details-panel {
-            padding: 20px;
-            background: white;
-            height: 100%;
-            overflow-y: auto;
-            display: none;
-        }
-
-        .details-panel.active {
-            display: block;
-        }
-
-        .detail-header {
-            border-bottom: 1px solid var(--creme-border);
-            padding-bottom: 15px;
-            margin-bottom: 15px;
-        }
-
-        .detail-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--crimson-primary);
-        }
-
-        .detail-subtitle {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-top: 5px;
-        }
-
-        .detail-grid {
-            display: grid;
-            gap: 15px;
-        }
-
-        .detail-field {
-            background: #f8fafc;
-            padding: 10px;
-            border-radius: 6px;
-        }
-
-        .detail-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .detail-value {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-primary);
-            word-break: break-word;
-        }
-
-        .back-to-list {
-            margin-bottom: 15px;
-            cursor: pointer;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .back-to-list:hover {
-            color: var(--crimson-primary);
-        }
-
-        /* Map */
-        #viz-map {
-            flex-grow: 1;
-            height: 100%;
-            width: 100%;
-            background: #e2e8f0;
-        }
-
-        .coordinates-badge {
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 11px;
-        }
-
-        /* Modal Styles */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 3000;
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-content {
-            background: white;
-            width: 80%;
-            max-width: 900px;
-            height: 80vh;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-        }
-
-        .modal-header {
-            padding: 15px 25px;
-            background: var(--crimson-primary);
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-title {
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .modal-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px 25px;
-        }
-
-        .modal-footer {
-            padding: 15px 25px;
-            border-top: 1px solid var(--creme-border);
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            background: #f8fafc;
-        }
-
-        .btn {
-            padding: 8px 20px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: var(--crimson-primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #7a0d11;
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: var(--text-primary);
-        }
-
-        .btn-secondary:hover {
-            background: #cbd5e1;
-        }
-
-        .btn-success {
-            background: #059669;
-            color: white;
-        }
-
-        .btn-success:hover {
-            background: #047857;
-        }
-
-        .edit-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .edit-table th,
-        .edit-table td {
-            text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .edit-table th {
-            width: 30%;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-        }
-
-        .edit-table input {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid var(--creme-border);
-            border-radius: 4px;
-            font-family: inherit;
-        }
-
-        .edit-table input:focus {
-            outline: none;
-            border-color: var(--crimson-primary);
-        }
-    </style>
+    <!-- Auth Script -->
+    <script src="/static/js/auth.js"></script>
+    <script>
+        Auth.checkAuth();
+    </script>
 </head>
 
 <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-brand">
-            <img src="/static/logo.png" alt="Logo"
-                style="height: 30px; border-radius: 4px; background: white; padding: 2px;">
-            Deep Darshak
-        </div>
-        <div class="nav-links">
-            <a href="/" class="nav-link">
-                <i data-lucide="edit-3" size="16"></i> Editor
-            </a>
-            <a href="/visualization" class="nav-link active">
-                <i data-lucide="map" size="16"></i> Port Database Visualization
-            </a>
-        </div>
-    </nav>
-
-    <!-- Main Container -->
-    <div class="viz-container">
-
-        <!-- Sidebar -->
-        <div class="viz-sidebar" id="sidebar">
-            <div class="sidebar-toggle" onclick="toggleSidebar()">
-                <i data-lucide="chevron-left" id="toggle-icon"></i>
-            </div>
-
-            <!-- Search -->
-            <div class="search-section">
-                <div class="search-box">
-                    <i data-lucide="search" class="search-icon-overlay"></i>
-                    <input type="text" id="port-search" class="search-input"
-                        placeholder="Search ports by Name or UN/LOCODE..." autocomplete="off">
-                    <div id="suggestions" class="suggestions-list"></div>
+    <div class="container">
+        <!-- Sidebar - Left -->
+        <div class="sidebar">
+            <div class="header">
+                <div class="brand-wrapper">
+                    <img src="/static/logo.png" alt="Crimson Energy Logo" class="logo">
+                    <div class="brand-text">
+                        <h1>Deep Darshak</h1>
+                        <p class="tagline">Port Analytics Environment</p>
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <button onclick="Auth.logout()" class="btn btn-ghost"
+                        style="width:100%; justify-content: center; padding: 8px;">
+                        <i data-lucide="log-out" style="width: 14px;"></i> Logout
+                    </button>
+                    <a href="/visualization" class="btn btn-secondary"
+                        style="width:100%; justify-content: center; margin-top: 10px; padding: 8px; text-decoration: none; color: inherit; display: flex; align-items: center;">
+                        <i data-lucide="map" style="width: 16px; margin-right: 5px;"></i> Go to Visualization
+                    </a>
                 </div>
             </div>
 
-            <!-- Tabs -->
-            <div class="sidebar-tabs">
-                <button class="tab-btn active" onclick="switchTab('list')">All Ports (<span
-                        id="port-count">0</span>)</button>
-                <button class="tab-btn" onclick="switchTab('details')" id="details-tab" disabled>Port Details</button>
+            <!-- Stats -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-label">Total Ports</span>
+                    <span class="stat-value" id="total-ports">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Boundaries Set</span>
+                    <span class="stat-value" id="with-boundaries">-</span>
+                </div>
+                <div class="stat-card full-width">
+                    <span class="stat-label">Work Progress</span>
+                    <span class="stat-value" id="progress">-</span>
+                </div>
             </div>
 
-            <!-- Port List View -->
-            <div id="view-list" class="port-list-container">
-                <div id="port-list-content">
-                    <!-- Loaded dynamically -->
-                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
-                        <i data-lucide="loader-2" class="animate-spin" style="margin-bottom: 10px;"></i>
-                        <p>Loading ports from database...</p>
+            <!-- Port Selector -->
+            <div class="control-group">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="port-search" placeholder="Search ports by name or LOCODE..."
+                        class="port-search-input">
+                </div>
+                <select id="port-select" class="port-select">
+                    <option value="">Syncing with server...</option>
+                </select>
+            </div>
+
+            <!-- Port Info -->
+            <div id="port-info" class="port-info-card" style="display: none;">
+                <div class="info-header">
+                    <i data-lucide="info" class="info-icon"></i>
+                    <h3>Port Intelligence</h3>
+                </div>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="tag"></i> Official Name</span>
+                        <span id="info-name">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="hash"></i> UN/LOCODE</span>
+                        <span id="info-locode">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="map-pin"></i> Coordinates (Lat, Lon)</span>
+                        <div class="coord-inputs">
+                            <input type="number" id="info-lat" step="0.0001" class="coord-input" placeholder="Lat">
+                            <input type="number" id="info-lon" step="0.0001" class="coord-input" placeholder="Lon">
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label"><i data-lucide="shield-check"></i> Verified Status</span>
+                        <span id="info-boundary" class="badge">Pending</span>
+                    </div>
+                </div>
+
+                <!-- Extra Details Section -->
+                <div id="extra-info" class="extra-details" style="display: none;">
+                    <div class="detail-section">
+                        <h4><i data-lucide="map"></i> Address</h4>
+                        <p id="info-address" class="detail-text">-</p>
+                    </div>
+                    <div id="supplies-section" class="detail-section">
+                        <h4><i data-lucide="package"></i> Supplies</h4>
+                        <ul id="info-supplies" class="detail-list"></ul>
+                    </div>
+                    <div id="comm-section" class="detail-section">
+                        <h4><i data-lucide="message-square"></i> Communication</h4>
+                        <ul id="info-comm" class="detail-list"></ul>
                     </div>
                 </div>
             </div>
 
-            <!-- Details View -->
-            <div id="view-details" class="details-panel">
-                <div class="back-to-list" onclick="switchTab('list')">
-                    <i data-lucide="arrow-left" size="14"></i> Back to List
-                </div>
-                <div id="details-content">
-                    <div style="text-align: center; margin-top: 50px; color: var(--text-muted);">
-                        Select a port to view details
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>🛠️ Operating Workflow</h3>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <p>Locate target port in the registry.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <p>Define boundaries using the upper toolbar.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <p>Commit data to verify and save.</p>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Map -->
-        <div id="viz-map"></div>
-    </div>
-
-    <!-- Edit Modal -->
-    <div id="edit-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">Edit Port Details: <span id="modal-port-name">-</span></div>
-                <div onclick="app.closeModal()" style="cursor: pointer;"><i data-lucide="x"></i></div>
-            </div>
-            <div class="modal-body">
-                <form id="edit-port-form">
-                    <table class="edit-table" id="modal-table">
-                        <!-- Populated dynamically -->
-                    </table>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="app.enableEditing(); app.closeModal();"
-                    id="modal-edit-boundary-btn">
-                    <i data-lucide="edit-3"></i> Edit Boundary
+            <!-- Actions -->
+            <div class="actions">
+                <button id="save-btn" class="btn btn-primary" disabled title="Commit and sync with registry">
+                    <i data-lucide="save"></i> Commit Verified Boundary
                 </button>
-                <div style="flex: 1;"></div>
-                <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
-                <button type="button" class="btn btn-success" onclick="app.saveMetadata()">
-                    <i data-lucide="save"></i> Save All Changes
+                <div class="btn-group">
+                    <button id="next-pending-btn" class="btn btn-accent" title="Jump to next port needing boundary">
+                        <i data-lucide="skip-forward"></i> Next Pending
+                    </button>
+                    <button id="download-btn" class="btn btn-secondary" disabled title="Download current GeoJSON">
+                        <i data-lucide="download"></i>
+                    </button>
+                </div>
+                <button id="clear-btn" class="btn btn-ghost" disabled title="Clear current drawings">
+                    <i data-lucide="trash-2"></i> Reset Layer
                 </button>
             </div>
         </div>
+
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map"></div>
+            <a href="/visualization" class="fab-viz" title="Go to Global Visualization">
+                <i data-lucide="globe"></i>
+            </a>
+        </div>
+
+        <!-- JSON Panel - Right (Similar to geojson.io) -->
+        <div class="json-panel">
+            <div class="json-header">
+                <div class="json-title">
+                    <i data-lucide="file-json"></i>
+                    <span>GEOJSON SOURCE</span>
+                </div>
+                <div class="json-actions">
+                    <span id="char-count" class="char-count">0 chars</span>
+                    <button id="apply-json-btn" class="icon-btn" title="Apply Changes to Map">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                    <button id="save-json-btn" class="icon-btn" title="Save Changes to Server">
+                        <i data-lucide="save"></i>
+                    </button>
+                    <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
+                        <i data-lucide="copy"></i>
+                    </button>
+                    <button id="toggle-json-btn" class="icon-btn" title="Toggle JSON Panel">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <textarea id="json-editor" spellcheck="false"></textarea>
+        </div>
     </div>
+
+    <!-- Status Toast -->
+    <div id="status-toast" class="status-toast"></div>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet Draw JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 
-    <!-- Application Logic -->
-    <script src="/static/js/port_viz.js"></script>
+    <!-- Leaflet Control Geocoder JS -->
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/static/js/map_manager.js"></script>
+    <script src="/static/js/port_editor.js"></script>
+    <script src="/static/js/app.js"></script>
     <script>
+        // Initialize Lucide icons
         lucide.createIcons();
-
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const icon = document.getElementById('toggle-icon');
-            sidebar.classList.toggle('collapsed');
-
-            if (sidebar.classList.contains('collapsed')) {
-                icon.setAttribute('data-lucide', 'chevron-right');
-            } else {
-                icon.setAttribute('data-lucide', 'chevron-left');
-            }
-            lucide.createIcons();
-        }
-
-        function switchTab(tab) {
-            document.getElementById('view-list').style.display = tab === 'list' ? 'block' : 'none';
-            document.getElementById('view-details').style.display = tab === 'details' ? 'block' : 'none';
-
-            // Update buttons
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            if (tab === 'list') {
-                document.querySelector('.tab-btn:first-child').classList.add('active');
-            } else {
-                document.getElementById('details-tab').classList.add('active');
-            }
-
-            // Enable details tab if switching to it
-            if (tab === 'details') {
-                document.getElementById('details-tab').removeAttribute('disabled');
-            }
-        }
     </script>
 </body>
 

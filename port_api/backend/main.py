@@ -11,10 +11,10 @@ from pathlib import Path
 from pydantic import BaseModel
 import os
 
-from database import SessionLocal, engine, Base
-from auth import verify_api_key
-from port_service import search_ports_by_name
-from port_service_extended import (
+from .database import SessionLocal, engine, Base
+from .auth import verify_api_key
+from .port_service import search_ports_by_name
+from .port_service_extended import (
     get_port_by_id,
     get_ports_paginated,
     get_ports_by_country,
@@ -22,7 +22,7 @@ from port_service_extended import (
     get_port_statistics,
     search_ports_advanced
 )
-from schemas import (
+from .schemas import (
     PortResponse, 
     PortDetailResponse, 
     PortListResponse, 
@@ -33,11 +33,11 @@ from schemas import (
     PortBoundaryUpdate,
     PortMetadataUpdate
 )
-from logging_config import setup_logging, LoggingMiddleware, get_logger
-from monitoring import get_metrics
+from .logging_config import setup_logging, LoggingMiddleware, get_logger
+from .monitoring import get_metrics
 
 # Import PortManager from copied file
-from port_manager_file import PortManager
+from .port_manager_file import PortManager
 
 # Initialize logging
 logger = setup_logging()
@@ -45,7 +45,7 @@ logger = setup_logging()
 app = FastAPI(
     title="Deep Darshak Port System",
     description="Unified API for Port Data and Boundary Editing",
-    version="1.1.0"
+    version="1.0.0"
 )
 
 # Add CORS middleware
@@ -60,9 +60,24 @@ app.add_middleware(
 # Add logging middleware
 app.add_middleware(LoggingMiddleware)
 
+# --- Rate Limiting Setup ---
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+# --- Auth Constants ---
+from .auth_service import create_access_token, get_current_user, verify_password, ACCESS_TOKEN_EXPIRE_MINUTES
+from fastapi.security import OAuth2PasswordRequestForm
+from datetime import timedelta
+
 # --- Configuration for Port Boundary Editor ---
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
 INPUT_DIR = Path(os.getenv("INPUT_DIR", str(DATA_DIR / "input")))
 OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", str(DATA_DIR / "output")))
 
@@ -91,6 +106,23 @@ def get_db():
     finally:
         db.close()
 
+
+@app.post("/api/v0/token")
+@limiter.limit("5/minute")
+async def login_for_access_token(request: Request, form_data: OAuth2PasswordRequestForm = Depends()):
+    # Defines a test user "admin" with password "admin"
+    # In a real app, fetch from DB
+    if form_data.username != "admin" or form_data.password != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        data={"sub": form_data.username}, expires_delta=access_token_expires
+    )
+    return {"access_token": access_token, "token_type": "bearer"}
 
 @app.get("/health", response_model=HealthCheckResponse)
 def health_check(db: Session = Depends(get_db)):
@@ -147,6 +179,14 @@ async def api_test_page():
         return FileResponse(str(test_page_path))
     raise HTTPException(status_code=404, detail="Test page not found")
 
+@app.get("/login.html")
+async def login_page():
+    """Serve Login Page"""
+    login_path = FRONTEND_DIR / "login.html"
+    if login_path.exists():
+        return FileResponse(str(login_path))
+    return FileResponse(str(Path(__file__).parent / "static" / "login.html")) # Fallback
+
 # --- Editor API Endpoints (File-based) ---
 
 @app.get("/api/ports")
@@ -182,7 +222,13 @@ async def get_editor_port(locode: str):
     }
 
 @app.post("/api/port/{locode}/boundary")
-async def save_port_boundary(locode: str, boundary_data: PortBoundaryData):
+@limiter.limit("10/minute")
+async def save_port_boundary(
+    request: Request, 
+    locode: str, 
+    boundary_data: PortBoundaryData,
+    current_user: dict = Depends(get_current_user)
+):
     """Save port with boundary polygon."""
     try:
         success = port_manager.save_port_with_boundary(locode, boundary_data.geojson)
@@ -225,11 +271,12 @@ async def get_editor_stats():
 # --- Database API v0 Endpoints ---
 
 @app.get("/api/v0/port_find", response_model=List[PortResponse])
+@limiter.limit("20/minute")
 def port_find(
+    request: Request,
     name: str,
     fuzzy: int = 0,
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    db: Session = Depends(get_db)
 ):
     """Legacy endpoint for finding ports by name"""
     return search_ports_by_name(
@@ -240,11 +287,12 @@ def port_find(
 
 
 @app.get("/api/v0/ports", response_model=PortListResponse)
+@limiter.limit("20/minute")
 def list_ports(
+    request: Request,
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    db: Session = Depends(get_db)
 ):
     """List ports with pagination"""
     ports, total = get_ports_paginated(db, page, page_size)
@@ -263,10 +311,11 @@ def list_ports(
 
 
 @app.get("/api/v0/ports/{port_id}", response_model=PortDetailResponse)
+@limiter.limit("50/minute")
 def get_port(
+    request: Request,
     port_id: str,
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    db: Session = Depends(get_db)
 ):
     """Get detailed information for a specific port"""
     port = get_port_by_id(db, port_id)
@@ -276,12 +325,13 @@ def get_port(
 
 
 @app.get("/api/v0/ports/country/{country}", response_model=PortListResponse)
+@limiter.limit("20/minute")
 def list_ports_by_country(
+    request: Request,
     country: str,
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    db: Session = Depends(get_db)
 ):
     """List ports filtered by country"""
     ports, total = get_ports_by_country(db, country, page, page_size)
@@ -300,19 +350,21 @@ def list_ports_by_country(
 
 
 @app.get("/api/v0/ports/data/statistics", response_model=PortStatisticsResponse)
+@limiter.limit("10/minute")
 def get_statistics(
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    request: Request,
+    db: Session = Depends(get_db)
 ):
     """Get aggregated port statistics"""
     return get_port_statistics(db)
 
 
 @app.get("/api/v0/ports/data/geometry", response_model=List[PortGeometryResponse])
+@limiter.limit("20/minute")
 def get_geometry_ports(
+    request: Request,
     limit: int = Query(100, ge=1, le=5000),
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    db: Session = Depends(get_db)
 ):
     """Get ports that have geometry data"""
     return get_ports_with_geometry(db, limit)
@@ -324,17 +376,31 @@ async def visualization_page():
     viz_page_path = FRONTEND_DIR / "port_visualization.html"
     if viz_page_path.exists():
         return FileResponse(str(viz_page_path))
+    # Fallback to local static if exists
+    local_viz = Path(__file__).parent / "static" / "port_visualization.html" 
+    if local_viz.exists():
+        return FileResponse(str(local_viz))
     raise HTTPException(status_code=404, detail="Visualization page not found")
 
 
+@app.get("/analytics")
+async def analytics_page():
+    """Serve Analytics Page."""
+    path = FRONTEND_DIR / "analytics.html"
+    if path.exists():
+        return FileResponse(str(path))
+    raise HTTPException(status_code=404, detail="Analytics page not found")
+
+
 @app.get("/api/v0/ports/search/advanced", response_model=List[PortDetailResponse])
+@limiter.limit("20/minute")
 def search_ports(
+    request: Request,
     q: str,
     country: Optional[str] = None,
     state: Optional[str] = None,
     limit: int = Query(50, ge=1, le=100),
-    db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    db: Session = Depends(get_db)
 ):
     """Advanced multi-field search"""
     from port_service_extended import search_ports_advanced
@@ -342,11 +408,13 @@ def search_ports(
 
 
 @app.put("/api/v0/ports/{port_id}", response_model=PortDetailResponse)
+@limiter.limit("10/minute")
 def update_port(
+    request: Request,
     port_id: str,
     update_data: PortMetadataUpdate,
     db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    current_user: dict = Depends(get_current_user)
 ):
     """Update port metadata"""
     from port_service_extended import update_port_metadata
@@ -359,11 +427,13 @@ def update_port(
 
 
 @app.put("/api/v0/ports/{port_id}/boundary", response_model=PortDetailResponse)
+@limiter.limit("10/minute")
 def update_boundary(
+    request: Request,
     port_id: str,
     boundary_update: PortBoundaryUpdate,
     db: Session = Depends(get_db),
-    api_key: str = Depends(verify_api_key)
+    current_user: dict = Depends(get_current_user)
 ):
     """Update port boundary geometry"""
     from port_service_extended import update_port_boundary
@@ -373,6 +443,9 @@ def update_boundary(
         raise HTTPException(status_code=404, detail="Port not found")
         
     return updated_port
+
+
+
 
 
 

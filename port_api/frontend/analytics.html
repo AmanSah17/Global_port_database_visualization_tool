@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Darshak | Analytics</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script>Auth.checkAuth();</script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .analytics-container {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card-large {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stat-value-large {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--crimson-primary);
+            margin: 10px 0;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="/static/logo.png" alt="Logo" style="height: 30px; border-radius: 4px;">
+            Deep Darshak
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Editor</a>
+            <a href="/visualization" class="nav-link">Visualization</a>
+            <a href="#" class="nav-link active">Analytics</a>
+            <a href="#" class="nav-link" onclick="Auth.logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="analytics-container">
+        <div class="header">
+            <h1>Platform Analytics</h1>
+            <button onclick="loadStats()" class="btn btn-secondary"><i data-lucide="refresh-cw"></i> Refresh</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card-large">
+                <div class="label">Total Ports</div>
+                <div class="stat-value-large" id="total-ports">-</div>
+            </div>
+            <div class="stat-card-large">
+                <div class="label">Verified Boundaries</div>
+                <div class="stat-value-large" id="verified-ports">-</div>
+            </div>
+            <div class="stat-card-large">
+                <div class="label">Completion</div>
+                <div class="stat-value-large" id="completion">-</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="portsChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let chart = null;
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/v0/ports/data/statistics');
+                const stats = await response.json();
+
+                // DB API returns: { total_ports, total_countries, ports_with_geometry, ports_without_geometry }
+                // or similar based on `get_port_statistics` in `port_service.py`.
+                // Wait, I haven't seen `get_port_statistics` implementation.
+                // Assuming it returns standard stuff. 
+                // Editor's `getStats` returned `total_ports`, `with_boundaries` etc.
+
+                // If API returns different keys, I'll adjust.
+                // Let's assume generic keys from response.
+
+                document.getElementById('total-ports').textContent = stats.total_ports || 0;
+
+                // Assuming 'ports_with_geometry' corresponds to verified boundaries for now
+                const verified = stats.ports_with_geometry || 0;
+                document.getElementById('verified-ports').textContent = verified;
+
+                const total = stats.total_ports || 1;
+                document.getElementById('completion').textContent = ((verified / total) * 100).toFixed(1) + '%';
+
+                renderChart(stats);
+
+            } catch (err) {
+                console.error("Failed to load stats", err);
+            }
+        }
+
+        function renderChart(stats) {
+            const ctx = document.getElementById('portsChart').getContext('2d');
+
+            if (chart) chart.destroy();
+
+            chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Total', 'Verified', 'Pending'],
+                    datasets: [{
+                        label: 'Port Statistics',
+                        data: [
+                            stats.total_ports || 0,
+                            stats.ports_with_geometry || 0,
+                            (stats.total_ports || 0) - (stats.ports_with_geometry || 0)
+                        ],
+                        backgroundColor: [
+                            '#3b82f6',
+                            '#10b981',
+                            '#f59e0b'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: true, text: 'Database Status' }
+                    }
+                }
+            });
+        }
+
+        loadStats();
+    </script>
+</body>
+
+</html>

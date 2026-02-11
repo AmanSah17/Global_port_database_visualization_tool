@@ -11,53 +11,75 @@ class PortEditor {
 
     async loadPorts() {
         try {
-            const response = await fetch(`${this.apiBaseUrl}/api/ports`);
-            const data = await response.json();
+            // Use geometry endpoint for efficient listing
+            const response = await fetch(`${this.apiBaseUrl}/api/v0/ports/data/geometry?limit=5000`);
+            if (!response.ok) throw new Error('Failed to load ports');
 
-            if (data.success) {
-                this.ports = data.ports;
-                return this.ports;
-            }
-            throw new Error('Failed to load ports');
+            const ports = await response.json();
+
+            // Map to expected format
+            this.ports = ports.map(p => ({
+                ...p,
+                locode: p.un_locode || p.port_id,
+                name: p.port_name
+            }));
+            return this.ports;
         } catch (error) {
             console.error('Error loading ports:', error);
             throw error;
         }
     }
 
-    async loadPort(locode) {
+    async loadPort(portId) {
         try {
-            const response = await fetch(`${this.apiBaseUrl}/api/port/${locode}`);
-            const data = await response.json();
+            const response = await fetch(`${this.apiBaseUrl}/api/v0/ports/${portId}`);
+            if (!response.ok) throw new Error(`Failed to load port ${portId}`);
 
-            if (data.success) {
-                this.currentPort = locode;
-                this.currentPortData = data.data;
-                return data.data;
+            const port = await response.json();
+
+            this.currentPort = portId;
+
+            // construct FeatureCollection from stored geojson or create empty
+            let features = [];
+            if (port.geojson && port.geojson.features) {
+                features = port.geojson.features;
+            } else if (port.geojson && port.geojson.type === 'FeatureCollection') {
+                features = port.geojson.features;
             }
-            throw new Error(`Failed to load port ${locode}`);
+
+            this.currentPortData = {
+                type: 'FeatureCollection',
+                features: features
+            };
+
+            // Store full port info in currentPortData for access
+            this.currentPortData.properties = port;
+
+            return this.currentPortData;
         } catch (error) {
             console.error('Error loading port:', error);
             throw error;
         }
     }
 
-    async savePortBoundary(locode, geojson) {
+    async savePortBoundary(portId, geojson) {
         try {
-            const response = await fetch(`${this.apiBaseUrl}/api/port/${locode}/boundary`, {
-                method: 'POST',
+            const response = await fetch(`${this.apiBaseUrl}/api/v0/ports/${portId}/boundary`, {
+                method: 'PUT',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...Auth.getHeaders()
                 },
                 body: JSON.stringify({ geojson })
             });
 
-            const data = await response.json();
-
-            if (data.success) {
-                return data;
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.detail || 'Failed to save boundary');
             }
-            throw new Error(data.message || 'Failed to save boundary');
+
+            const updatedPort = await response.json();
+            return { success: true, data: updatedPort };
         } catch (error) {
             console.error('Error saving boundary:', error);
             throw error;
@@ -66,13 +88,12 @@ class PortEditor {
 
     async getStats() {
         try {
-            const response = await fetch(`${this.apiBaseUrl}/api/stats`);
-            const data = await response.json();
+            const response = await fetch(`${this.apiBaseUrl}/api/v0/ports/data/statistics`);
+            if (!response.ok) throw new Error('Failed to load stats');
 
-            if (data.success) {
-                return data.stats;
-            }
-            throw new Error('Failed to load stats');
+            const stats = await response.json();
+            // DB API returns { total_ports: ..., with_boundaries: ..., ... } directly
+            return stats;
         } catch (error) {
             console.error('Error loading stats:', error);
             throw error;
@@ -80,14 +101,16 @@ class PortEditor {
     }
 
     getPortInfo(locode) {
-        return this.ports.find(p => p.locode === locode);
+        // match by locode or port_id
+        return this.ports.find(p => p.locode === locode || p.port_id === locode);
     }
 
     getCurrentPortFeature() {
         if (!this.currentPortData || !this.currentPortData.features) {
             return null;
         }
-        return this.currentPortData.features[0];
+        // Return point feature if exists
+        return this.currentPortData.features.find(f => f.geometry.type === 'Point');
     }
 
     mergeWithBoundary(drawnGeoJSON) {

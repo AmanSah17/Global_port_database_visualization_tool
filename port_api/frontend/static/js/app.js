@@ -52,8 +52,8 @@ function populatePortSelect(ports) {
     portSelect.innerHTML = '<option value="">-- Active Registry Database --</option>';
     ports.forEach(port => {
         const option = document.createElement('option');
-        option.value = port.locode;
-        let displayText = `${port.name} [${port.un_locode || port.locode}]`;
+        option.value = port.port_id; // Use DB ID
+        let displayText = `${port.name} [${port.un_locode || port.locode || '-'}]`;
 
         if (port.has_boundary) {
             displayText += ' • Verified';
@@ -298,7 +298,7 @@ copyBtn.addEventListener('click', () => {
 nextPendingBtn.addEventListener('click', () => {
     const next = allPorts.find(p => !p.has_boundary);
     if (next) {
-        portSelect.value = next.locode;
+        portSelect.value = next.port_id;
         portSelect.dispatchEvent(new Event('change'));
         showStatus(`Jumping to: ${next.name}`, 'info');
     } else {

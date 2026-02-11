@@ -133,7 +133,7 @@ class PortVisualizer {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'api-key': 'test123'
+                    'Authorization': `Bearer ${Auth.getToken()}`
                 },
                 body: JSON.stringify({ geojson: geojson })
             });
@@ -159,7 +159,7 @@ class PortVisualizer {
     async selectPort(portId) {
         try {
             const res = await fetch(`${this.apiBase}/ports/${portId}`, {
-                headers: { 'api-key': 'test123' }
+                headers: { 'Authorization': `Bearer ${Auth.getToken()}` }
             });
             if (!res.ok) throw new Error("Port not found");
             const port = await res.json();
@@ -306,7 +306,7 @@ class PortVisualizer {
     async openModal(portId) {
         try {
             const res = await fetch(`${this.apiBase}/ports/${portId}`, {
-                headers: { 'api-key': 'test123' }
+                headers: { 'Authorization': `Bearer ${Auth.getToken()}` }
             });
             if (!res.ok) throw new Error("Port not found");
             const port = await res.json();
@@ -365,7 +365,7 @@ class PortVisualizer {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'api-key': 'test123'
+                    'Authorization': `Bearer ${Auth.getToken()}`
                 },
                 body: JSON.stringify(updateData)
             });
@@ -440,7 +440,7 @@ class PortVisualizer {
             // Note: Increasing limit to ensure we get all (db has ~202)
             const response = await fetch(`${this.apiBase}/ports/data/geometry?limit=1000`, {
                 headers: {
-                    'api-key': 'test123'
+                    'Authorization': `Bearer ${Auth.getToken()}`
                 }
             });
 
@@ -518,7 +518,7 @@ class PortVisualizer {
                 try {
                     const res = await fetch(`${this.apiBase}/ports/search/advanced?q=${encodeURIComponent(query)}&limit=5`, {
                         headers: {
-                            'api-key': 'test123'
+                            'Authorization': `Bearer ${Auth.getToken()}`
                         }
                     });
 

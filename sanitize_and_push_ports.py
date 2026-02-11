@@ -13,7 +13,7 @@ from shapely.geometry import shape
 DB_CONN_PARAMS = {
     "dbname": "port_geodata",
     "user": "postgres",
-    "password": "deepd@321",
+    "password": "Amansah@1717",
     "host": "localhost",
     "port": 5432
 }
