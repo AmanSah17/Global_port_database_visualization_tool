@@ -10,3 +10,8 @@ jinja2
 requests
 geoalchemy2
 shapely
+slowapi
+python-jose[cryptography]
+passlib[bcrypt]
+redis
+fakeredis

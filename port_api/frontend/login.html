@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deep Darshak | Login</title>
+    <title>Deep Darshak | Login & Account</title>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
@@ -16,41 +16,75 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 16px;
+            box-sizing: border-box;
         }
         .login-card {
             background: white;
-            padding: 40px;
+            padding: 36px;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            width: 350px;
+            width: 380px;
+            max-width: 100%;
             text-align: center;
             border-top: 5px solid var(--crimson-primary);
         }
         .logo {
             width: 60px;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
-        h2 { color: #333; margin-bottom: 30px; }
+        h2 { color: #333; margin: 0 0 8px 0; }
+        .subtitle {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 22px;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 22px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            color: #666;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .tab-btn.active {
+            color: var(--crimson-primary);
+            border-bottom-color: var(--crimson-primary);
+        }
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             text-align: left;
         }
         label {
             display: block;
-            margin-bottom: 8px;
-            color: #666;
-            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 0.88rem;
+            font-weight: 500;
         }
         input {
             width: 100%;
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            box-sizing: border-box; 
+            box-sizing: border-box;
+            font-size: 0.95rem;
         }
-        button {
+        input:focus {
+            outline: none;
+            border-color: var(--crimson-primary);
+        }
+        button.submit-btn {
             width: 100%;
             padding: 12px;
             background: var(--crimson-primary);
@@ -60,35 +94,112 @@
             cursor: pointer;
             font-size: 1rem;
             font-weight: 600;
+            margin-top: 4px;
         }
-        button:hover { background: #7a0d11; }
-        .error { color: red; font-size: 0.9rem; margin-top: 10px; display: none; }
+        button.submit-btn:hover { background: #7a0d11; }
+        .error { color: #b91c1c; font-size: 0.88rem; margin-top: 12px; display: none; }
+        .success { color: #15803d; font-size: 0.88rem; margin-top: 12px; display: none; }
+        .session-note {
+            margin-top: 18px;
+            font-size: 0.78rem;
+            color: #6b7280;
+            background: #f9fafb;
+            padding: 8px 10px;
+            border-radius: 6px;
+        }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
     <div class="login-card">
         <img src="/static/logo.png" alt="Logo" class="logo">
         <h2>Deep Darshak Access</h2>
+        <div class="subtitle">PostgreSQL User Registry &bull; 7-Day Redis Session</div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" id="tab-login" onclick="switchMode('login')">Sign In</button>
+            <button type="button" class="tab-btn" id="tab-register" onclick="switchMode('register')">Save Credentials</button>
+        </div>
+
         <form id="login-form">
             <div class="input-group">
-                <label>Username</label>
-                <input type="text" id="username" required>
+                <label for="login-username">Username or Email</label>
+                <input type="text" id="login-username" required autocomplete="username">
             </div>
             <div class="input-group">
-                <label>Password</label>
-                <input type="password" id="password" required>
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required autocomplete="current-password">
             </div>
-            <button type="submit">Login</button>
-            <div id="error-msg" class="error"></div>
+            <button type="submit" class="submit-btn">Login (7 Days)</button>
         </form>
+
+        <form id="register-form" class="hidden">
+            <div class="input-group">
+                <label for="reg-username">Username *</label>
+                <input type="text" id="reg-username" required minlength="3" autocomplete="username">
+            </div>
+            <div class="input-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" placeholder="optional" autocomplete="email">
+            </div>
+            <div class="input-group">
+                <label for="reg-fullname">Full Name</label>
+                <input type="text" id="reg-fullname" placeholder="optional" autocomplete="name">
+            </div>
+            <div class="input-group">
+                <label for="reg-password">Password *</label>
+                <input type="password" id="reg-password" required minlength="4" autocomplete="new-password">
+            </div>
+            <button type="submit" class="submit-btn">Save Credentials &amp; Login</button>
+        </form>
+
+        <div id="error-msg" class="error"></div>
+        <div id="success-msg" class="success"></div>
+
+        <div class="session-note">
+            Credentials are stored in PostgreSQL (<code>users_db</code>) and cached in Redis for 7 days.
+        </div>
     </div>
 
     <script>
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
+        const errorMsg = document.getElementById('error-msg');
+        const successMsg = document.getElementById('success-msg');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        function clearMessages() {
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+        }
+
+        function switchMode(mode) {
+            clearMessages();
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('tab-register').classList.remove('active');
+            } else {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                document.getElementById('tab-register').classList.add('active');
+                document.getElementById('tab-login').classList.remove('active');
+            }
+        }
+
+        function saveSessionAndRedirect(data) {
+            localStorage.setItem('target_token', data.access_token);
+            if (data.user) {
+                localStorage.setItem('target_user', JSON.stringify(data.user));
+            }
+            window.location.href = '/';
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            const errorMsg = document.getElementById('error-msg');
+            clearMessages();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
 
             const formData = new URLSearchParams();
             formData.append('username', username);
@@ -101,12 +212,44 @@
                     body: formData
                 });
 
+                const data = await response.json();
                 if (response.ok) {
-                    const data = await response.json();
-                    localStorage.setItem('target_token', data.access_token);
-                    window.location.href = '/';
+                    saveSessionAndRedirect(data);
                 } else {
-                    errorMsg.textContent = 'Invalid credentials';
+                    errorMsg.textContent = data.detail || 'Invalid credentials';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Connection error';
+                errorMsg.style.display = 'block';
+            }
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearMessages();
+
+            const payload = {
+                username: document.getElementById('reg-username').value.trim(),
+                email: document.getElementById('reg-email').value.trim() || null,
+                full_name: document.getElementById('reg-fullname').value.trim() || null,
+                password: document.getElementById('reg-password').value
+            };
+
+            try {
+                const response = await fetch('/api/v0/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    successMsg.textContent = 'Credentials saved! Redirecting...';
+                    successMsg.style.display = 'block';
+                    setTimeout(() => saveSessionAndRedirect(data), 400);
+                } else {
+                    errorMsg.textContent = data.detail || 'Could not save credentials';
                     errorMsg.style.display = 'block';
                 }
             } catch (err) {

@@ -24,4 +24,16 @@ SessionLocal = sessionmaker(bind=engine)
 
 Base = declarative_base()
 
+# Dedicated PostgreSQL database for user accounts & credentials
+users_db_name = os.getenv("USERS_DB_NAME", "users_db")
+USERS_DATABASE_URL = (
+    f"postgresql+psycopg2://{db_user}:{db_pass}"
+    f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{users_db_name}"
+    f"?sslmode={os.getenv('DB_SSLMODE')}"
+)
+
+users_engine = create_engine(USERS_DATABASE_URL, pool_pre_ping=True)
+UsersSessionLocal = sessionmaker(bind=users_engine)
+UsersBase = declarative_base()
+
 

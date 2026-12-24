@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends, HTTPException, Query, Request
+from fastapi import FastAPI, Depends, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response, FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -11,10 +11,18 @@ from pathlib import Path
 from pydantic import BaseModel
 import os
 
-from .database import SessionLocal, engine, Base
-from .auth import verify_api_key
-from .port_service import search_ports_by_name
-from .port_service_extended import (
+from database import SessionLocal, UsersSessionLocal, engine, Base
+from user_models import User, init_users_db
+from redis_cache import (
+    cache_user_session,
+    get_session_ttl,
+    invalidate_session,
+    get_cache_status,
+    SESSION_TTL_SECONDS,
+)
+from auth import verify_api_key
+from port_service import search_ports_by_name
+from port_service_extended import (
     get_port_by_id,
     get_ports_paginated,
     get_ports_by_country,
@@ -22,7 +30,7 @@ from .port_service_extended import (
     get_port_statistics,
     search_ports_advanced
 )
-from .schemas import (
+from schemas import (
     PortResponse, 
     PortDetailResponse, 
     PortListResponse, 
@@ -33,11 +41,11 @@ from .schemas import (
     PortBoundaryUpdate,
     PortMetadataUpdate
 )
-from .logging_config import setup_logging, LoggingMiddleware, get_logger
-from .monitoring import get_metrics
+from logging_config import setup_logging, LoggingMiddleware, get_logger
+from monitoring import get_metrics
 
 # Import PortManager from copied file
-from .port_manager_file import PortManager
+from port_manager_file import PortManager
 
 # Initialize logging
 logger = setup_logging()
@@ -45,7 +53,7 @@ logger = setup_logging()
 app = FastAPI(
     title="Deep Darshak Port System",
     description="Unified API for Port Data and Boundary Editing",
-    version="1.0.0"
+    version="1.2.0"
 )
 
 # Add CORS middleware
@@ -70,14 +78,22 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # --- Auth Constants ---
-from .auth_service import create_access_token, get_current_user, verify_password, ACCESS_TOKEN_EXPIRE_MINUTES
+from auth_service import (
+    create_access_token,
+    get_current_user,
+    get_password_hash,
+    verify_password,
+    oauth2_scheme,
+    ACCESS_TOKEN_EXPIRE_MINUTES,
+)
 from fastapi.security import OAuth2PasswordRequestForm
 from datetime import timedelta
 
 # --- Configuration for Port Boundary Editor ---
-BASE_DIR = Path(__file__).parent
-DATA_DIR = BASE_DIR / "data"
-FRONTEND_DIR = BASE_DIR.parent / "frontend"
+# --- Configuration for Port Boundary Editor ---
+BASE_DIR = Path(__file__).parent.resolve()
+DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))
+FRONTEND_DIR = Path(os.getenv("FRONTEND_DIR", str(BASE_DIR.parent / "frontend")))
 INPUT_DIR = Path(os.getenv("INPUT_DIR", str(DATA_DIR / "input")))
 OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", str(DATA_DIR / "output")))
 
@@ -93,10 +109,17 @@ class PortBoundaryData(BaseModel):
     geojson: Dict
 
 # Mount Frontend Static Files
-STATIC_DIR = FRONTEND_DIR / "static"
+STATIC_DIR = Path(os.getenv("STATIC_DIR", str(FRONTEND_DIR / "static")))
+
 if not STATIC_DIR.exists():
-    STATIC_DIR = BASE_DIR / "static" # Fallback
-app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+    logger.warning(f"Static directory not found at {STATIC_DIR}, trying local fallback")
+    STATIC_DIR = BASE_DIR / "static"
+
+if STATIC_DIR.exists():
+    logger.info(f"Mounting static files from: {STATIC_DIR}")
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+else:
+    logger.error(f"Failed to find static directory at {STATIC_DIR} or {BASE_DIR / 'static'}")
 
 # --------------------------------------------
 
@@ -108,22 +131,141 @@ def get_db():
         db.close()
 
 
+def get_users_db():
+    db = UsersSessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+@app.on_event("startup")
+def on_startup():
+    """Initialize users PostgreSQL database and Redis cache connection."""
+    init_users_db()
+    get_cache_status()
+
+
+class UserRegisterRequest(BaseModel):
+    username: str
+    password: str
+    email: Optional[str] = None
+    full_name: Optional[str] = None
+
+
+def _build_session_payload(user: User) -> dict:
+    return {
+        "user_id": str(user.id),
+        "username": user.username,
+        "email": user.email,
+        "full_name": user.full_name,
+    }
+
+
+@app.post("/api/v0/auth/register", status_code=status.HTTP_201_CREATED)
+@limiter.limit("10/minute")
+async def register_user(
+    request: Request,
+    payload: UserRegisterRequest,
+    users_db: Session = Depends(get_users_db),
+):
+    """Save new user credentials in PostgreSQL and cache a 7-day login session in Redis."""
+    username = payload.username.strip()
+    email = payload.email.strip() if payload.email else None
+    full_name = payload.full_name.strip() if payload.full_name else None
+
+    if len(username) < 3:
+        raise HTTPException(status_code=400, detail="Username must be at least 3 characters")
+    if len(payload.password) < 4:
+        raise HTTPException(status_code=400, detail="Password must be at least 4 characters")
+
+    if users_db.query(User).filter(User.username == username).first():
+        raise HTTPException(status_code=409, detail="Username already exists")
+    if email and users_db.query(User).filter(User.email == email).first():
+        raise HTTPException(status_code=409, detail="Email already registered")
+
+    new_user = User(
+        username=username,
+        email=email,
+        full_name=full_name,
+        hashed_password=get_password_hash(payload.password),
+        is_active=True,
+    )
+    users_db.add(new_user)
+    users_db.commit()
+    users_db.refresh(new_user)
+
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        data={"sub": new_user.username}, expires_delta=access_token_expires
+    )
+    session_data = _build_session_payload(new_user)
+    cache_user_session(access_token, session_data, ttl_seconds=SESSION_TTL_SECONDS)
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "expires_in_seconds": SESSION_TTL_SECONDS,
+        "user": session_data,
+        "cache": get_cache_status(),
+    }
+
+
 @app.post("/api/v0/token")
-@limiter.limit("5/minute")
-async def login_for_access_token(request: Request, form_data: OAuth2PasswordRequestForm = Depends()):
-    # Defines a test user "admin" with password "admin"
-    # In a real app, fetch from DB
-    if form_data.username != "admin" or form_data.password != "admin":
+@limiter.limit("10/minute")
+async def login_for_access_token(
+    request: Request,
+    form_data: OAuth2PasswordRequestForm = Depends(),
+    users_db: Session = Depends(get_users_db),
+):
+    """Authenticate against PostgreSQL users_db and cache session in Redis for 7 days."""
+    identifier = form_data.username.strip()
+    user = (
+        users_db.query(User)
+        .filter((User.username == identifier) | (User.email == identifier))
+        .first()
+    )
+    if not user or not user.is_active or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
     access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
-        data={"sub": form_data.username}, expires_delta=access_token_expires
+        data={"sub": user.username}, expires_delta=access_token_expires
     )
-    return {"access_token": access_token, "token_type": "bearer"}
+    session_data = _build_session_payload(user)
+    cache_user_session(access_token, session_data, ttl_seconds=SESSION_TTL_SECONDS)
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "expires_in_seconds": SESSION_TTL_SECONDS,
+        "user": session_data,
+        "cache": get_cache_status(),
+    }
+
+
+@app.get("/api/v0/auth/me")
+async def get_auth_me(
+    current_user: dict = Depends(get_current_user),
+    token: str = Depends(oauth2_scheme),
+):
+    """Return current authenticated user and remaining Redis 7-day session TTL."""
+    return {
+        "user": current_user,
+        "ttl_seconds": get_session_ttl(token),
+        "cache": get_cache_status(),
+    }
+
+
+@app.post("/api/v0/auth/logout")
+async def logout_user(token: str = Depends(oauth2_scheme)):
+    """Invalidate the cached session in Redis."""
+    invalidate_session(token)
+    return {"success": True, "message": "Session cleared from Redis cache"}
 
 @app.get("/health", response_model=HealthCheckResponse)
 def health_check(db: Session = Depends(get_db)):
@@ -448,7 +590,7 @@ def update_boundary(
 
 # --- Maritime Data API Endpoints ---
 
-from .maritime_service import (
+from maritime_service import (
     get_all_straits,
     get_strait_by_name,
     get_all_coastlines,
@@ -457,7 +599,7 @@ from .maritime_service import (
     get_maritime_zones_by_territory,
     get_maritime_statistics
 )
-from .schemas import (
+from schemas import (
     StraitResponse,
     CoastlineResponse,
     MaritimeZoneResponse,
@@ -577,8 +719,7 @@ def get_maritime_stats(
     """Get statistics about maritime data"""
     stats = get_maritime_statistics(db)
     return stats
-
-
-
-
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
 
