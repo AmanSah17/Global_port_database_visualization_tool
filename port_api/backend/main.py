@@ -12,7 +12,8 @@ from pydantic import BaseModel
 import os
 
 from database import SessionLocal, UsersSessionLocal, engine, Base
-from user_models import User, init_users_db
+from user_models import User, UserBoundary, init_users_db
+from boundary_stats import compute_polygon_statistics
 from redis_cache import (
     cache_user_session,
     get_session_ttl,
@@ -266,6 +267,121 @@ async def logout_user(token: str = Depends(oauth2_scheme)):
     """Invalidate the cached session in Redis."""
     invalidate_session(token)
     return {"success": True, "message": "Session cleared from Redis cache"}
+
+
+# --- Per-User Custom Boundaries & Area Statistics Endpoints ---
+
+class UserBoundaryCreateRequest(BaseModel):
+    name: str
+    user_defined_code: str
+    shape_type: str = "polygon"
+    geojson: Dict
+
+
+def _serialize_user_boundary(b: UserBoundary) -> dict:
+    return {
+        "id": str(b.id),
+        "user_id": str(b.user_id),
+        "name": b.name,
+        "user_defined_code": b.user_defined_code,
+        "shape_type": b.shape_type,
+        "geojson": b.geojson,
+        "statistics": {
+            "area_sq_nm": b.area_sq_nm,
+            "area_sq_km": b.area_sq_km,
+            "perimeter_nm": b.perimeter_nm,
+            "vertex_count": b.vertex_count,
+            "centroid_lat": b.centroid_lat,
+            "centroid_lon": b.centroid_lon,
+            "bbox": b.bbox,
+        },
+        "created_at": b.created_at.isoformat() if b.created_at else None,
+        "updated_at": b.updated_at.isoformat() if b.updated_at else None,
+    }
+
+
+@app.get("/api/v0/user-boundaries")
+@limiter.limit("30/minute")
+async def list_user_boundaries(
+    request: Request,
+    current_user: dict = Depends(get_current_user),
+    users_db: Session = Depends(get_users_db),
+):
+    """List all custom boundaries and area statistics saved by the current user."""
+    boundaries = (
+        users_db.query(UserBoundary)
+        .filter(UserBoundary.user_id == current_user["user_id"])
+        .order_by(UserBoundary.created_at.desc())
+        .all()
+    )
+    return [_serialize_user_boundary(b) for b in boundaries]
+
+
+@app.post("/api/v0/user-boundaries", status_code=status.HTTP_201_CREATED)
+@limiter.limit("20/minute")
+async def create_user_boundary(
+    request: Request,
+    payload: UserBoundaryCreateRequest,
+    current_user: dict = Depends(get_current_user),
+    users_db: Session = Depends(get_users_db),
+):
+    """Save a user-drawn polygon/rectangle boundary with computed nautical-mile area statistics."""
+    name = payload.name.strip()
+    code = payload.user_defined_code.strip()
+    shape_type = payload.shape_type.strip().lower() or "polygon"
+
+    if not name:
+        raise HTTPException(status_code=400, detail="Boundary name is required")
+    if not code:
+        raise HTTPException(status_code=400, detail="User-defined code is required")
+
+    try:
+        stats = compute_polygon_statistics(payload.geojson)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    boundary = UserBoundary(
+        user_id=current_user["user_id"],
+        name=name,
+        user_defined_code=code,
+        shape_type=shape_type,
+        geojson=payload.geojson,
+        area_sq_nm=stats["area_sq_nm"],
+        area_sq_km=stats["area_sq_km"],
+        perimeter_nm=stats["perimeter_nm"],
+        vertex_count=stats["vertex_count"],
+        centroid_lat=stats["centroid_lat"],
+        centroid_lon=stats["centroid_lon"],
+        bbox=stats["bbox"],
+    )
+    users_db.add(boundary)
+    users_db.commit()
+    users_db.refresh(boundary)
+    return _serialize_user_boundary(boundary)
+
+
+@app.delete("/api/v0/user-boundaries/{boundary_id}")
+@limiter.limit("20/minute")
+async def delete_user_boundary(
+    request: Request,
+    boundary_id: str,
+    current_user: dict = Depends(get_current_user),
+    users_db: Session = Depends(get_users_db),
+):
+    """Delete a custom boundary owned by the current user."""
+    boundary = (
+        users_db.query(UserBoundary)
+        .filter(
+            UserBoundary.id == boundary_id,
+            UserBoundary.user_id == current_user["user_id"],
+        )
+        .first()
+    )
+    if not boundary:
+        raise HTTPException(status_code=404, detail="Boundary not found")
+    users_db.delete(boundary)
+    users_db.commit()
+    return {"success": True, "deleted_id": boundary_id}
 
 @app.get("/health", response_model=HealthCheckResponse)
 def health_check(db: Session = Depends(get_db)):

@@ -14,6 +14,18 @@ class PortVisualizer {
                 fillOpacity: 0.2
             }
         });
+        this.userBoundariesLayer = L.geoJSON(null, {
+            style: {
+                color: '#0284c7',
+                weight: 3,
+                fillColor: '#38bdf8',
+                fillOpacity: 0.25
+            }
+        });
+        this.userBoundaries = [];
+        this.pendingBoundary = null;
+        this.activeDrawType = null;
+        this.activeDrawLatLngs = [];
 
         // Maritime layers with enhanced professional styling
         this.maritimeLayers = {
@@ -54,6 +66,7 @@ class PortVisualizer {
         this.initMap();
         this.initDrawControls();
         this.loadAllPorts();
+        this.loadUserBoundaries();
         this.setupSearch();
         this.setupModalListeners();
         this.loadMaritimeStats(); // Fetch initial counts
@@ -70,12 +83,13 @@ class PortVisualizer {
     }
 
     initDrawControls() {
-        // FeatureGroup is to store editable layers
+        // FeatureGroup to store editable layers
         this.drawnItems = new L.FeatureGroup();
         this.map.addLayer(this.drawnItems);
 
-        // Initialize draw control (hidden initially)
+        // Initialize draw control with Polygon & Rectangle enabled
         this.drawControl = new L.Control.Draw({
+            position: 'topright',
             edit: {
                 featureGroup: this.drawnItems,
                 remove: true
@@ -83,29 +97,311 @@ class PortVisualizer {
             draw: {
                 polygon: {
                     allowIntersection: false,
-                    showArea: true
+                    showArea: true,
+                    shapeOptions: {
+                        color: '#0284c7',
+                        weight: 3,
+                        fillOpacity: 0.25
+                    }
+                },
+                rectangle: {
+                    shapeOptions: {
+                        color: '#0284c7',
+                        weight: 3,
+                        fillOpacity: 0.25
+                    }
                 },
                 marker: false,
                 circle: false,
                 circlemarker: false,
-                polyline: false,
-                rectangle: false
+                polyline: false
             }
         });
 
-        // Event listeners for draw
+        this.map.addControl(this.drawControl);
+
+        // Live nautical miles calculation during drawing
+        this.map.on(L.Draw.Event.DRAWSTART, (e) => {
+            this.activeDrawType = e.layerType;
+            this.activeDrawLatLngs = [];
+            this.updateLiveHud([]);
+            document.getElementById('nm-live-hud').style.display = 'flex';
+        });
+
+        this.map.on(L.Draw.Event.DRAWVERTEX, (e) => {
+            const pts = [];
+            if (e.layers) {
+                e.layers.eachLayer((m) => pts.push(m.getLatLng()));
+            }
+            this.activeDrawLatLngs = pts;
+            this.updateLiveHud(pts);
+        });
+
+        this.map.on('mousemove', (e) => {
+            if (!this.activeDrawType) return;
+            if (this.activeDrawType === 'polygon' && this.activeDrawLatLngs.length > 0) {
+                this.updateLiveHud([...this.activeDrawLatLngs, e.latlng]);
+            }
+        });
+
+        this.map.on(L.Draw.Event.DRAWSTOP, () => {
+            this.activeDrawType = null;
+            this.activeDrawLatLngs = [];
+            document.getElementById('nm-live-hud').style.display = 'none';
+        });
+
+        // Event listener when drawing finishes
         this.map.on(L.Draw.Event.CREATED, (e) => {
             const layer = e.layer;
-            this.drawnItems.clearLayers(); // Only one boundary allowed
+            const shapeType = e.layerType || 'polygon';
+
+            if (this.isEditing) {
+                this.drawnItems.clearLayers();
+                this.drawnItems.addLayer(layer);
+                return;
+            }
+
+            const geojson = layer.toGeoJSON();
+            const stats = this.computeLayerStats(layer);
+
             this.drawnItems.addLayer(layer);
+            this.pendingBoundary = { layer, geojson, shapeType, stats };
+            this.openSaveBoundaryModal(stats, shapeType);
         });
+    }
+
+    haversineNm(lat1, lon1, lat2, lon2) {
+        const R = 6371008.8;
+        const METERS_PER_NM = 1852.0;
+        const toRad = (deg) => (deg * Math.PI) / 180.0;
+        const phi1 = toRad(lat1);
+        const phi2 = toRad(lat2);
+        const dPhi = toRad(lat2 - lat1);
+        const dLam = toRad(lon2 - lon1);
+        const a = Math.sin(dPhi / 2) ** 2 + Math.cos(phi1) * Math.cos(phi2) * Math.sin(dLam / 2) ** 2;
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return (R * c) / METERS_PER_NM;
+    }
+
+    geodesicAreaM2(latLngs) {
+        if (!latLngs || latLngs.length < 3) return 0;
+        const R = 6371008.8;
+        const toRad = (deg) => (deg * Math.PI) / 180.0;
+        const pts = [...latLngs, latLngs[0]];
+        let total = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+            const lon1 = toRad(pts[i].lng);
+            const lat1 = toRad(pts[i].lat);
+            const lon2 = toRad(pts[i + 1].lng);
+            const lat2 = toRad(pts[i + 1].lat);
+            total += (lon2 - lon1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+        }
+        return Math.abs((total * R * R) / 2.0);
+    }
+
+    computeLatLngStats(latLngs) {
+        if (!latLngs || latLngs.length === 0) {
+            return { perimeter_nm: 0, area_sq_nm: 0, area_sq_km: 0, vertex_count: 0 };
+        }
+        let perimeterNm = 0;
+        for (let i = 0; i < latLngs.length - 1; i++) {
+            perimeterNm += this.haversineNm(
+                latLngs[i].lat, latLngs[i].lng,
+                latLngs[i + 1].lat, latLngs[i + 1].lng
+            );
+        }
+        if (latLngs.length >= 3) {
+            perimeterNm += this.haversineNm(
+                latLngs[latLngs.length - 1].lat, latLngs[latLngs.length - 1].lng,
+                latLngs[0].lat, latLngs[0].lng
+            );
+        }
+        const areaM2 = this.geodesicAreaM2(latLngs);
+        return {
+            perimeter_nm: Number(perimeterNm.toFixed(4)),
+            area_sq_nm: Number((areaM2 / (1852.0 * 1852.0)).toFixed(4)),
+            area_sq_km: Number((areaM2 / 1_000_000.0).toFixed(4)),
+            vertex_count: latLngs.length
+        };
+    }
+
+    computeLayerStats(layer) {
+        let latLngs = layer.getLatLngs();
+        if (Array.isArray(latLngs) && Array.isArray(latLngs[0])) {
+            latLngs = latLngs[0];
+        }
+        return this.computeLatLngStats(latLngs);
+    }
+
+    updateLiveHud(latLngs) {
+        const stats = this.computeLatLngStats(latLngs);
+        document.getElementById('hud-perimeter-nm').textContent = `${stats.perimeter_nm.toFixed(2)} NM`;
+        document.getElementById('hud-area-nm').textContent = `${stats.area_sq_nm.toFixed(2)} NM²`;
+        document.getElementById('hud-vertices').textContent = `${stats.vertex_count}`;
+    }
+
+    openSaveBoundaryModal(stats, shapeType) {
+        document.getElementById('stat-area-nm').textContent = `${stats.area_sq_nm.toFixed(3)} NM²`;
+        document.getElementById('stat-perimeter-nm').textContent = `${stats.perimeter_nm.toFixed(3)} NM`;
+        document.getElementById('stat-area-km').textContent = `${stats.area_sq_km.toFixed(3)} km²`;
+        document.getElementById('stat-vertices').textContent = `${stats.vertex_count} (${shapeType})`;
+        document.getElementById('custom-boundary-name').value = '';
+        document.getElementById('custom-boundary-code').value = '';
+        document.getElementById('save-boundary-modal').style.display = 'flex';
+        lucide.createIcons();
+    }
+
+    cancelPendingBoundary() {
+        if (this.pendingBoundary && this.pendingBoundary.layer) {
+            this.drawnItems.removeLayer(this.pendingBoundary.layer);
+        }
+        this.pendingBoundary = null;
+        document.getElementById('save-boundary-modal').style.display = 'none';
+    }
+
+    async saveCustomBoundary() {
+        if (!this.pendingBoundary) return;
+        const name = document.getElementById('custom-boundary-name').value.trim();
+        const code = document.getElementById('custom-boundary-code').value.trim();
+
+        if (!name || !code) {
+            alert('Please enter both Boundary Name and User-Defined Code.');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${this.apiBase}/user-boundaries`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...Auth.getHeaders()
+                },
+                body: JSON.stringify({
+                    name,
+                    user_defined_code: code,
+                    shape_type: this.pendingBoundary.shapeType,
+                    geojson: this.pendingBoundary.geojson
+                })
+            });
+
+            if (response.status === 401) {
+                Auth.logout();
+                return;
+            }
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.detail || 'Failed to save custom boundary');
+            }
+
+            this.drawnItems.removeLayer(this.pendingBoundary.layer);
+            this.pendingBoundary = null;
+            document.getElementById('save-boundary-modal').style.display = 'none';
+            await this.loadUserBoundaries();
+            switchTab('my-boundaries');
+        } catch (error) {
+            console.error('Save custom boundary error:', error);
+            alert('Error saving boundary: ' + error.message);
+        }
+    }
+
+    async loadUserBoundaries() {
+        try {
+            const response = await fetch(`${this.apiBase}/user-boundaries`, {
+                headers: { ...Auth.getHeaders() }
+            });
+            if (response.status === 401) {
+                Auth.logout();
+                return;
+            }
+            if (!response.ok) throw new Error('Failed to load user boundaries');
+
+            const boundaries = await response.json();
+            this.userBoundaries = boundaries;
+            this.renderUserBoundaries(boundaries);
+        } catch (error) {
+            console.error('Error loading user boundaries:', error);
+        }
+    }
+
+    renderUserBoundaries(boundaries) {
+        this.userBoundariesLayer.clearLayers();
+        document.getElementById('my-boundaries-count').textContent = boundaries.length;
+
+        const container = document.getElementById('my-boundaries-content');
+        if (!boundaries.length) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                    No saved boundaries yet. Draw a polygon or rectangle on the map.
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = '';
+        boundaries.forEach((b) => {
+            const stats = b.statistics || {};
+            const layer = L.geoJSON(b.geojson, {
+                style: {
+                    color: '#0284c7',
+                    weight: 3,
+                    fillColor: '#38bdf8',
+                    fillOpacity: 0.25
+                }
+            });
+
+            layer.bindPopup(`
+                <div style="font-family: 'Segoe UI', sans-serif; font-size: 13px; min-width: 220px;">
+                    <b style="color: #0284c7; font-size: 14px;">${b.name}</b>
+                    <div style="font-size: 11px; color: #64748b; margin-bottom: 6px;">Code: <b>${b.user_defined_code}</b> (${b.shape_type})</div>
+                    <hr style="margin: 6px 0; border: 0; border-top: 1px solid #e2e8f0;">
+                    <div><b>Area:</b> ${Number(stats.area_sq_nm).toFixed(3)} NM² (${Number(stats.area_sq_km).toFixed(3)} km²)</div>
+                    <div><b>Perimeter:</b> ${Number(stats.perimeter_nm).toFixed(3)} NM</div>
+                    <div><b>Vertices:</b> ${stats.vertex_count}</div>
+                </div>
+            `);
+            this.userBoundariesLayer.addLayer(layer);
+
+            const el = document.createElement('div');
+            el.className = 'port-list-item';
+            el.innerHTML = `
+                <div class="item-header">
+                    <span class="item-name">${b.name}</span>
+                    <span class="item-locode">${b.user_defined_code}</span>
+                </div>
+                <div class="item-meta" style="justify-content: space-between; align-items: center; margin-top: 4px;">
+                    <span>${Number(stats.area_sq_nm).toFixed(2)} NM² &bull; ${Number(stats.perimeter_nm).toFixed(2)} NM</span>
+                    <button class="btn btn-secondary" style="padding: 3px 8px; font-size: 11px;" onclick="event.stopPropagation(); portVizApp.deleteUserBoundary('${b.id}')">Delete</button>
+                </div>
+            `;
+            el.onclick = () => {
+                const bounds = layer.getBounds();
+                if (bounds && bounds.isValid()) {
+                    this.map.fitBounds(bounds, { padding: [40, 40] });
+                    layer.openPopup();
+                }
+            };
+            container.appendChild(el);
+        });
+    }
+
+    async deleteUserBoundary(boundaryId) {
+        if (!confirm('Delete this saved boundary?')) return;
+        try {
+            const response = await fetch(`${this.apiBase}/user-boundaries/${boundaryId}`, {
+                method: 'DELETE',
+                headers: { ...Auth.getHeaders() }
+            });
+            if (!response.ok) throw new Error('Failed to delete boundary');
+            await this.loadUserBoundaries();
+        } catch (error) {
+            alert('Error deleting boundary: ' + error.message);
+        }
     }
 
     enableEditing() {
         if (!this.currentPort) return;
 
         this.isEditing = true;
-        this.map.addControl(this.drawControl);
 
         // Move existing boundary to editable layer
         this.drawnItems.clearLayers();
@@ -132,7 +428,6 @@ class PortVisualizer {
 
     disableEditing() {
         this.isEditing = false;
-        this.map.removeControl(this.drawControl);
         this.drawnItems.clearLayers();
 
         // Restore read-only view
@@ -427,13 +722,15 @@ class PortVisualizer {
 
         const overlays = {
             "Ports": this.portMarkers,
-            "Boundaries": this.boundaryLayer
+            "Boundaries": this.boundaryLayer,
+            "My Areas": this.userBoundariesLayer
         };
 
         L.control.layers(baseMaps, overlays).addTo(this.map);
 
         this.portMarkers.addTo(this.map);
         this.boundaryLayer.addTo(this.map);
+        this.userBoundariesLayer.addTo(this.map);
     }
 
     async loadAllPorts() {

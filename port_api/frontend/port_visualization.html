@@ -12,14 +12,10 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Mock Auth object for compatibility -->
+    <!-- Auth Script -->
+    <script src="/static/js/auth.js"></script>
     <script>
-        const Auth = {
-            getToken: () => null,
-            isLoggedIn: () => false,
-            checkAuth: () => { },
-            getHeaders: () => ({})
-        };
+        Auth.checkAuth();
     </script>
 
 
@@ -592,6 +588,74 @@
             background: rgba(243, 156, 18, 0.3);
             border: 1px solid #f39c12;
         }
+
+        /* Live Nautical Miles HUD */
+        .nm-live-hud {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.92);
+            color: #f8fafc;
+            padding: 10px 18px;
+            border-radius: 10px;
+            z-index: 1500;
+            display: none;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+            font-size: 0.88rem;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            pointer-events: none;
+        }
+
+        .nm-hud-metric {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nm-hud-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        .nm-hud-value {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #38bdf8;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .stats-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 14px 0 18px 0;
+        }
+
+        .stats-summary-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .stats-summary-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .stats-summary-val {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 2px;
+        }
     </style>
 </head>
 
@@ -639,7 +703,9 @@
             <div class="sidebar-tabs">
                 <button class="tab-btn active" onclick="switchTab('list')">All Ports (<span
                         id="port-count">0</span>)</button>
-                <button class="tab-btn" onclick="switchTab('details')" id="details-tab" disabled>Port Details</button>
+                <button class="tab-btn" onclick="switchTab('my-boundaries')" id="my-boundaries-tab">My Areas (<span
+                        id="my-boundaries-count">0</span>)</button>
+                <button class="tab-btn" onclick="switchTab('details')" id="details-tab" disabled>Details</button>
             </div>
 
             <!-- Maritime Layer Controls -->
@@ -701,6 +767,18 @@
                 </div>
             </div>
 
+            <!-- My Boundaries View -->
+            <div id="view-my-boundaries" class="port-list-container" style="display: none;">
+                <div style="padding: 8px 4px 12px 4px; font-size: 0.8rem; color: var(--text-secondary);">
+                    Use the <b>Polygon</b> or <b>Rectangle</b> tools on the top-right of the map to draw new custom boundaries.
+                </div>
+                <div id="my-boundaries-content">
+                    <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                        No saved boundaries yet.
+                    </div>
+                </div>
+            </div>
+
             <!-- Details View -->
             <div id="view-details" class="details-panel">
                 <div class="back-to-list" onclick="switchTab('list')">
@@ -715,7 +793,70 @@
         </div>
 
         <!-- Map -->
-        <div id="viz-map"></div>
+        <div id="viz-map">
+            <div id="nm-live-hud" class="nm-live-hud">
+                <div class="nm-hud-metric">
+                    <span class="nm-hud-label">Total Perimeter</span>
+                    <span class="nm-hud-value" id="hud-perimeter-nm">0.00 NM</span>
+                </div>
+                <div class="nm-hud-metric">
+                    <span class="nm-hud-label">Area</span>
+                    <span class="nm-hud-value" id="hud-area-nm">0.00 NM²</span>
+                </div>
+                <div class="nm-hud-metric">
+                    <span class="nm-hud-label">Vertices</span>
+                    <span class="nm-hud-value" id="hud-vertices">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Custom Boundary Modal -->
+    <div id="save-boundary-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 560px; height: auto; max-height: 90vh;">
+            <div class="modal-header">
+                <div class="modal-title">Save Custom Boundary &amp; Area Statistics</div>
+                <div onclick="portVizApp.cancelPendingBoundary()" style="cursor: pointer;"><i data-lucide="x"></i></div>
+            </div>
+            <div class="modal-body">
+                <div class="stats-summary-grid">
+                    <div class="stats-summary-card">
+                        <div class="stats-summary-label">Total Area (NM²)</div>
+                        <div class="stats-summary-val" id="stat-area-nm">-</div>
+                    </div>
+                    <div class="stats-summary-card">
+                        <div class="stats-summary-label">Total Perimeter (NM)</div>
+                        <div class="stats-summary-val" id="stat-perimeter-nm">-</div>
+                    </div>
+                    <div class="stats-summary-card">
+                        <div class="stats-summary-label">Area (km²)</div>
+                        <div class="stats-summary-val" id="stat-area-km">-</div>
+                    </div>
+                    <div class="stats-summary-card">
+                        <div class="stats-summary-label">Vertices / Shape</div>
+                        <div class="stats-summary-val" id="stat-vertices">-</div>
+                    </div>
+                </div>
+                <form id="custom-boundary-form" onsubmit="event.preventDefault(); portVizApp.saveCustomBoundary();">
+                    <table class="edit-table">
+                        <tr>
+                            <th>Boundary Name *</th>
+                            <td><input type="text" id="custom-boundary-name" required placeholder="e.g., Chennai Anchorage Zone A"></td>
+                        </tr>
+                        <tr>
+                            <th>User-Defined Code *</th>
+                            <td><input type="text" id="custom-boundary-code" required placeholder="e.g., INMAA-ANC-01"></td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="portVizApp.cancelPendingBoundary()">Discard</button>
+                <button type="button" class="btn btn-success" onclick="portVizApp.saveCustomBoundary()">
+                    <i data-lucide="save"></i> Save Boundary &amp; Stats
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Edit Modal -->
@@ -770,12 +911,15 @@
 
         function switchTab(tab) {
             document.getElementById('view-list').style.display = tab === 'list' ? 'block' : 'none';
+            document.getElementById('view-my-boundaries').style.display = tab === 'my-boundaries' ? 'block' : 'none';
             document.getElementById('view-details').style.display = tab === 'details' ? 'block' : 'none';
 
             // Update buttons
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             if (tab === 'list') {
                 document.querySelector('.tab-btn:first-child').classList.add('active');
+            } else if (tab === 'my-boundaries') {
+                document.getElementById('my-boundaries-tab').classList.add('active');
             } else {
                 document.getElementById('details-tab').classList.add('active');
             }
